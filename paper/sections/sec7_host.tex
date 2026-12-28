@@ -1,0 +1,444 @@
+% =============================================================================
+% Section 7 is self-contained as a file: all of its labels start with "host" or
+% are only used here, except thm:host-law, cor:transfer and sec:host.
+% =============================================================================
+\section{Packings That Avoid a Fixed Sparse Graph}
+\label{sec:host}
+% =============================================================================
+
+In this section we prove the concentration statement~\eqref{eq:host} and complete the proof of Theorem~\ref{thm:main}. We fix $0<\kappa\le\frac1{200}$ and an integer $k\asymp N^\kappa$. The point set $V$ has $N$ elements. We also use sets with $N-O(k)$ points and the same $k$, and all estimates are uniform for such changes. All constants depend only on $\kappa$, on the fixed multipliers of the tests, on the sizes of the prescriptions and on the constants in~\eqref{eq:host-assump}. They do not depend on $F$, $d$ or $N$. This is also true for the constants in negligible errors.
+
+\subsection{Statement of the local law}
+
+Let $F$ be a graph on $V$, called the \emph{forbidden graph}. Let $\Omega(F,d)$ be the set of packings on $V$ that use no pair of $F$ and for which the graph $A$ of the pairs outside $F$ that are not covered has the degree list $d$. In this section $A$ is called the \emph{free leave}, and a pair is called \emph{free} if it is an edge of $A$. So every pair is either forbidden, free or covered. We always assume that
+\begin{equation}
+  F\text{ has maximum degree }O(k),\qquad d_i=k+O(1)\quad\text{for all }i .
+  \label{eq:host-assump}
+\end{equation}
+
+A prescription $\calS=(\calB,E)$ consists of a bounded number of triangles and a bounded number of pairs, as in Section~\ref{sec:pinning}. It is \emph{compatible} if no pair is used twice and no pair of $F$ is used. $\Prob(\calS)$ is the probability that the triangles in $\calB$ are blocks and the pairs in $E$ are free. Put
+\begin{equation}
+  h:=\frac1N\sum_id_i=k+O(1),\qquad \pb:=\frac hN,\qquad
+  M(\calS):=N^{-|\calB|}(Nh)^{-|E|}\prod_i(d_i)_{\deg_Ei}
+  \label{eq:host-M}
+\end{equation}
+for compatible $\calS$, and $M(\calS):=0$ otherwise.
+
+\begin{theorem}[Fixed-host local law]
+\label{thm:host-law}
+Assume~\eqref{eq:host-assump}, and suppose that both $\deg_F$ and $d$ are constant outside a set of $O(k^2)$ points. If $\Omega(F,d)\ne\emptyset$, then for every compatible prescription of bounded size, under the uniform law on $\Omega(F,d)$,
+\begin{equation}
+  \Prob(\calS)=\Bigl(1+O\Bigl(\frac kN\Bigr)\Bigr)M(\calS).
+  \label{eq:host-law}
+\end{equation}
+The constants depend only on $\kappa$, the size of the prescription and the constants in the assumptions.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:pinned-law} does not apply directly, because the exchange of two points $y,z$ along a path is not allowed if it creates a forbidden pair, and a positive proportion of the paths may be blocked in this way. We proceed in two stages. In the first stage (Sections~\ref{sec:host-tests} to~\ref{sec:host-switch}) we prove~\eqref{eq:host-law} for packings whose free leave passes certain loose tests, and we show that changing the tests by constant factors has a negligible effect. In the second stage (Sections~\ref{sec:host-deletion} to~\ref{sec:host-return}) we prove that almost all packings pass the tests. For this we delete three random groups of points. They produce three graphs that pass the tests for \emph{every} original packing, and the first stage can be applied with one of these graphs free and the original leave fixed.
+
+The constants are chosen in the following order: $\kappa$ and the constants in~\eqref{eq:host-assump}; the length $j$ of the chains; the number of iterations in Proposition~\ref{prop:host-restricted}; the maximal size of the prescriptions that occur; the multipliers of the tests, including $a_0$ in Lemma~\ref{lem:host-smoothing}; the constants $C_1,C_2,C_3$ in that lemma, which depend on these multipliers; the exponent $K$ in the negligible errors; and finally $N$.
+
+\subsection{Tests and chains}
+\label{sec:host-tests}
+
+For $a>0$ let $\calG_a(F)$ be the set of graphs $A$ on $V$, disjoint from $F$, with
+\begin{equation}
+\begin{split}
+  \Bigl|A(S,T)-\frac kN|S||T|\Bigr|&\le a\,k^{9/10}\sqrt{|S||T|}\qquad(S,T\subseteq V),\\
+  |A_i\cap A_j|&\le a\,k^{7/10}\qquad(i\ne j),\\
+  |A_i\cap F_j|&\le a\,k^{7/10}\qquad(\text{all }i,j).
+\end{split}
+\label{eq:tests}
+\end{equation}
+Let $Z_a(F,d)$ be the number of packings in $\Omega(F,d)$ whose free leave is in $\calG_a(F)$. By Lemma~\ref{lem:norm}, on $\calG_a(F)$ we have $\|A-\frac kNJ\|=O_a(k^{9/10}\log N)$.
+
+We use open chains as in Section~\ref{sec:pinning}: a chain of length $\ell$ at the root $x$ alternates $\ell$ free steps and $\ell-1$ links in the matching $\mathsf Q_x$, its ends are different from each other and from $x$, and its interior points are distinct and avoid an excluded set of bounded size that contains the root and the ends. In this section we fix
+\[
+  j:=\lceil1000/\kappa\rceil+100 .
+\]
+
+\begin{lemma}
+\label{lem:host-chains}
+Let $a>0$ be fixed, let $A\in\calG_a(F)$ be the free leave of a packing, and let $\ell\in\{j-1,j\}$. The number of open chains of length $\ell$ at a given root with given ends is $(1+O_a(k^{-3/10}))\,k^\ell/N$.
+\end{lemma}
+
+\begin{proof}
+We repeat the proof of Lemma~\ref{lem:chain-count}. The set $\Sigma$ of points that are matched by the remaining pairs of $\mathsf Q_x$ now misses $x$, the points of $A_x\cup F_x$ and $O(1)$ other points, so $s=|\Sigma|=N-O(k)$. By~\eqref{eq:tests}, for $u\ne x$ the row sums of $A/k$ over $\Sigma$ are $1+O(k^{-3/10})$, and $A/k-J/s$ has norm $O(k^{-1/10}\log N)$ on $\Sigma$. A product with at least one factor $A/k$ has entries $O(1/k)$. In a product with at least $\lceil100/\kappa\rceil$ factors the word without $J$ has norm $O(N^{-9})$, and every other word that contains a factor $A/k-J/s$ has entries $O(k^{-3/10}/s)$, by the row sums. So the entries are $(1+O(k^{-3/10}))/N$. Repeated points cost a share $O(1/k)$, as before.
+\end{proof}
+
+\subsection{Smoothing by alternating cycles at one point}
+\label{sec:host-smoothing}
+
+\begin{lemma}
+\label{lem:host-smoothing}
+For all fixed $0<a<a'$ the difference $Z_{a'}(F,d)-Z_a(F,d)$ is negligible relative to $Z_{a'}(F,d)$. That is, it is at most $C_KN^{-K}Z_{a'}(F,d)$ for every $K$.
+\end{lemma}
+
+\begin{proof}
+A \emph{rooted cycle} in a packing consists of a point $x$ and a cycle on $2j$ distinct points different from $x$ whose edges are alternately free pairs and pairs of $\mathsf Q_x$. The corresponding \emph{move} replaces the $j$ blocks through $x$ that belong to the pairs of $\mathsf Q_x$ on the cycle by the $j$ triangles formed by $x$ and the free pairs of the cycle. All pairs $xv$ with $v$ on the cycle remain covered. No pair of $F$ is used, because the new triangles consist of such pairs and of pairs that were free. Every point of the cycle loses one free pair and gains one, so the result is again in $\Omega(F,d)$. The same rooted cycle reverses the move.
+
+Define a Markov chain on $\Omega(F,d)$ in discrete time as follows. Every rooted cycle is chosen with probability $1/(C_1Nk^j)$, where $C_1$ is a large constant, and the move is performed. With the remaining probability nothing happens. To have a well-defined symmetric kernel on the whole space, we suppress all transitions from and to packings that have more than $C_1Nk^j$ rooted cycles. Let $a_0$ be a constant, to be chosen below in terms of $a$ and $a'$. We will see that for large $C_1$ no transition from a packing with $A\in\calG_{a_0}(F)$ is suppressed. A move changes at most $2j$ free pairs, so it leads from $\calG_{a_0}(F)$ to $\calG_{2a_0}(F)$, and it suffices to bound the number of rooted cycles for $A\in\calG_{2a_0}(F)$. We first count moves before suppression.
+
+\emph{Rates.} Let $uv$ be a free pair. At a root $x$ outside $\{u,v\}\cup A_u\cup A_v\cup F_u\cup F_v$ both $u$ and $v$ are matched in $\mathsf Q_x$. Their partners $u',v'$ are different from each other and from $u,v$, because $uv$ is not covered. The rooted cycles at $x$ through the free pair $uv$ correspond to the open chains of length $j-1$ from $u'$ to $v'$ that avoid $u$ and $v$. For other roots there are none. Now let $uv$ be a covered pair, and let $x$ be the third point of its block. A move makes $uv$ free if and only if its root is $x$ and $uv$ is a link of the cycle. These rooted cycles correspond to the open chains of length $j$ from $u$ to $v$ at the root $x$. The ordered ends fix the direction of traversal, so each cycle is counted once. By Lemma~\ref{lem:host-chains} the total proposal weights for deleting a given free pair and adding a given covered pair are, respectively,
+\begin{equation}
+  \lambda\bigl(1+O(k^{-3/10})\bigr)\quad\text{and}\quad\lambda\,\frac kN\bigl(1+O(k^{-3/10})\bigr),\qquad \lambda:=\frac1{C_1Nk},
+  \label{eq:host-rates}
+\end{equation}
+uniformly for $A\in\calG_{2a_0}(F)$. Summing the deletion counts over the $O(Nk)$ free pairs counts each cycle $j$ times, giving $O(Nk^j)$ cycles. Choosing $C_1$ above this implied constant makes~\eqref{eq:host-rates} the actual transition probabilities on $\calG_{a_0}(F)$.
+
+\emph{Drift.} Let $S,T\subseteq V$ with $s=|S|\le t=|T|$, and let $Y=A(S,T)-\frac kNst$. By~\eqref{eq:host-rates}, as long as $A\in\calG_{a_0}(F)$,
+\begin{equation}
+  \Exp[\Delta Y\mid\calP]=-\lambda Y+O(\lambda\,s\,k^{7/10}),\qquad \Exp[(\Delta Y)^2\mid\calP]=O(\lambda\,ks),
+  \label{eq:host-driftY}
+\end{equation}
+where $\Delta$ denotes the increment in one step. Indeed all but $O(ks)$ of the pairs in $S\times T$ are covered or free, we have $A(S,T)=O(ks)$ and $\frac kNst\le ks$, the expected number of changes in the rows of $S$ is $O(\lambda ks)$, and each step changes $Y$ by a bounded amount.
+
+Let $X=|A_u\cap A_v|$ with $u\neq v$, or $X=|A_u\cap F_v|$. Then
+\begin{equation}
+  \Exp[\Delta X\mid\calP]\le-\tfrac12\lambda X+O\Bigl(\lambda\frac{k^2}N\Bigr),\qquad \Exp[(\Delta X)^2\mid\calP]=O(\lambda k).
+  \label{eq:host-driftX}
+\end{equation}
+Every element $z$ of the intersection is lost if the pair $uz$ is deleted. The pairs that are added in one step form a matching, so an element can be gained only if one pair is added and the other one is already present or in $F$. There are $O(k)$ candidates.
+
+\emph{Noise.} Let the chain start at a packing with $A\in\calG_{a'}(F)$, and run it for $m_0=\lceil C_2/\lambda\rceil$ steps, where $C_2$ is a large constant. In the estimates below we follow it only until $A$ leaves $\calG_{a_0}(F)$. The kernel itself is not changed. Let $\varrho=\lambda$ for a statistic $Y$ and $\varrho=\lambda/2$ for a statistic $X$. Up to and including the stopping time we have
+\[
+  Y_i=(1-\varrho)^iY_0+\sum_{i'<i}(1-\varrho)^{i-1-i'}(\mathsf r_{i'}+\mathsf m_{i'+1}),
+\]
+where $\mathsf r_{i'}$ is the drift error and $\mathsf m_{i'+1}=\Delta Y_{i'}-\Exp[\Delta Y_{i'}\mid\mathcal F_{i'}]$ for the history $\mathcal F_{i'}$ through time $i'$. For $X$ we use the corresponding centred increment and an upper bound in place of equality. For fixed $i$ the geometric weights are deterministic and at most one, and the indicator that the chain has not stopped by $i'$ is $\mathcal F_{i'}$-measurable. The weighted increments, set to zero after stopping, are therefore bounded martingale differences with conditional variances summing to $O(ks)$ for $Y$ and to $O(k)$ for $X$. By Freedman's inequality the martingale part exceeds $u$ in absolute value at a given time $i\le m_0$ with probability at most $2\exp(-cu^2/(ks+u))$, where $s=1$ for the statistics $X$.
+
+For $Y$ we may assume $1\le s\le t$, since empty rectangles give zero. Take $u=\frac a4k^{9/10}\sqrt{st}$. If $t/s\ge C_3k^{1/5}$ for a large constant $C_3$, then the first test in~\eqref{eq:tests} holds with multiplier $a$ for trivial reasons, since $|Y|=O(ks)$. Otherwise $u=O(ks)$, so $u^2/(ks+u)\ge ck^{4/5}t$, which dominates the logarithm of the $N^{2t}$ possible choices at fixed sizes. So the bound holds simultaneously for all $S,T$ and all times $i\le m_0$, outside a negligible probability. For $X$ take $u=\frac a4k^{7/10}$. The exponent is at least $ck^{2/5}$, which is also sufficient.
+
+\emph{Conclusion.} The sum of the drift errors is $O(sk^{7/10})$ for $Y$ and $O(k^2/N)$ for $X$. Both are smaller than one eighth of the bounds in~\eqref{eq:tests} with multiplier $a$. So outside a negligible probability every statistic is at most $(a'+\frac a2)$ times its bound with multiplier one, up to and including the stopping time. If $a_0>a'+a$, this shows that the chain does not stop before time $m_0$. If $C_2$ is large enough, then $(1-\varrho)^{m_0}a'\le\frac a4$, and $A\in\calG_a(F)$ at time $m_0$.
+
+So for every starting point counted by $Z_{a'}$ the probability to be at time $m_0$ in the set counted by $Z_a$ is at least $1-\epsilon'$ with a negligible $\epsilon'$. The kernel is symmetric, hence doubly stochastic. Summing over the starting points gives $(1-\epsilon')Z_{a'}(F,d)\le Z_a(F,d)$. We have not used that the chain is irreducible.
+\end{proof}
+
+\subsection{The local law under the tests}
+\label{sec:host-restricted}
+
+\begin{proposition}
+\label{prop:host-restricted}
+Assume~\eqref{eq:host-assump}, let $a>0$ be fixed and suppose that $Z_a(F,d)>0$. Then~\eqref{eq:host-law} holds for the uniform law on the packings in $\Omega(F,d)$ whose free leave is in $\calG_a(F)$. It is not required that $\deg_F$ or $d$ be nearly constant beyond~\eqref{eq:host-assump}.
+\end{proposition}
+
+\begin{proof}
+We take $a=1$; the proof for other $a$ is the same. We follow Section~\ref{sec:pinning} and describe all steps, with emphasis on the changes. Let $\Prob$ refer to the restricted law, let $w(\calS)=\pb^{|E|}N^{-|\calB|}$, $\dfc(\calS)=\Prob(\calS)-M(\calS)$, and
+\[
+  \eta:=k^{-1/20},\qquad \epsilon_*:=\frac kN .
+\]
+For compatible prescriptions of bounded size $M(\calS)\asymp w(\calS)$.
+
+\emph{Marginal relations.} Let $\Gamma$ be the graph of the pairs used by $\calS$ and $r_i=d_i-\deg_Ei$. In the sums below $j'$ and $l$ run over all points for which the new pair $ij'$, respectively the new block $ijl$, is not already in $\calS$ and the resulting prescription is compatible. For every $i$, and for every pair $ij\notin\Gamma\cup F$ with $i\ne j$,
+\begin{align}
+  \sum_{j'}\dfc(\calS+ij')&=r_i\,\dfc(\calS)+O(h\,w(\calS)\,\epsilon_*),\label{eq:host-L}\\
+  \sum_l\dfc(\calS+ijl)&=\dfc(\calS)-\dfc(\calS+ij)+O(w(\calS)\,\epsilon_*).\label{eq:host-B}
+\end{align}
+For the probabilities both relations hold without error. For $M$ in place of $\dfc$, the first sum is $r_iM(\calS)\sum_{j'}r_{j'}/(Nh)$, and the points that are missing in the sum have total weight $O(k\cdot k)/(Nh)=O(k/N)$. In the second relation each of the $N-O(k)$ possible points $l$ contributes $M(\calS)/N$, and $M(\calS+ij)=O(\pb\,w(\calS))$.
+
+\emph{Paired toggles.} We use the edge comparison and the block comparison of Section~\ref{sec:toggles} with the present $j$. The points $a$ and $b$ are chosen such that the prescribed pairs are not in $F$. Toggles use only pairs that are free or covered, so they respect $F$. Lemma~\ref{lem:paired} holds without change on $\Omega(F,d)$. The restriction to $\calG_1(F)$ is not exactly preserved. But two toggles change a bounded number of free pairs. So they map packings with $A\in\calG_{1/2}(F)$ to packings with $A\in\calG_1(F)$. By Lemma~\ref{lem:host-smoothing}, and since each packing has at most $N^{O(1)}$ configurations, the sums of $\Prob$ over all forward and over all reverse configurations agree up to a negligible error. For $M$ the two sums are equal term by term. The toggles preserve $\Gamma$, and hence compatibility with $F$, as well as $|\calB|$, $|E|$ and all degrees $\deg_Ei$, and $M$ depends only on these. Negligible errors are omitted below. This is legitimate, since all weights $w(\calS)$ are bounded below by a fixed power of $N^{-1}$.
+
+\emph{Crude bound.} We claim that $\Prob(\calS)=O(w(\calS))$. The proof of Lemma~\ref{lem:crude} applies, with $\Lambda=h^j/N$ and Lemma~\ref{lem:host-chains}. In the edge comparison there are $N-O(k)$ choices of $b$ such that $xb$ is covered. In both comparisons the point $y$ is chosen among the free neighbours of $b$ such that $ya$ is covered. This excludes the points of $A_b\cap A_a$ and $A_b\cap F_a$, of which there are $O(k^{7/10})$ by~\eqref{eq:tests}. The upper bounds for the reverse configurations are not affected by $F$.
+
+\emph{Contraction.} Suppose that $|\dfc(\calS)|=O(w(\calS)\delta)$ for all fixed sizes, with $\epsilon_*\le\delta\le1$, and put $\epsilon=\eta\delta+\epsilon_*$. We claim that for chains of length $\ell\in\{j-1,j\}$ with given ends whose interior avoids all points of $\calS$
+\begin{equation}
+  \frac N{h^\ell}\sum\dfc(\calS+\text{chain})=\dfc(\calS)+O(w(\calS)\,\epsilon).
+  \label{eq:host-contraction}
+\end{equation}
+The sum is over all choices of distinct interior points, and incompatible prescriptions contribute zero. We follow the proof of Proposition~\ref{prop:contraction}.
+
+\emph{(a) Words with a dummy step.} Cut at a dummy step and sum over the loose points from the cut outwards. By~\eqref{eq:host-L} a real step contributes the factor $r_u/h=1+O(1/k)$, and by~\eqref{eq:host-B} a link with retained point $u$ contributes the factor one up to an additional free pair $xu$ and admissible errors, \emph{provided that} $xu\notin F$. If $xu\in F$, then the link contributes zero. In this case $u$ is still to be summed and has only $O(k)$ possible values. The remaining real or dummy step at $u$ carries weight $\pb/h=1/N$ or $1/N$, respectively, so replacing zero by the main term costs $O(w\delta k/N)$ in total. All other estimates are as before.
+
+\emph{(b) The centred product for $\Prob$.} We use the conventions in the proof of Proposition~\ref{prop:contraction}. Dummy steps may be loops, may coincide with links or with other steps, and may be pairs of $F$, and they are counted with multiplicity. A real step that is a loop, a link pair or a pair of $F$ gives zero for $\Prob$ and for $M$. With $\Tm=A/h-J/N$ we have $\|\Tm\|=O(k^{-1/10}\log N)$ on $\calG_1(F)$, including the change from $k$ to $h$. The unrestricted centred sum is bounded, for each packing, by $N\|\Tm\|^\ell\le N^{-10}$, and the crude bound gives $O(wN^{-10})$.
+
+\emph{(c) Repeated points.} The bound~\eqref{eq:repeat-bound} holds as before, since forbidden pairs only decrease the number of terms. So sequences with repetitions contribute $O(w\delta/h)$ to the centred sum of $\dfc$.
+
+\emph{(d) The centred product for $M$.} Write $m_0$ for the number of link occurrences beyond the first occurrence of each distinct link, denoted by $a$ in~\eqref{eq:repeat-bound}. For patterns with $m_0\ge\ell/10$ the bound $O(h^{-m_0})$ suffices. Otherwise there are at least $\ell-2-4m_0$ clean steps. Consider first the choices of points for which some clean step is a pair of $F$. The two end points of this step then have $O(Nk)$ instead of $N^2$ possible values. So these choices contribute $O(wk/N)=O(w\epsilon_*)$, no matter whether the steps are real or dummy. For all other choices of points, sum over real and dummy at each clean step. Since $M$ is a product and the end points of a clean step $uv$ occur on no other step, each clean step contributes the factor
+\[
+  \frac1N\Bigl(\frac{d_ud_v}{h^2}-1\Bigr)=O\Bigl(\frac1{kN}\Bigr)
+\]
+independently of the others. Whether a clean step is real does not influence the compatibility of the rest. We gain $k^{-(\ell-2-4m_0)}\le N^{-10}$.
+
+Together (b), (c) and (d) show that the centred product contributes $O(w\epsilon)$ over distinct interior points. With~(a) this proves~\eqref{eq:host-contraction}.
+
+\emph{Improvement.} In the edge comparison fix a fresh point $b$ with $xb\notin F$. As in~\eqref{eq:edge-skeleton},
+\[
+  \sum_{y,u,v}\dfc(\calS,xa,yb,xbu,yav)=\sum_{y,u,v}\dfc(\calS,xb,ya,xau,ybv)+O(w\,\pb h\,\epsilon).
+\]
+Sum over $u$ and $v$ by~\eqref{eq:host-B} and over $y$ by~\eqref{eq:host-L}. The $O(k)$ points $y$ with $ya\in F$ or $yb\in F$ have to be omitted, which costs a relative error $O(\delta k/N)$. The multipliers $r_b$ and $r_a$ are $h+O(1)$. So $\dfc(\calS,xa)-\dfc(\calS,xb)=O(w\,\pb\,\epsilon)$. Averaging over all fresh $b$ with $xb\notin F$ by~\eqref{eq:host-L} gives $\dfc(\calS,xa)=\pb\,\dfc(\calS)+O(w\,\pb\,\epsilon)$. In the block comparison fix a fresh point $a$ with $xa\notin F$. As in~\eqref{eq:block-skeleton} we get
+\[
+  \sum_{y,v}\dfc(\calS,xa,yb,xbc,yav)=\frac1h\sum_{y,z,u,v}\dfc(\calS,xb,bc,ya,xcz,xau,ybv)+O(w\,\pb^2\epsilon),
+\]
+and the same summations, which use that $xa$ and $xc$ are not in $F$, give $h\,\dfc(\calS,xa,xbc)=\dfc(\calS,xb,bc)+O(w\,\pb^2\epsilon)$. Averaging over $a$ we obtain $\dfc(\calS,xbc)=N^{-1}\dfc(\calS)+O(wN^{-1}\epsilon)$. By induction on the size of the prescription, starting from $\dfc(\emptyset)=0$, the hypothesis holds with $O(\epsilon)$ instead of $\delta$. Start with $\delta=1$ and iterate $\lceil40/\kappa\rceil$ times. As $\eta^{40/\kappa}=k^{-2/\kappa}=O(N^{-2})$, we end with $\delta=O(\epsilon_*)=O(k/N)$. Only finitely many sizes of prescriptions occur.
+\end{proof}
+
+\subsection{Changing the forbidden graph}
+\label{sec:host-switch}
+
+\begin{lemma}
+\label{lem:host-switch}
+Assume~\eqref{eq:host-assump}. Let $a_1,a_2,a_3,a_4$ be distinct points with $a_1a_2,a_3a_4\in F$ and $a_1a_3,a_2a_4\notin F$, and let $F'=F-a_1a_2-a_3a_4+a_1a_3+a_2a_4$. Then
+\begin{equation}
+  |Z_1(F',d)-Z_1(F,d)|=O\Bigl(\frac kN\Bigr)\bigl(Z_1(F',d)+Z_1(F,d)\bigr).
+  \label{eq:host-switch}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $F_0=F-a_1a_2-a_3a_4$, and let $d^+$ be the list $d$ with $1$ added at the four points. A packing in $\Omega(F,d)$ is the same as a packing in $\Omega(F_0,d^+)$ in which the pairs $a_1a_2$ and $a_3a_4$ are free. The two free leaves differ only in these two pairs. So if one of them passes the tests~\eqref{eq:tests} with multiplier $\frac12$ or $1$, relative to its own forbidden graph, the other one passes them with multiplier $1$ or $2$, respectively. Hence $Z_1(F,d)$ lies between the numbers of packings in $\Omega(F_0,d^+)$ with $a_1a_2,a_3a_4$ free that pass the tests with multipliers $\frac12$ and $2$. By Lemma~\ref{lem:host-smoothing} these two numbers differ from each other, and from the corresponding number for the multiplier $1$, by a negligible proportion of $Z_1(F_0,d^+)$. The same holds for $F'$ and the pairs $a_1a_3,a_2a_4$.
+
+If one of $Z_1(F,d)$, $Z_1(F',d)$ is positive, then $Z_2(F_0,d^+)>0$, and $Z_1(F_0,d^+)>0$ by Lemma~\ref{lem:host-smoothing}. By Proposition~\ref{prop:host-restricted} both pairs of pairs are free with probability $(1+O(k/N))\,d_{a_1}^+d_{a_2}^+d_{a_3}^+d_{a_4}^+/(\sum d_i^+)^2$ under the restricted law on $\Omega(F_0,d^+)$. The main term is the same for both and of order $(k/N)^2$. So the negligible errors do not matter, and~\eqref{eq:host-switch} follows.
+\end{proof}
+
+Consider a bounded number of graphs $G_1,\dots,G_q$ with prescribed degrees $k+O(1)$ that are disjoint and avoid a graph $F_*$ of maximum degree $O(k)$, as in Proposition~\ref{prop:gap}. Every switching changes the union $F=G_1+\dots+G_q+F_*$ as in Lemma~\ref{lem:host-switch}. Since $k^3=o(N)$, Corollary~\ref{cor:moments} shows the following.
+
+\begin{corollary}
+\label{cor:host-restricted-moments}
+Let $\QQ_*$ be the uniform law on these tuples, and let $d$ be a list with $d_i=k+O(1)$. If $\mathsf Z:=Z_1(G_1+\dots+G_q+F_*,d)$ is not identically zero, it is positive everywhere, and $\Exp_{\QQ_*}[(\mathsf Z/\Exp\mathsf Z)^s]=1+o(1)$ for $s=2,4,8$.
+\end{corollary}
+
+\subsection{The tests for random graphs}
+
+\begin{lemma}
+\label{lem:host-random}
+Let $G$ be a uniform graph with degrees $d_i=k+O(1)$ that avoids a fixed graph $F_*$ of maximum degree $O(k)$. For every fixed $a>0$, outside a negligible probability $G\in\calG_a(F_*)$. The same is true if the last test in~\eqref{eq:tests} is required for any family of $N^{O(1)}$ fixed sets of size $O(k)$ in place of the sets $F_j$.
+\end{lemma}
+
+\begin{proof}
+Let $r=\frac12\sum d_i$ be the number of edges. Consider the chain that chooses each of the replacements of two edges $u_1u_2,u_3u_4$ by $u_1u_3,u_2u_4$ with probability $1/(C_1r^2)$ and performs it if the result is a simple graph that avoids $F_*$. The kernel is symmetric. For a given edge all but $O(k^2)$ of the $2(r-1)$ replacements that remove it are permitted. So it is deleted with probability $\lambda(1+O(k/N))$, where $\lambda=2/(C_1r)$. A pair $uv$ that is not an edge is added with probability at most $d_ud_v/(C_1r^2)=\lambda\frac kN(1+O(1/k))$. In each row the total rate of additions equals the total rate of deletions, which is $\lambda(k+O(1))$. The positive deviations of the addition rates from $\lambda k/N$ sum to $O(\lambda)$ per row by the pointwise bound, and the signed sum is $O(\lambda)$ by degree preservation. Hence the sum of absolute deviations is $O(\lambda)$. This gives the estimates~\eqref{eq:host-driftY} and~\eqref{eq:host-driftX} for all $G$, without a stopping time, where the error in the first one is even $O(\lambda s)$. The two edges that are added are disjoint.
+
+Start the chain with the uniform law, which is stationary, and run it for $\lceil10\log N/\lambda\rceil$ steps. The initial values of the statistics are at most polynomial in $N$ and contribute $O(N^{-2})$ at the end. The squares of the geometric weights sum to $O(1/\lambda)$, so the variance and the tail bounds in the proof of Lemma~\ref{lem:host-smoothing} are valid here too. The law at the end is uniform.
+\end{proof}
+
+If $G_1,\dots,G_q$ is a uniform tuple of disjoint graphs avoiding $F_*$, then each $G_i$ is uniform given the others. So outside a negligible probability each $G_i$ passes the tests with any fixed multiplier relative to the union of $F_*$ and all other graphs.
+
+\subsection{Deleting three groups of points}
+\label{sec:host-deletion}
+
+We now assume the hypotheses of Theorem~\ref{thm:host-law}. So $\deg_F$ and $d$ are constant outside $O(k^2)$ points. Our aim is the following statement.
+
+\begin{proposition}
+\label{prop:host-tests}
+Let $\Omega(F,d)\ne\emptyset$ be as in Theorem~\ref{thm:host-law}, and let $a>0$ be fixed. Under the uniform law on $\Omega(F,d)$ the probability that $A\notin\calG_a(F)$ is negligible.
+\end{proposition}
+
+Let $\calP\in\Omega(F,d)$, and let $A$ be its free leave. Let $R$ be a sequence of $3k$ distinct points of $V$, divided into three consecutive groups $R_1,R_2,R_3$ of $k$ points. Put
+\[
+  V'=V\setminus R,\qquad N'=N-3k,\qquad F_*=F[V'],\qquad A'=A[V'].
+\]
+We call $(\calP,R)$ \emph{admissible} if
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+  \item at all points of $R$ the degrees in $F$ and in $A$ have their typical values, every pair $rs$ in $R$ is covered by a block, and the third point $t_{rs}$ of this block is in $V'$,
+  \item the sets $F_r$, $A_r$ $(r\in R)$ and $\{t_{rs}\}$ $(r,s\in R)$ are pairwise disjoint subsets of $V'$.
+\end{enumerate}
+The \emph{pattern} of an admissible pair consists of $R$, the points $t_{rs}$ and the sets $A_r$, $r\in R$. For $r\in R$ the blocks through $r$ that contain no other point of $R$ define a perfect matching $M_r$ of the set
+\[
+  U_r=V'\setminus\bigl(F_r\cup A_r\cup\{t_{rs}:s\in R\setminus\{r\}\}\bigr).
+\]
+All these sets have the same even size $L'=N'-O(k)$. Let $T_i$ be the union of the matchings $M_r$ with $r\in R_i$. It belongs to the palette class $\calT'_i$ on $V'$ with the colours $R_i$ and the supports $U_r$. By~(b) a point misses at most two colours of a group, and at most $O(k^2)$ points miss a colour. The graph $A'$ has the degrees $d'_u=d_u-|\{r\in R:u\in A_r\}|\ge d_u-1$, which are determined by the pattern and are constant outside $O(k^2)$ points.
+
+\begin{lemma}
+\label{lem:host-bijection}
+For a fixed pattern the admissible pairs $(\calP,R)$ with this pattern correspond bijectively to the data consisting of
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item pairwise disjoint graphs $A',T_1,T_2,T_3$ on $V'$ that avoid $F_*$, where $A'$ has the degree list $d'$ and $T_i\in\calT'_i$,
+  \item a packing on $V'$ that covers exactly the pairs outside $F_*+A'+T_1+T_2+T_3$,
+  \item for each $i$ a colouring of $T_i$ by perfect matchings $M_r$ of $U_r$, $r\in R_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The packing in~(ii) consists of the blocks inside $V'$. Conversely, add to it the triangles $\{r\}\cup e$ with $e\in M_r$ and the triangles $\{r,s,t_{rs}\}$. A pair $rv$ with $v\in V'$ is forbidden if $v\in F_r$, free if $v\in A_r$, and otherwise covered exactly once. Pairs inside $R$ are covered once, and so are the pairs inside $V'$ that are outside $F_*+A'$.
+\end{proof}
+
+We call the pair, or the corresponding data, \emph{good} if
+\begin{equation}
+  T_i\in\calG_1\Bigl(F_*+A'+\sum_{i'\ne i}T_{i'}\Bigr)\quad\text{on }V'\text{ for }i=1,2,3 .
+  \label{eq:host-good}
+\end{equation}
+
+\begin{lemma}
+\label{lem:host-sampling}
+Let $R$ be a uniformly random sequence of $3k$ distinct points. Then, uniformly over \emph{all} $\calP\in\Omega(F,d)$, the pair $(\calP,R)$ is admissible and good with probability $1-o(1)$.
+\end{lemma}
+
+\begin{proof}
+Fix $\calP$. \emph{Admissibility.} Sampled points that are atypical, sampled pairs that are not covered, and blocks with three sampled points cost $O(k^3/N)$. Two sampled points have a common neighbour in $A+F$ with probability $O(k^2\cdot k^2/N)$ in total, since all degrees are $O(k)$. The third points of two sampled pairs with a common point are different, and for disjoint pairs they agree with probability $O(1/N)$. So coincidences of third points cost $O(k^4/N)$. The point $t_{rs}$ is not a neighbour of $r$ or $s$ in $A+F$, and it is a neighbour of another sampled point with probability $O(k/N)$. This costs $O(k^4/N)$.
+
+\emph{Rectangles.} We now sample the $3k$ points independently and uniformly with replacement. They are distinct with probability $1-o(1)$, so it suffices to show that the remaining properties fail with negligible probability in this model. For $r\in V$ let $\mathsf Q_r$ be the adjacency matrix of the matching of all pairs $uu'$ such that $\{r,u,u'\}$ is a block. For a random point $r$ its mean is $\frac1N(J-I-F-A)$, since each covered pair has exactly one third point. Let $X$ be the sum of the centred matrices $\mathsf Q_r-\Exp\mathsf Q_r$ over the $k$ sampled points of one group. They are independent and have norm at most $2$. In the expansion of $\Exp\tr X^{2q}$ only words in which every index occurs at least twice contribute. There are $O_q(k^q)$ such words, and each contributes $O_q(N)$. So $\Exp\tr X^{2q}=O_q(Nk^q)$, and $\Prob(\|X\|>k^{4/5})=O_q(Nk^{-3q/5})$. This is negligible, as $q$ is arbitrary. For distinct points and an admissible pattern the restriction of $\sum_{r\in R_i}\mathsf Q_r$ to $V'$ is $T_i$. The difference between $\frac kN(J-I-F-A)$ and $\frac k{N'}J$ on $V'$ has norm $O(k^2/N)$. Therefore $\|T_i-\frac k{N'}J\|\le2k^{4/5}$, which implies the first test for $T_i$.
+
+\emph{Intersections with fixed sets.} Let $u\in V'$, and let $\mathsf W\in\{F_v,A_v\}$ for some $v$. The matching $\mathsf Q_r$ of a random point $r$ maps $u$ into $\mathsf W$ with probability $O(k/N)$, because each pair $uu'$ has at most one third point. So the probability that this happens for $q$ of the $k$ sampled points of a group is $O_q((k^2/N)^q)$. For each fixed $K>0$, choose a constant $q=q(K)$ large enough that $N^2(k^2/N)^q=O(N^{-K})$. A union bound over $u$ and $\mathsf W$ then shows that $|(T_i)_u\cap F_v|<q$ and $|(T_i)_u\cap A_v|<q$ outside probability $O(N^{-K})$.
+
+\emph{Intersections of two moving rows.} Consider $(T_i)_u\cap(T_{i'})_v$, where $u\ne v$ if $i=i'$. A common element is witnessed by two sampled points $r,r'$ that are matched, respectively, with $u$ and with $v$ through the same point $u'$, that is, $\{r,u,u'\}$ and $\{r',v,u'\}$ are blocks. If $u=v$, then $r=r'$, which is impossible for two different positions with distinct points. If $u\ne v$, then $r\neq r'$, since $\mathsf Q_r$ is a matching. For two different positions in the sample the probability of being a witness is at most $\sum_{u'}N^{-2}\le1/N$. For distinct sampled points a given position occurs at most once as the first and at most once as the second element of a witness. Greedily selecting a witness and discarding all those incident to its positions removes at most three at a time. Thus $3q$ witnesses force $q$ on disjoint pairs of positions. For each fixed choice the witness events are independent in the original sampling with replacement, so a union bound gives $(3k)^{2q}N^{-q}$ before conditioning on distinctness. Choosing $q=q(K)$ large enough that $N^2(3k)^{2q}N^{-q}=O(N^{-K})$ and taking a union bound over $u,v$ shows that $|(T_i)_u\cap(T_{i'})_v|<3q$ outside probability $O(N^{-K})$.
+
+For fixed $K$ even the sum of the bounds for the four graphs in the last test is $O_K(1)<k^{7/10}$ for large $N$. Thus the probability of admissibility and failure of~\eqref{eq:host-good} is negligible, since conditioning on distinctness costs a factor $1+o(1)$.
+\end{proof}
+
+\subsection{Coloured data at a fixed pattern}
+
+Fix a pattern for which good data exist. Let $\calD'$ be the set of all data as in~(i) and~(ii) of Lemma~\ref{lem:host-bijection} that satisfy~\eqref{eq:host-good}. We do not require that the graphs $T_i$ have colourings. Let $\Prob_{\calD'}$ be the uniform law on $\calD'$. As in Section~\ref{sec:three} let $f_i(T_i)$ be the number of colourings of $T_i$, divided by its mean over the class $\calT'_i$.
+
+\begin{lemma}
+\label{lem:host-eighth}
+Uniformly over all patterns for which good data exist:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item $\Exp_{\calD'}[f_1f_2f_3]=1+o(1)$.
+  \item Let $\mathcal E_0$ be an event that is determined by $A'$. If the probability of $\mathcal E_0$ is negligible for a uniform graph with degrees $d'$ that avoids $F_*$ and two other given graphs, uniformly over all graphs of maximum degree $O(k)$ in place of these two, then $\Exp_{\calD'}[\one_{\mathcal E_0}f_1f_2f_3]$ is negligible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\{i,i',l\}=\{1,2,3\}$, and let $\QQ_l$ be the uniform law on the triples $(A',T_i,T_{i'})$ of disjoint graphs that avoid $F_*$ and have the prescribed degrees. Put
+\[
+  \mathsf F_l:=F_*+A'+T_i+T_{i'},\qquad W_l:=Z_1(\mathsf F_l,d^{(l)}),
+\]
+on $V'$, where $d^{(l)}$ is the degree list of $\calT'_l$. The free leave of a packing counted by $W_l$ is the graph $T_l$. So $W_l$ counts the ways to complete $(A',T_i,T_{i'})$ to data as in~(i) and~(ii) such that the condition~\eqref{eq:host-good} holds for the index $l$. Let $W^*_l\le W_l$ be the number of completions for which it holds for all three indices. Then the law of $(A',T_i,T_{i'})$ under $\Prob_{\calD'}$ has the density $W^*_l/\Exp_{\QQ_l}W_l^*$ with respect to $\QQ_l$. Since good data exist, $W_l$ is not identically zero, and Corollary~\ref{cor:host-restricted-moments} applies to it.
+
+We claim that
+\begin{equation}
+  \Exp_{\QQ_l}W^*_l=(1+o(1))\,\Exp_{\QQ_l}W_l .
+  \label{eq:host-Wstar}
+\end{equation}
+By Lemma~\ref{lem:host-random}, outside a set of triples of negligible $\QQ_l$-probability, $T_i$ passes the tests with multiplier $\frac14$ relative to $F_*+A'+T_{i'}$, and $T_{i'}$ relative to $F_*+A'+T_i$. Suppose that this is the case, and that $T_l$ passes the tests with multiplier $\frac14$ relative to $\mathsf F_l$. Then
+\[
+  |(T_i)_u\cap(T_l)_v|\le|(T_l)_v\cap(\mathsf F_l)_u|\le\tfrac14k^{7/10}\qquad\text{for all }u,v,
+\]
+so $T_i$ satisfies~\eqref{eq:host-good} with multiplier $\frac12$, and the same holds for $T_{i'}$. Hence $W_l^*\ge Z_{1/4}(\mathsf F_l,d^{(l)})$, and by Lemma~\ref{lem:host-smoothing} this is $(1-o(1))W_l$, uniformly. The exceptional triples contribute a negligible part to $\Exp_{\QQ_l}W_l$, by the Cauchy--Schwarz inequality and the second moment of $W_l$. This proves~\eqref{eq:host-Wstar}.
+
+So the density $g_l:=W^*_l/\Exp_{\QQ_l}W^*_l$ is at most $(1+o(1))W_l/\Exp_{\QQ_l}W_l$, and
+\begin{equation}
+  \Exp_{\QQ_l}g_l^4=1+o(1),\qquad \Exp_{\QQ_l}g_l^8=1+o(1).
+  \label{eq:host-density}
+\end{equation}
+By Proposition~\ref{prop:tuples}, $f_i\to1$ in $\QQ_l$-probability and $\Exp_{\QQ_l}[(f_if_{i'})^2]=1+o(1)$. For each $i$ choose $l\ne i$. Every event $B$ of the triple satisfies $\Prob_{\calD'}(B)\le(\Exp_{\QQ_l}g_l^2)^{1/2}\QQ_l(B)^{1/2}$, with bounded first factor by~\eqref{eq:host-density}. Thus $f_i\to1$ in $\Prob_{\calD'}$-probability for all three indices, and therefore $\Exp_{\calD'}[f_1f_2f_3]\ge1-o(1)$. Let $\mathcal E_0$ be an event that is determined by $A'$. Since $A'$ belongs to all three triples, Hölder's inequality gives
+\begin{equation}
+\begin{split}
+  \Exp_{\calD'}[\one_{\mathcal E_0}f_1f_2f_3]
+  &\le\prod_{l=1}^3\Bigl(\Exp_{\calD'}\bigl[\one_{\mathcal E_0}(f_if_{i'})^{3/2}\bigr]\Bigr)^{1/3},\\
+  \Exp_{\calD'}\bigl[\one_{\mathcal E_0}(f_if_{i'})^{3/2}\bigr]
+  &=\Exp_{\QQ_l}\bigl[\one_{\mathcal E_0}\,g_l\,(f_if_{i'})^{3/2}\bigr]
+  \le\bigl(\Exp_{\QQ_l}[\one_{\mathcal E_0}g_l^4]\bigr)^{1/4}\bigl(\Exp_{\QQ_l}[(f_if_{i'})^2]\bigr)^{3/4}.
+\end{split}
+\label{eq:host-holder}
+\end{equation}
+If $\mathcal E_0$ is the full event, the right-hand sides are $1+o(1)$. This proves~(i). In general $\Exp_{\QQ_l}[\one_{\mathcal E_0}g_l^4]\le(\QQ_l(\mathcal E_0)\,\Exp_{\QQ_l}g_l^8)^{1/2}$. Under $\QQ_l$ the graph $A'$ is uniform, given $T_i$ and $T_{i'}$, among the graphs with degrees $d'$ that avoid $F_*+T_i+T_{i'}$. So $\QQ_l(\mathcal E_0)$ is negligible under the assumption in~(ii).
+\end{proof}
+
+In part~(ii) a negligible probability for random graphs is transferred to the law with density proportional to $f_1f_2f_3$, although the second moment of $f_i$ is only known up to $1+o(1)$. This is possible because $\mathcal E_0$ depends on the uncoloured graph $A'$ alone and the density $g_l$ has a bounded eighth moment.
+
+\subsection{Returning to the original packing}
+\label{sec:host-return}
+
+\begin{proof}[Proof of Proposition~\ref{prop:host-tests}]
+Let $\calP$ be uniform in $\Omega(F,d)$, and let $R$ be an independent uniform sequence of $3k$ distinct points. Let $\mathcal E_0$ be the event that $A'\notin\calG_{a/2}(F_*)$ on $V'$. By Lemma~\ref{lem:host-bijection}, conditionally on a given pattern and on~\eqref{eq:host-good}, the corresponding data are uniform among all good data with a colouring of $T_1,T_2,T_3$. So the uncoloured part has the density $f_1f_2f_3/\Exp_{\calD'}[f_1f_2f_3]$ with respect to $\Prob_{\calD'}$. By Lemma~\ref{lem:host-random} the event $\mathcal E_0$ satisfies the assumption of Lemma~\ref{lem:host-eighth}(ii). Hence $\mathcal E_0$ has a negligible conditional probability, uniformly in the pattern, and therefore
+\begin{equation}
+  \Prob\bigl((\calP,R)\text{ is admissible and good, and }\mathcal E_0\text{ holds}\bigr)\quad\text{is negligible.}
+  \label{eq:host-joint}
+\end{equation}
+
+On the other hand fix a packing $\calP$ with $A\notin\calG_a(F)$. Choose one of the tests~\eqref{eq:tests} that fails for $A$ with multiplier $a$, depending only on $\calP$. We claim that, with probability $1-o(1)$ over $R$, uniformly in $\calP$, the pair $(\calP,R)$ is admissible and good and the restriction of this test fails for $A'$ with multiplier $\frac a2$. The first part is Lemma~\ref{lem:host-sampling}. Suppose that the test is a bound for $A_u\cap A_v$ or for $A_u\cap F_v$. The points $u,v$ are in $V'$ with probability $1-O(k/N)$. For an admissible pattern the point $u$ lies in at most one of the sets $A_r$, $r\in R$, so the intersection loses at most one element. Now suppose that the test is a rectangle $S,T$ with $s=|S|\le t=|T|$, so that $|A(S,T)-\frac kNst|>ak^{9/10}\sqrt{st}$. Let $S'=S\cap V'$ and $T'=T\cap V'$. The expected value of $A(S,T)-A(S',T')$ is $O(\frac kN\cdot ks)$, because $A(S,T)=O(ks)$. Also $\Exp(st-|S'||T'|)\le(6k/N)st$ by a union bound on deletion of either coordinate. Since $N/N'=1+O(k/N)$, the expected absolute change of the centring term is $O(k^2st/N^2)=O(k^2s/N)$. Both are $o(k^{9/10}\sqrt{st})$. By Markov's inequality the test for $S',T'$ fails for $A'$ with multiplier $\frac a2$ with probability $1-o(1)$. This proves the claim.
+
+Consequently the probability in~\eqref{eq:host-joint} is at least $(1-o(1))\,\Prob(A\notin\calG_a(F))$, and so $\Prob(A\notin\calG_a(F))$ is negligible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:host-law}]
+By Proposition~\ref{prop:host-tests} the uniform law on $\Omega(F,d)$ and its restriction to $\calG_1(F)$ differ by a negligible amount in total variation, and $Z_1(F,d)>0$. Proposition~\ref{prop:host-restricted} gives~\eqref{eq:host-law} for the restricted law. The main terms are bounded below by a fixed power of $N^{-1}$, so the negligible difference can be absorbed.
+\end{proof}
+
+\begin{remark}
+\label{rem:no-circularity}
+The order of the argument is as follows. Lemma~\ref{lem:host-smoothing}, Proposition~\ref{prop:host-restricted}, Lemma~\ref{lem:host-switch} and Corollary~\ref{cor:host-restricted-moments} concern packings that pass the tests, for every $F$ and $d$ with~\eqref{eq:host-assump}. No statement about all packings in some $\Omega(F,d)$ is used before Proposition~\ref{prop:host-tests}. In the proof of that proposition the restricted statements are applied to the smaller point set $V'$, with forbidden graphs $\mathsf F_l$ that contain $A'$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+\label{sec:host-main}
+
+We return to the setting of Section~\ref{sec:three}, with $H=3k$ and $N=n-H$.
+
+\begin{proposition}
+\label{prop:host}
+We have $w>0$, and $\Exp_\QQ[(W/w)^4]=1+O(k^3/N)$.
+\end{proposition}
+
+\begin{proof}
+As observed before Lemma~\ref{lem:exchangeable}, $W(T_1,T_2)>0$ for some disjoint pair.
+
+By definition $W(T_1,T_2)=|\Omega(T_1+T_2,d^{(3)})|$. Let $(T'_1,T'_2)$ arise from $(T_1,T_2)$ by a switching in the sense of Proposition~\ref{prop:gap}, with $F_*=\emptyset$. Then $T_1'+T_2'$ arises from $F=T_1+T_2$ as in Lemma~\ref{lem:host-switch}. With $F_0$ and $d^+$ as in the proof of that lemma, for $d=d^{(3)}$,
+\[
+  W(T_1,T_2)=|\Omega(F_0,d^+)|\;\Prob(a_1a_2,a_3a_4\text{ free}),\qquad
+  W(T'_1,T'_2)=|\Omega(F_0,d^+)|\;\Prob(a_1a_3,a_2a_4\text{ free}),
+\]
+where $\Prob$ is uniform on $\Omega(F_0,d^+)$ when nonempty. Every packing counted by $W(T_1,T_2)$ lies in $\Omega(F_0,d^+)$, so $W(T_1,T_2)>0$ implies $\Omega(F_0,d^+)\ne\emptyset$.
+
+The same holds for the switched pair. If the set is empty, both counts vanish and~\eqref{eq:host-ratio} is automatic. Otherwise, outside $O(k^2)$ points the degrees in $F_0$ are $2k$ and $d^+=k$. So Theorem~\ref{thm:host-law} applies. Both probabilities are $(1+O(k/N))$ times the same positive number, and hence
+\begin{equation}
+  W(T'_1,T'_2)=\Bigl(1+O\Bigl(\frac kN\Bigr)\Bigr)W(T_1,T_2).
+  \label{eq:host-ratio}
+\end{equation}
+Now Corollary~\ref{cor:moments} with $\psi=W$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\kappa=\frac1{200}$ and $k=\lfloor n^{\kappa}\rfloor$. Proposition~\ref{prop:host} verifies the assumptions of Corollary~\ref{cor:reduction}, which gives $\log S_n=L_n+cn+C_0+o(1)$.
+\end{proof}
+
+\begin{corollary}[Transfer from random graphs to leaves]
+\label{cor:transfer}
+Fix $0<\alpha<\frac1{100}$, and let $H\asymp n^\alpha$ with $n$ admissible. Then
+\[
+  \Exp_I\bigl[\col_\tau(\calL)\bigm|d=d^*\bigr]=(1+o(1))\,\Exp_\GG[\col_\tau].
+\]
+That is, $\calR(n,H)\to1$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:reduction}, $\calR(n,H)=(1+o(1))S_n/U_H$. By Theorem~\ref{thm:main} and Proposition~\ref{prop:ledger}, $S_n$ and $U_H$ have the same asymptotics.
+\end{proof}
+
+We emphasize what is not proved. Corollary~\ref{cor:transfer} concerns the mean of the number of colourings of the leave. We do not show that this number is concentrated under the law of the leave, and we do not estimate the second moment of the number of triangle decompositions of the complement of a random graph.
+
+\subsection{Fixed configurations in a random system}
+\label{sec:configurations}
+
+Theorem~\ref{thm:main} uses Theorem~\ref{thm:host-law} only for prescribed free pairs. Prescribed blocks give Theorem~\ref{thm:config}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:config}]
+\emph{(i)} Let $X=\bigcup_{B\in\calQ}B$ be the set of covered points, $x=|X|\le3b$, and $\partial\calQ=\bigcup_{B\in\calQ}\binom B2$, so $|\partial\calQ|=3b$. Let $\kappa=\frac1{200}$, $k=\lfloor n^\kappa\rfloor$, $H=3k$, and keep the notation of Section~\ref{sec:three}. Call a pair $(R,\tau)$ \emph{admitted} if $R\cap X=\emptyset$ and $\im\tau\cap X=\emptyset$. Let $S_n(\calQ)$ be the number of systems on $[n]$ that contain $\calQ$, and for an admitted pair $(R,\tau)$ let $Q_H(\calQ)$ be the number of those that realize $\tau$. By relabelling points outside $X$, $Q_H(\calQ)$ does not depend on the admitted choice of $(R,\tau)$.
+
+\emph{Pattern.} In a fixed system containing $\calQ$, let $R$ be uniform among all $H$-subsets of $[n]$. The probability of an internal block is $O(H^3/n)$, and that of two reserve pairs having the same third point is $O(H^4/n)$, since the pairs must be disjoint and three of their points determine the fourth. Also $\Prob(R\cap X\ne\emptyset)\le xH/n$, and the expected number of reserve pairs with third point in $X$ is $xm/n$. Each successful reserve determines exactly one injection. Counting incidences with admitted patterns in two ways gives
+\[
+  \binom{n-x}H(N-x)_m\,Q_H(\calQ)
+  =\bigl(1+O_b(H^4/n)\bigr)\binom nH\,S_n(\calQ).
+\]
+Since $\binom{n-x}H/\binom nH=1-O_b(H/n)$ and $(N-x)_m/(N)_m=1-O_b(m/N)$, we obtain $S_n(\calQ)=(1+o(1))\,(N)_m\,Q_H(\calQ)$. The empty prescription gives $S_n=(1+o(1))\,(N)_m\,Q_H$.
+
+\emph{Packings that contain $\calQ$.} Fix an admitted $(R,\tau)$. Let $\calD^{\calQ}$ be the set of all $(\calP,T_1,T_2,T_3)\in\calD$ with $\calQ\subseteq\calP$, and let $W^{\calQ}(T_1,T_2)$ be the number of packings counted by $W(T_1,T_2)$ that contain $\calQ$. Put $F=T_1+T_2$. For each packing counted by $W$ the third graph is uniquely $T_3=\calL(\calP)\setminus F$. If $\calQ\subseteq\calP$, no pair of $\partial\calQ$ belongs to the leave. Thus $W^{\calQ}=0$ if $F$ meets $\partial\calQ$. Otherwise $(\calQ,\emptyset)$ is compatible and has $M(\calQ,\emptyset)=N^{-b}$ by~\eqref{eq:host-M}. We have $\Delta(F)\le2k$ and $k-2\le d_v^{(3)}\le k$, with $\deg_F(v)=2k$ and $d_v^{(3)}=k$ outside the $O(k^2)$ points of $\im\tau$. When $W>0$ apply Theorem~\ref{thm:host-law} to $\Omega(F,d^{(3)})$. When $W=0$ both counts vanish. Consequently, uniformly over disjoint pairs,
+\begin{equation}
+  W^{\calQ}(T_1,T_2)=\Bigl(1+O\Bigl(\frac kN\Bigr)\Bigr)N^{-b}\,W(T_1,T_2)\,\one[F\cap\partial\calQ=\emptyset].
+  \label{eq:WQ}
+\end{equation}
+Put $\calE=\{F\cap\partial\calQ=\emptyset\}$. By symmetry on $V\setminus\im\tau$ and $|F|\le Nk$, we have $\QQ(\calE^c)\le 3bNk/\binom{N-m}2=O_b(k/N)$. By Proposition~\ref{prop:host} and Cauchy--Schwarz,
+\[
+  \frac{\Exp_\QQ[W\one_{\calE^c}]}{w}
+  \le \bigl(\Exp_\QQ[(W/w)^4]\bigr)^{1/4}\QQ(\calE^c)^{1/2}=o(1).
+\]
+Therefore
+\begin{equation}
+  |\calD^{\calQ}|=N_\QQ\Exp_\QQ W^{\calQ}=(1+o(1))\,N^{-b}\,|\calD|,\qquad
+  g^{\calQ}:=\frac{W^{\calQ}}{\Exp_\QQ W^{\calQ}}\le(1+o(1))\,\frac Ww .
+  \label{eq:DQ}
+\end{equation}
+
+\emph{Colourings.} Under the uniform law on $\calD^{\calQ}$ the pair $(T_1,T_2)$ has the density $g^{\calQ}$ with respect to $\QQ$. Since $\Exp_\QQ g^{\calQ}=1$, Jensen's inequality,~\eqref{eq:DQ} and Proposition~\ref{prop:host} give
+\[
+  1\le\Exp_\QQ[(g^{\calQ})^4]\le(1+o(1))\,\Exp_\QQ[(W/w)^4]=1+o(1).
+\]
+The permutation $\varsigma$ in the proof of Lemma~\ref{lem:exchangeable}(iii) can be extended by the identity outside $\im\tau$. Then it fixes $X$ and maps $\calD^{\calQ}$ to itself, so $f_1(T_1),f_2(T_2),f_3(T_3)$ are exchangeable under this law too. The estimates of Proposition~\ref{prop:tuples} under $\QQ$ are unchanged. Thus the lower and upper bounds in the proof of Proposition~\ref{prop:three}, with density $g^{\calQ}$ and the uniform law on $\calD^{\calQ}$, give $\Exp_{\calD^{\calQ}}[f_1f_2f_3]=1+o(1)$. Since $X\subseteq V$, the bijection in the proof of Lemma~\ref{lem:exchangeable}(ii) restricts exactly to the systems containing $\calQ$. Hence
+\[
+  Q_H(\calQ)=c_\circ^3\,|\calD^{\calQ}|\,\Exp_{\calD^{\calQ}}[f_1f_2f_3]=(1+o(1))\,N^{-b}\,Q_H,
+\]
+by~\eqref{eq:DQ} and Proposition~\ref{prop:three}. As $N^{-b}=(1+o(1))n^{-b}$, this proves~\eqref{eq:config}. For fixed $b$ there are finitely many $\calQ$ up to relabelling, so the estimate is uniform.
+
+\emph{(ii)} There are $(n)_v/\mathrm{aut}(\calQ)=(1+o(1))n^v/\mathrm{aut}(\calQ)$ copies of $\calQ$ on $[n]$. Sum~\eqref{eq:config} over them.
+
+\emph{(iii)} Fix $j\ge1$. The $j$th factorial moment of $X_7$ is the sum of~\eqref{eq:config} over all ordered $j$-tuples of distinct Fano planes on $[n]$ whose union $\calU$ is a partial system. Since the Fano plane has automorphism group of order $168$, there are $(n)_{7j}/168^j$ ordered tuples of pairwise vertex-disjoint planes, contributing $(1+o(1))(n)_{7j}168^{-j}n^{-7j}\to168^{-j}$. For every other compatible ordered tuple let $v'$ and $b'$ count the points and blocks of its union $\calU$. Every point lies in at least three blocks of $\calU$, and a point shared by two distinct planes lies in at least four: identical stars would give the same seven points, hence the same plane by uniqueness of the block on each pair in $\calU$. Thus $3b'=\sum_{u}\deg_{\calU}(u)>3v'$, so $v'-b'\le-1$. For fixed $j$ there are finitely many ordered tuple types, and each contributes $O_j(n^{v'-b'})=O_j(n^{-1})$ by~\eqref{eq:config}, applied for the finitely many possible values $b'\le7j$. Hence every factorial moment of $X_7$ converges to that of the Poisson law with mean $\frac1{168}$, which is determined by its moments.
+\end{proof}

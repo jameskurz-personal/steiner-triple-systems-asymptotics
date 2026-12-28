@@ -1,0 +1,176 @@
+% =============================================================================
+\section{The Reserve Pattern and the Constant}
+\label{sec:pattern}
+% =============================================================================
+
+\subsection{Fixing the pattern on the reserve}
+
+Let $R\subset[n]$ with $|R|=H$, let $V=[n]\setminus R$ and $N=n-H$, and put $m=\binom H2$. For an injection $\tau$ from the pairs of points of $R$ to $V$ and $r\in R$ let
+\[
+  D_r:=\{\tau(rr'):r'\in R\setminus\{r\}\},\qquad U_r:=V\setminus D_r,\qquad |U_r|=N-H+1=L .
+\]
+Since $n$ is odd, $L=n-2H+1$ is even. For a graph $G$ on $V$ let $\col_\tau(G)$ be the number of families $(M_r)_{r\in R}$ of pairwise edge-disjoint matchings with union $G$ such that $M_r$ is a perfect matching of $U_r$. A graph with $\col_\tau(G)>0$ has the degree list $d^*$ with $d^*_v=H-2$ for $v\in\im\tau$ and $d^*_v=H$ otherwise.
+
+\begin{lemma}[Pattern lemma]
+\label{lem:pattern}
+Let $n\ge7$ be admissible, and suppose that $m\le N$. Let $Q_H$ be the number of Steiner triple systems on $[n]$ that contain the block $e\cup\{\tau(e)\}$ for every pair $e\subset R$. Then $Q_H$ does not depend on $\tau$, and
+\begin{equation}
+  (1-\varrho)\,S_n\;\le\;(N)_m\,Q_H\;\le\;S_n,\qquad
+  \varrho:=\frac{\binom H3+3\binom H4}{n-2}.
+  \label{eq:pattern}
+\end{equation}
+Moreover
+\begin{equation}
+  Q_H=\sum_{\calP}\col_\tau(\calL(\calP)),
+  \label{eq:QH}
+\end{equation}
+where $\calP$ runs over the packings on $V$ whose leave has the degree list $d^*$.
+\end{lemma}
+
+\begin{proof}
+Let $\calP$ be uniform among the $S_n$ systems. Three given points form a block with probability $\frac{n(n-1)}6/\binom n3=\frac1{n-2}$. Two pairs of $R$ with a common point have different third points, since two blocks share at most one point. Let $e,e'$ be disjoint pairs of $R$. The law of $\calP$ does not change under an independent uniform relabelling of the points, so we may fix $\calP$ and replace $e,e'$ by their images. Given the image of $e$, the image of $e'$ is uniform among the $\binom{n-2}2$ pairs disjoint from it, and exactly $\frac{n-1}2-1=\frac{n-3}2$ of these form a block with the third point of the image of $e$. So $e$ and $e'$ have the same third point with probability $\frac{n-3}2/\binom{n-2}2=\frac1{n-2}$. There are $3\binom H4$ such pairs $\{e,e'\}$. Hence, except with probability at most $\varrho$, no block lies inside $R$ and the $m$ third points are distinct. Then the pattern is given by one of the $(N)_m$ injections. Permuting $V$ shows that every injection occurs in the same number $Q_H$ of systems. This proves~\eqref{eq:pattern}.
+
+Remove $R$ from a system counted by $Q_H$. The blocks inside $V$ form a packing, and the blocks that meet $R$ only in $r$ form a matching $M_r$ of $U_r$. These matchings partition the leave of the packing. A point $v=\tau(rr')$ misses exactly $M_r$ and $M_{r'}$. The construction can be reversed.
+\end{proof}
+
+The level $I$ of the packings in~\eqref{eq:QH} is given by
+\begin{equation}
+  6I=N(N-1)-D,\qquad D=\sum_vd^*_v=NH-2m=HL .
+  \label{eq:level}
+\end{equation}
+It is an integer, since $I=\frac{n(n-1)}6-m-\frac{HL}2$. Let $\GG$ be the uniform law on the graphs on $V$ with degree list $d^*$, and define the \emph{transfer factor}
+\begin{equation}
+  \calR(n,H):=\frac{\Exp_I[\col_\tau(\calL)\mid d=d^*]}{\Exp_\GG[\col_\tau]} .
+  \label{eq:transfer}
+\end{equation}
+It does not depend on $\tau$. Lemma~\ref{lem:pattern} gives, whenever the pinned packings exist and $\varrho\le\tfrac12$,
+\begin{equation}
+  S_n=(1+O(\varrho))\;\calR(n,H)\;U_H,\qquad
+  U_H:=(N)_m\;a_I\;\Prob_I(d=d^*)\;\Exp_\GG[\col_\tau].
+  \label{eq:reduction}
+\end{equation}
+
+\subsection{The factorization at orders 13 and 15}
+
+For $H=3$ any two pairs of the reserve share a point, so the only way to violate the pattern is a block equal to $R$. This has probability $1/(n-2)$. Therefore
+\begin{equation}
+  \frac{n-3}{n-2}\,S_n=(N)_3\;a_I\;\Prob_I(d=d^*)\;\Exp_I[\col_\tau(\calL)\mid d=d^*]
+  \label{eq:finite-ledger}
+\end{equation}
+holds exactly for every admissible $n\ge7$ with $N\ge3$. Table~\ref{tab:finite-ledger} lists all factors for $n=13$ and $n=15$. They were obtained by exhaustive enumeration, without using the known values of $S_n$ (Section~\ref{sec:scripts}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity ($H=3$) & $n=13$ & $n=15$ \\
+\midrule
+$N$, $I$ & $10$, $11$ & $12$, $17$ \\
+Number of injections $(N)_3$ & $720$ & $1{,}320$ \\
+Packings $a_I$ & $339{,}696{,}000$ & $38{,}034{,}283{,}795{,}200$ \\
+Packings with leave degrees $d^*$ & $750{,}960$ & $17{,}675{,}703{,}360$ \\
+$\Prob_I(d=d^*)$ & $149/67400$ & $32473/69874860$ \\
+Graphs with degrees $d^*$ & $171{,}430$ & $91{,}379{,}295$ \\
+Colourings of all these graphs & $291{,}900$ & $208{,}047{,}420$ \\
+$Q_3$ & $1{,}512{,}000$ & $42{,}155{,}043{,}840$ \\
+$\Exp_I[\col_\tau(\calL)\mid d=d^*]$ & $300/149$ & $232336/97419$ \\
+$\Exp_\GG[\col_\tau]$ & $4170/2449$ & $660468/290093$ \\
+$\calR(n,3)$ & $24490/20711\approx1.1825$ & $16849761812/16085533023\approx1.0475$ \\
+Pattern probability $(n-3)/(n-2)$ & $10/11$ & $12/13$ \\
+$S_n$ from~\eqref{eq:finite-ledger} & $1{,}197{,}504{,}000$ & $60{,}281{,}712{,}691{,}200$ \\
+\bottomrule
+\end{tabular}
+\caption{The exact factorization~\eqref{eq:finite-ledger}.}
+\label{tab:finite-ledger}
+\end{table}
+
+For $n=19$ and $H=3$ all factors except one are known exactly. The mean number of triangle decompositions of the complement of a random graph with degrees $d^*$ was estimated by sequential importance sampling with $1.01\times10^8$ samples. This gives $\calR(19,3)=1.0164\pm0.0002$, where the uncertainty is one estimated standard error. We will prove that $\calR(n,H)\to1$ when $H$ grows like a small power of $n$ (Corollary~\ref{cor:transfer}). The values at $H=3$ are not covered by that statement. They illustrate the size of the factor.
+
+\subsection{Evaluation of the constant}
+\label{sec:ledger}
+
+We now evaluate $U_H$. We use Theorems~\ref{thm:partial} and~\ref{thm:pin} and the following special case of Proposition~\ref{prop:palette} (see Remark~\ref{rem:reserve-palettes}): if $H\to\infty$ and $H\le N^{1/100}$, then
+\begin{equation}
+  \Exp_\GG[\col_\tau]=(1+o(1))\,\frac{\bigl(\prod_vd^*_v!\bigr)\,((L-1)!!)^H}{(D-1)!!}\,\ee^{(H-1)/4}.
+  \label{eq:col-mean}
+\end{equation}
+The proofs of these results do not depend on the present section.
+
+\begin{proposition}
+\label{prop:ledger}
+Fix $0<\alpha<\frac1{100}$. If $n\to\infty$ is admissible and $H\asymp n^\alpha$, then
+\begin{equation}
+  \log U_H=L_n+cn+C_0+o(1).
+  \label{eq:ledger}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\lambda=\log N$ and $\eta=\log H$. All errors below are $o(1)$, since $H^4=o(N)$ up to powers of $\log N$. By~\eqref{eq:level}, $Q:=I/B_N=1-p$ with
+\[
+  p=\frac D{N(N-1)}=\frac{H(N-H+1)}{N(N-1)},\qquad \log p=\eta-\lambda-\frac{H-2}N+O\Bigl(\frac{H^2}{N^2}\Bigr).
+\]
+
+\emph{The packings.} Theorem~\ref{thm:partial}(ii) applies with any $\kappa_0<\alpha$, since $N(1-Q)=D/(N-1)\sim H$. Stirling's formula in~\eqref{eq:partial-count}, with $\binom N3/B_N=N-2$ and $B_N-I=D/6$, gives
+\begin{equation}
+\begin{split}
+  \log a_I={}&I\bigl(\log(N-2)-\log Q-2\bigr)-\tfrac D2\log p-\tfrac12\log(2\pi I)-\tfrac32\log p\\
+   &+(N+1)f(Q)+\gpk(Q)+o(1).
+\end{split}
+\label{eq:aI-stirling}
+\end{equation}
+Here $6I=N^2-N-NH+H^2-H$. We expand each term.
+\begin{align*}
+  I\log(N-2)&=I\lambda-\tfrac N3+\tfrac H3+o(1),\\
+  -I\log Q&=B_N\bigl(p-\tfrac12p^2\bigr)+o(1)=\tfrac16(NH-H^2+H)-\tfrac1{12}H^2+o(1),\\
+  -2I&=-\tfrac13(N^2-N)+\tfrac13(NH-H^2+H),\\
+  -\tfrac D2\log p&=\tfrac D2(\lambda-\eta)+\tfrac12H(H-2)+o(1),\\
+  -\tfrac12\log(2\pi I)&=-\lambda-\tfrac12\log\tfrac\pi3+o(1),\\
+  (N+1)f(Q)&=(N+1)\bigl(\tfrac5{12}-\tfrac12\log2\bigr)-\tfrac H{12}+o(1),\\
+  -\tfrac32\log p+\gpk(Q)&=-\tfrac12(\eta-\lambda)+\log2-\tfrac{11}{72}+o(1).
+\end{align*}
+In the sixth line we used $f(1)=\frac5{12}-\frac12\log2$ and $f'(1)=\frac16c_1(1)=\frac1{12}$, and in the last line~\eqref{eq:g-limit}. The sum is
+\begin{equation}
+\begin{split}
+  \log a_I={}&\tfrac16N^2(\lambda-2)
+   +N\Bigl[\bigl(\tfrac H3-\tfrac16\bigr)\lambda-\tfrac H2\eta+\tfrac H2+\tfrac5{12}-\tfrac12\log2\Bigr]\\
+   &+m\bigl(\eta-\tfrac23\lambda\bigr)-\tfrac{H^2}{12}-\tfrac H4-\tfrac12\log(2\pi NH)
+   +\log2+\tfrac12\log3+\tfrac{19}{72}+o(1).
+\end{split}
+\label{eq:aI-expanded}
+\end{equation}
+The rational constant is $\frac5{12}-\frac{11}{72}=\frac{19}{72}$.
+
+\emph{Pinning and colouring.} The factorials of the degrees cancel between $P_0$ in~\eqref{eq:pin-P0} and~\eqref{eq:col-mean}. With $D!/(D-1)!!=D!!$ we get
+\[
+  P_0\,\Exp_\GG[\col_\tau]=(1+o(1))\,2^{N-1}D!!\,N^{-D}\,((L-1)!!)^H\,\ee^{(H-1)/4}.
+\]
+For even $s\to\infty$ we have $\log s!!=\frac s2(\log s-1)+\frac12\log(\pi s)+o(1)$ and $\log(s-1)!!=\frac s2(\log s-1)+\frac12\log2+O(1/s)$. Also $\log D=\eta+\log L$ and $D\log(L/N)=-H(H-1)+o(1)=-2m+o(1)$. Hence
+\begin{align}
+  \log\bigl(P_0\Exp_\GG[\col_\tau]\bigr)
+  &=\bigl(N-1+\tfrac H2\bigr)\log2+\tfrac D2\log\tfrac{DL}{N^2}-D+\tfrac12\log(\pi D)+\tfrac{H-1}4+o(1)\notag\\
+  &=\bigl(N-1+\tfrac H2\bigr)\log2+\bigl(\tfrac{NH}2-m\bigr)\eta-NH+\tfrac12\log(\pi NH)+\tfrac{H-1}4+o(1).
+  \label{eq:P0C}
+\end{align}
+In the second line the terms $D\log(L/N)=-2m+o(1)$ and $-D=-NH+2m$ were combined.
+
+\emph{Sum.} Add~\eqref{eq:aI-expanded}, \eqref{eq:P0C}, $\log(N)_m=m\lambda+o(1)$ and $\log(\Prob_I(d=d^*)/P_0)=\frac{H+1}4+o(1)$ from Theorem~\ref{thm:pin}. All terms with $\eta$ cancel, and so do the terms $\log N$ without a factor. We obtain
+\begin{equation}
+\begin{split}
+  \log U_H={}&\tfrac16N^2(\lambda-2)+N\Bigl[\bigl(\tfrac H3-\tfrac16\bigr)\lambda-\tfrac H2+\tfrac5{12}+\tfrac12\log2\Bigr]
+    +\tfrac m3\lambda\\
+    &-\tfrac{H^2}{12}+\tfrac H4+\tfrac H2\log2+\tfrac{19}{72}+\tfrac12\log\tfrac32+o(1).
+\end{split}
+\label{eq:U-expanded}
+\end{equation}
+On the other hand $n=N+H$, $\log n=\lambda+\frac HN-\frac{H^2}{2N^2}+O(H^3/N^3)$ and $n(n-1)=N^2+2NH+H^2-N-H$, so that
+\begin{align*}
+  L_n+cn={}&\tfrac16\bigl(N^2+2NH-N+2m\bigr)\lambda+\tfrac16NH+\tfrac14H^2-\tfrac16H\\
+   &-\tfrac13\bigl(N^2+2NH+H^2-N-H\bigr)+\bigl(\tfrac1{12}+\tfrac12\log2\bigr)(N+H)+o(1).
+\end{align*}
+Collecting terms, the coefficient of $NH$ is $\frac16-\frac23=-\frac12$, that of $N$ is $\frac13+\frac1{12}+\frac12\log2$, that of $H^2$ is $\frac14-\frac13=-\frac1{12}$, and that of $H$ is $-\frac16+\frac13+\frac1{12}+\frac12\log2=\frac14+\frac12\log2$. So this is the right-hand side of~\eqref{eq:U-expanded} without $\frac{19}{72}+\frac12\log\frac32$.
+\end{proof}
+
+By~\eqref{eq:reduction} and Proposition~\ref{prop:ledger}, Theorem~\ref{thm:main} is equivalent to $\calR(n,H)\to1$ for one sequence $H\asymp n^\alpha$. We do not prove this directly. In Section~\ref{sec:three} we show that $S_n\sim U_k$ for a reserve of $k$ points, by an argument that starts from a reserve of $3k$ points.

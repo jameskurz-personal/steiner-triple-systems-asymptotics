@@ -1,0 +1,201 @@
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+\subsection{Results}
+
+A \emph{Steiner triple system} of order $n$ is a set of $3$-element subsets of $[n]=\{1,\dots,n\}$, called \emph{blocks}, such that every pair of distinct points lies in exactly one block. Kirkman~\cite{Kirkman1847} proved that such systems exist if and only if $n\equiv1$ or $3\pmod6$. We call these orders \emph{admissible}. Let $S_n$ be the number of Steiner triple systems on the labelled point set $[n]$. All logarithms are natural, and we put
+\begin{equation}
+  L_n:=\frac{n(n-1)}6(\log n-2),\qquad
+  c:=\frac1{12}+\frac{\log2}2,\qquad
+  C_0:=\frac{19}{72}+\frac12\log\frac32 .
+  \label{eq:norm-def}
+\end{equation}
+
+\begin{theorem}
+\label{thm:main}
+As $n\to\infty$ through admissible integers,
+\begin{equation}
+  S_n=(1+o(1))\,\sqrt{\frac32}\;\ee^{19/72}\left(\frac n{\ee^2}\right)^{n(n-1)/6}
+      \exp\left(\Bigl(\frac1{12}+\frac{\log2}2\Bigr)n\right).
+  \label{eq:main}
+\end{equation}
+Equivalently, $\log S_n=L_n+cn+C_0+o(1)$.
+\end{theorem}
+
+Wilson~\cite{Wilson1974} conjectured in 1974 that $S_n=((1+o(1))n/\ee^2)^{n^2/6}$. Linial and Luria~\cite{LinialLuria2013} proved the upper bound, and Keevash~\cite{Keevash2018} the lower bound, with an error $O(n^{2-a})$ in the logarithm for some $a>0$. In Wilson's formula the factor $1+o(1)$ is inside the base, so that $\log S_n$ is determined up to $o(n^2)$. Version~3 of the present paper~\cite{KurzV3} determined the linear term $cn$, with an error $O(n^{4/5+o(1)})$, and stated~\eqref{eq:main} as a conjecture. It also contains Theorem~\ref{thm:partial}.
+
+The proof of Theorem~\ref{thm:main} rests on two enumeration results that may be of independent interest. The first concerns partial systems. For a positive integer $N$ put $B_N:=N(N-1)/6$, and let $a_I=a_I(N)$ be the number of sets of $I$ pairwise edge-disjoint triangles in the complete graph $K_N$. We call such a set a \emph{packing} with $I$ blocks. Define
+\begin{equation}
+\begin{split}
+  c_1(q) &= \frac{q(2-q)}{1+q},\\
+  c_2(q) &= -\frac{q\,(2q^7+11q^6+q^5-33q^4+17q^3+94q^2+64q+36)}{2(1-q)(1+q)^4},
+\end{split}
+\label{eq:c1c2}
+\end{equation}
+and, for $0\le Q<1$,
+\begin{equation}
+\begin{split}
+  f(Q) &= \frac{Q-\log(1+Q)}{2}-\frac{Q^2}{12},\\
+  \gpk(Q) &= \frac16\biggl[\frac{Q^4}{4}+\frac{5Q^3}{6}-\frac{9Q^2}{2}+\frac{15Q}{2}
+     +\frac{27}{2}\Bigl(\frac1{1+Q}-1\Bigr)\\
+     &\hspace{8.2em}-2\Bigl(\frac1{(1+Q)^3}-1\Bigr)\biggr]+\log(1-Q^2).
+\end{split}
+\label{eq:f-gpk}
+\end{equation}
+These functions satisfy $f(Q)=\frac16\int_0^Qc_1$ and $\gpk(Q)=\frac16\int_0^Qc_2$, and
+\begin{equation}
+  \gpk(Q)=\log(1-Q)+\log2-\tfrac{11}{72}+O(1-Q)\qquad(Q\to1).
+  \label{eq:g-limit}
+\end{equation}
+
+\begin{theorem}[Partial Steiner triple systems]
+\label{thm:partial}
+Fix $\kappa_0\in(0,1)$. The following estimates hold uniformly as $N\to\infty$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+  \item For all integers $0\le l<B_N$ with $q=l/B_N$, $p=1-q$ and $h=p(N-1)\ge N^{\kappa_0}$,
+  \begin{equation}
+    \frac{(l+1)\,a_{l+1}}{a_l\binom N3p^3}
+    =\exp\left(\frac{c_1(q)}{N-2}+\frac{c_2(q)}{(N-2)^2}+O\Bigl(\frac1{N^2h}\Bigr)\right).
+    \label{eq:partial-ratio}
+  \end{equation}
+  \item For all integers $0\le I<B_N$ with $Q=I/B_N$ and $N(1-Q)\ge N^{\kappa_0}$,
+  \begin{equation}
+    a_I=\frac{1}{I!}\binom N3^{\!I}
+      \left(\frac{\Gamma(B_N+1)}{\Gamma(B_N-I+1)\,B_N^{\,I}}\right)^{\!3}
+      \exp\left((N+1)f(Q)+\gpk(Q)+O\Bigl(\frac{\log N}{N}\Bigr)\right).
+    \label{eq:partial-count}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+McKay and Tian~\cite{McKayTian2020} determined the number of linear $3$-uniform hypergraphs with $o(N^{3/2})$ edges asymptotically. Van der Hofstad, Pendavingh and van der Pol~\cite{HofstadPendavinghPol2022} gave upper bounds for the number of partial Steiner systems. Theorem~\ref{thm:partial} covers all $I$ up to the point where the mean uncovered degree is $N^{\kappa_0}$.
+
+The \emph{leave} $\calL(\calP)$ of a packing $\calP$ is the graph of all pairs that are not covered by a block. The second result gives the probability that the leave has a prescribed, nearly constant degree sequence. Write $\Prob_I$ and $\Exp_I$ for the uniform law on packings with $I$ blocks on a given point set, and $d_v$ for the degree of the point $v$ in the leave.
+
+\begin{theorem}[Pinning the degrees of the leave]
+\label{thm:pin}
+Fix $0<\kappa<\frac13$. Let $N\to\infty$ and let $H\asymp N^\kappa$ be integers with $H\equiv N-1\pmod2$. Put $m=\binom H2$, and let $d^*$ be a list of degrees on $[N]$ with $m$ prescribed entries equal to $H-2$ and all other entries equal to $H$. Suppose that $D:=NH-2m$ satisfies $D\equiv N(N-1)\pmod 6$, and put $I=(N(N-1)-D)/6$. Then
+\begin{equation}
+  \Prob_I(d=d^*)=(1+o(1))\,\frac{\sqrt{2\pi NH}}2
+  \left(\frac{2\,\ee^{-H}H^H}{H!}\right)^{\!N}\left(1-\frac1H\right)^{\!m}\ee^{(H+1)/4}.
+  \label{eq:pin}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \log\frac{\Prob_I(d=d^*)}{P_0}=\frac{H+1}4+o(1),\qquad
+  P_0:=2^{N-1}\frac{D!}{N^D\prod_vd^*_v!}.
+  \label{eq:pin-P0}
+\end{equation}
+\end{theorem}
+
+Here $P_0$ is asymptotically the probability of the list $d^*$ in a multinomial model that is conditioned on the forced parities of the degrees. The factor $\ee^{(H+1)/4}$ measures how much the degrees of the leave are more concentrated than in that model. Theorem~\ref{thm:pin} is proved by comparing neighbouring degree sequences, in the spirit of the work of Liebenau and Wormald~\cite{LiebenauWormald2024} on graphs. We also obtain local laws for packings with prescribed degrees (Theorem~\ref{thm:pinned-law}) and for packings that avoid a fixed sparse graph (Theorem~\ref{thm:host-law}).
+
+The method also gives the probability of every fixed configuration in a uniformly random Steiner triple system. A \emph{partial system} on $[n]$ is a set of triples of which any two have at most one common point. For a partial system $\calQ$ with $v$ covered points, a \emph{copy} of $\calQ$ on $[n]$ is the image of $\calQ$ under an injection of its covered point set into $[n]$, and $\mathrm{aut}(\calQ)$ is the number of permutations of its covered point set that preserve $\calQ$.
+
+\begin{theorem}[Fixed configurations]
+\label{thm:config}
+Let $\mathbf S$ be a uniformly random Steiner triple system on $[n]$, where $n\to\infty$ is admissible.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+  \item For every fixed $b$, uniformly over all partial systems $\calQ$ on $[n]$ with $b$ blocks,
+  \begin{equation}
+    \Prob(\calQ\subseteq\mathbf S)=(1+o(1))\,n^{-b}.
+    \label{eq:config}
+  \end{equation}
+  \item For a fixed partial system $\calQ$ with $v$ covered points and $b$ blocks, the mean number of copies of $\calQ$ in $\mathbf S$ is $\bigl(\frac1{\mathrm{aut}(\calQ)}+o(1)\bigr)n^{v-b}$.
+  \item The number $X_7$ of subsystems of order $7$ in $\mathbf S$ converges in distribution to the Poisson law with mean $\frac1{168}$.
+\end{enumerate}
+\end{theorem}
+
+Kwan~\cite{Kwan2020} predicted an asymptotically Poisson number of Fano subsystems with mean of order one, and Heinlein and \"Osterg\aa rd~\cite[Conjecture~4.1]{HeinleinOstergard2023Sub} conjectured the limiting mean $\frac1{168}$ for order~$7$ and vanishing means for each fixed larger order. Parts~(ii) and~(iii) establish these predictions for uniformly random labelled systems. In particular, the limiting probability of containing a Fano subsystem is $1-\ee^{-1/168}>0$, contrary to the asymptotic absence of nontrivial proper subsystems attributed to Quackenbush~\cite{Quackenbush1980} in~\cite{Kwan2020,HeinleinOstergard2023Sub}. For analogous local probabilities and configuration counts in random Latin squares, see Kopfov\'a, Kwan, Montgomery and Petrova~\cite{KKMP2026}. Theorem~\ref{thm:config} is proved in Section~\ref{sec:configurations}.
+
+\subsection{Small orders}
+
+The numbers $S_n$ are known for $n\le21$. For $n=19$ and $n=21$ they follow from the enumerations of Kaski and \"Osterg\aa rd~\cite{KaskiOstergard2004} and of Heinlein and \"Osterg\aa rd~\cite{HeinleinOstergard2023}, see also~\cite{OEISA030128}. Table~\ref{tab:exact-small} compares them with Theorem~\ref{thm:main}. The residual $r_n=\log S_n-L_n-cn$ should tend to $C_0=0.466621\ldots$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $S_n$ & $\log S_n$ & $L_n+cn$ & $r_n$ & $\ee^{r_n-C_0}$ \\
+\midrule
+$7$  & $30$ & $3.40120$ & $2.63072$ & $0.77048$ & $1.35507$ \\
+$9$  & $840$ & $6.73340$ & $6.23586$ & $0.49754$ & $1.03141$ \\
+$13$ & $1{,}197{,}504{,}000$ & $20.90351$ & $20.27747$ & $0.62603$ & $1.17282$ \\
+$15$ & $60{,}281{,}712{,}691{,}200$ & $31.73005$ & $31.23036$ & $0.49969$ & $1.03362$ \\
+$19$ & $1.348410350618\ldots\times10^{27}$ & $62.46872$ & $62.00125$ & $0.46747$ & $1.00085$ \\
+$21$ & $7.559521810489\ldots\times10^{35}$ & $82.61329$ & $82.14462$ & $0.46867$ & $1.00205$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact values and the formula of Theorem~\ref{thm:main}. The last column is $S_n$ divided by the main term of~\eqref{eq:main}. The exact integers are $S_{19}=1348410350618155344199680000$ and $S_{21}=755952181048907354964715609522176000$.}
+\label{tab:exact-small}
+\end{table}
+
+The last column is not monotone, and at such orders it depends on which of several asymptotically equivalent forms of~\eqref{eq:main} is used. The proof gives no explicit rate of convergence and no numerical bound at a finite order. The table is a consistency check and is not used in the proof. A finer check, factor by factor, is given in Table~\ref{tab:finite-ledger}.
+
+\subsection{Overview of the proof}
+\label{sec:overview}
+
+\emph{Why not complete a random greedy packing?} The natural way to count Steiner triple systems adds random triangles one at a time and then completes the packing. The random greedy process typically stops with $N^{3/2+o(1)}$ pairs uncovered~\cite{BohmanFriezeLubetzky2015}. A completion argument must then deal with a sparse leave by other means, and the known arguments lose more than a constant factor there. Entropy arguments give sharp upper bounds for the logarithm to leading order, but a bounded relative error would require control of every step up to the last one. We avoid the end of the process. We never complete a packing, and we never estimate the number of triangle decompositions of a given graph.
+
+\emph{Step 1: the reserve.} Choose a set $R$ of $H=n^{\kappa+o(1)}$ points, with a small fixed $\kappa>0$, and let $V$ be the set of the other $N=n-H$ points. For almost every system, no block lies inside $R$ and the $m=\binom H2$ blocks that meet $R$ in two points have distinct third points in $V$. These third points define an injection $\tau$ from the pairs of $R$ to $V$. The blocks inside $V$ form a packing $\calP$ whose leave has the degree list $d^*$ of Theorem~\ref{thm:pin}. The other blocks at $r\in R$ form a matching of the leave, so that $R$ colours the leave properly. This gives (Section~\ref{sec:pattern})
+\begin{equation}
+  S_n=(1+O(H^4/n))\;(N)_m\;a_I\;\Prob_I(d=d^*)\;\Exp_I\bigl[\col_\tau(\calL)\bigm|d=d^*\bigr],
+  \label{eq:outline-factor}
+\end{equation}
+where $(N)_m=N(N-1)\cdots(N-m+1)$ and $\col_\tau$ counts the colourings compatible with $\tau$. Sections~\ref{sec:partial} and~\ref{sec:pinning} determine the second and the third factor. The leave has about $NH/2$ edges, so all counts of packings in this paper are at levels where the leave still has degree $N^{\kappa'}$ with $\kappa'>0$.
+
+Theorem~\ref{thm:pin} allows $H\asymp N^\kappa$ for $0<\kappa<1/3$, while Proposition~\ref{prop:ledger} takes the exponent below $1/100$ to ensure $H\le N^{1/100}$ in Section~\ref{sec:colourings}. Since $1/200<1/100<1/3$, the choice $k\asymp n^\kappa$ with $0<\kappa\le1/200$ in Sections~\ref{sec:three} and~\ref{sec:host} puts both reserve sizes $k$ and $3k$ in the required ranges.
+
+\emph{Step 2: partial systems.} Theorem~\ref{thm:partial} follows from a linear identity between correlations of uncovered pairs at a single level, together with an a priori bound that comes from a sign-reversing involution on tuples of alternating paths (Section~\ref{sec:partial}).
+
+\emph{Step 3: pinning.} The law of the leave under a prescribed degree sequence is computed by pairs of alternating paths at two different points. One path moves two units of degree from $a$ to $b$ and the other moves them back (Section~\ref{sec:pinning}).
+
+\emph{Step 4: random graphs.} If the leave is replaced by a uniformly random graph with degree list $d^*$, the mean number of colourings can be computed, and the normalized count tends to one in $L^2$. Section~\ref{sec:colourings} proves this for general lists of palettes. It also proves a spectral gap for switchings in tuples of edge-disjoint graphs.
+
+\emph{Step 5: three groups.} It remains to compare the mean of $\col_\tau$ over leaves with its mean over random graphs. A leave carries the weight of the number of triangle decompositions of its complement, and we have no estimate for the second moment of this weight. Take $H=3k$ and split $R$ into three groups of $k$ points. Then the leave is a union of three graphs $T_1,T_2,T_3$. Given $T_1$, $T_2$ and the packing, the graph $T_3$ is determined, so summing over $T_3$ is the same as counting packings that avoid the fixed graph $T_1\cup T_2$ and have a leave of degree about $k$. This number does not involve the end of the process. By symmetry the three graphs are exchangeable, and Hölder's inequality bounds the product of the three colouring counts by products of two (Section~\ref{sec:three}). The comparison is thereby reduced to one statement: the number $W(T_1,T_2)$ of these packings is concentrated in $L^4$ when $T_1,T_2$ are random. Comparing reserves of sizes $3k$ and $k$ then gives the constant.
+
+\emph{Step 6: a fixed forbidden graph.} Changing two edges of $T_1$ changes $W$ by a factor $1+O(k/N)$. With the spectral gap of Section~\ref{sec:colourings} this gives the concentration. To prove it one needs the analogue of Step~3 for packings that avoid a fixed graph $F$ of degree $O(k)$. Here the paths of Step~3 may be blocked by $F$. We use alternating cycles in the link of one point instead. These never leave the allowed graph. They show that typical expansion properties of the leave hold up to negligible relative loss within a larger class, and a second deletion of three random groups of points then shows that almost all packings belong to this class (Section~\ref{sec:host}).
+
+\medskip
+\noindent\textbf{Related work.} Asymptotic enumeration of sparse graphs with given degrees goes back to McKay~\cite{McKay1985} and McKay and Wormald~\cite{McKayWormald1991}. For one-factorizations of complete graphs and for Latin squares, relative asymptotic formulas have been announced in recent preprints of Vine~\cite{Vine2026a} and Mira~\cite{Mira2026}. The second-moment computation in Section~\ref{sec:colourings} for random graphs and the use of cells of a pair of colourings are related to the treatment of regular graphs in~\cite{Vine2026a}. We need palettes with missing colours, and we give complete proofs. Other recent preprints count substructures of Steiner triple systems, namely near-perfect matchings~\cite{TangZhao2026} and resolutions~\cite{HouZhang2026,Vine2026b}, or systems with prescribed colour statistics~\cite{TraversoGianini2026}. No result of these or of any other unrefereed preprint is used in this paper. Apart from standard facts, the proof of Theorem~\ref{thm:main} uses from the literature only the existence of Steiner triple systems for all admissible orders.
+
+\subsection{Notation}
+
+Graphs are simple and labelled. We use the same letter for a graph, its set of edges and its adjacency matrix, and a sum of graphs denotes a disjoint union of edge sets on the same vertex set. $A$ denotes the leave, $A_v$ or $N_A(v)$ the set of neighbours of $v$ in it, and $A(S,T)=\sum_{u\in S,v\in T}A_{uv}$. An \emph{uncovered} or \emph{free} pair is an edge of the leave. $J$ is the all-ones matrix of the size required by the context, $\one$ is the all-ones vector, $\|\cdot\|$ is the Euclidean or spectral norm, and $\|\cdot\|_F$ is the Frobenius norm. We write $(x)_j=x(x-1)\cdots(x-j+1)$. The symbol $\Ot(\cdot)$ hides fixed powers of $\log N$. A quantity is \emph{negligible} if it is $O_K(N^{-K})$ for every fixed $K$. Constants $C,c>0$ may change from line to line. Table~\ref{tab:notation} lists the main symbols.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Where & Meaning \\
+\midrule
+$n$, $L_n$, $c$, $C_0$ & all & order, main term and constants of~\eqref{eq:norm-def} \\
+$R$, $V$, $H$, $N$ & all & reserve and its complement, $H=|R|$, $N=|V|=n-H$ \\
+$m$, $L$, $D$ & all & $m=\binom H2$, $L=N-H+1$ (even), $D=HL=NH-2m$ \\
+$\tau$, $\im\tau$ & \S\ref{sec:pattern}, \S\ref{sec:three}, \S\ref{sec:host} & injection from pairs of $R$ to $V$, and its image \\
+$d^*$ & all & degree list: $H-2$ on $\im\tau$, $H$ elsewhere \\
+$B_N$, $I$, $a_I$ & all & $N(N-1)/6$, number of blocks, number of packings \\
+$q$, $p$, $h$ & \S\ref{sec:pattern}, \S\ref{sec:partial} & $q=l/B_N$, $p=1-q$, mean uncovered degree $h=p(N-1)$ \\
+$\pb$ & \S\ref{sec:pinning}, \S\ref{sec:host} & $h/N$ \\
+$\theta_G$, $\Phi(G)$, $\rho(G)$, $\nu$, $\omega$ & \S\ref{sec:partial} & correlations of uncovered pairs, $\nu=1/(N-2)$, $\omega$ in~\eqref{eq:omega-def} \\
+$\calS$, $w(\calS)$ & \S\ref{sec:pinning}, \S\ref{sec:host} & prescribed blocks and free pairs, weight~\eqref{eq:weight} \\
+$M(\calS)$, $\dfc(\calS)$ & \S\ref{sec:pinning}, \S\ref{sec:host} & leading term, defect (probability minus approximation) \\
+$k$, $R_1,R_2,R_3$ & \S\ref{sec:three}, \S\ref{sec:host} & group size, groups of the reserve, $H=3k$ \\
+$T_i$, $c_\circ$, $f_i$ & \S\ref{sec:three}, \S\ref{sec:host} & part of the leave coloured by $R_i$, mean and normalized count \\
+$W(T_1,T_2)$ & \S\ref{sec:three}, \S\ref{sec:host} & number of packings that avoid $T_1+T_2$, see~\eqref{eq:W-def} \\
+$\QQ$, $\GG$ & \S\ref{sec:pattern}, \S\ref{sec:three}, \S\ref{sec:host} & uniform laws on disjoint pairs $(T_1,T_2)$, on graphs with degrees $d^*$ \\
+$F$, $\Omega(F,d)$, $\calG_a(F)$ & \S\ref{sec:host} & forbidden graph, packings avoiding $F$, tests~\eqref{eq:tests} \\
+\bottomrule
+\end{tabular}
+\caption{Main notation. In Section~\ref{sec:colourings} the letter $k$ denotes the number of colours of a general palette class. Section~\ref{sec:partial} uses $l$ for a level and $H$ does not occur there.}
+\label{tab:notation}
+\end{table}
+\FloatBarrier
+
+\noindent\textbf{Organization.} Section~\ref{sec:pattern} contains the exact factorization, its values at $n=13$ and $n=15$, and the evaluation of the constant from the theorems of the later sections. Sections~\ref{sec:partial}, \ref{sec:pinning} and~\ref{sec:colourings} are independent of each other, except that Section~\ref{sec:pinning} uses the concentration lemmas of Section~\ref{sec:exchange} and the nonemptiness statement in Lemma~\ref{lem:rare-subgraphs}. Section~\ref{sec:three} reduces Theorem~\ref{thm:main} to a concentration statement, and Section~\ref{sec:host} proves it, concluding in Section~\ref{sec:configurations} with Theorem~\ref{thm:config}. Section~\ref{sec:verification} describes the computations and the scope of formal verification. The \hyperref[sec:declarations]{declarations} precede the references.

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PalomarStsV4.main_thm_1_1",
+    "PalomarStsV4.main_thm_1_1_log",
+    "PalomarStsV4.main_thm_1_2_ratio",
+    "PalomarStsV4.main_thm_1_2_count",
+    "PalomarStsV4.main_thm_1_3",
+    "PalomarStsV4.main_thm_1_3_log",
+    "PalomarStsV4.lemma_2_1_independent",
+    "PalomarStsV4.lemma_2_1_bounds",
+    "PalomarStsV4.lemma_2_1_sum",
+    "PalomarStsV4.lemma_2_1_finite_ledger",
+    "PalomarStsV4.prop_2_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

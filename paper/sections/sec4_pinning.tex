@@ -1,0 +1,399 @@
+% =============================================================================
+\section{Pinning the Degrees of the Leave}
+\label{sec:pinning}
+% =============================================================================
+
+This section proves Theorem~\ref{thm:pin}. We fix $0<\kappa<\frac13$, $H\asymp N^\kappa$ and $I$, $D$, $m$, $d^*$ as in the theorem, and we put
+\[
+  h:=\frac DN=H-\frac{H(H-1)}N,\qquad \pb:=\frac hN .
+\]
+(In this section the density is normalized by $N$ instead of $N-1$.) Fix a constant $C_0'>0$. We consider degree lists $d$ on $[N]$ with
+\begin{equation}
+  \sum_id_i=D,\qquad |d_i-h|\le C_0'\sqrt{h\log N},\qquad d_i\equiv N-1\pmod2\quad(1\le i\le N),
+  \label{eq:window}
+\end{equation}
+and write $\Omega(d)$ for the set of packings on $[N]$ whose leave has the degree list $d$. All of them have $I$ blocks. For a nonempty class let $\Prob_d$ and $\Exp_d$ refer to the uniform law on $\Omega(d)$. All estimates below are uniform over the lists~\eqref{eq:window}. Put
+\begin{equation}
+  \mathsf V:=\sum_i(d_i-h)^2,\qquad \beta:=\frac{\mathsf V}D=O(\log N),\qquad
+  \gamma:=-\frac14-\frac\beta{2h},\qquad \epsilon_*:=\frac{h^2}{N^2}.
+  \label{eq:V-beta}
+\end{equation}
+
+\subsection{Prescriptions and their approximate probabilities}
+
+A \emph{prescription} $\calS=(\calB,F)$ consists of a set $\calB$ of $\nb$ triangles and a set $F$ of $\nf$ pairs, where $\nb$ and $\nf$ are bounded. It is \emph{compatible} if no pair is used twice. We write $\Prob_d(\calS)$ for the probability that all triangles in $\calB$ are blocks and all pairs in $F$ are uncovered. Let $\Gamma$ be the graph of all $3\nb+\nf$ pairs used by $\calS$ and put
+\[
+  g_i:=\deg_\Gamma i,\quad f_i:=\deg_Fi,\quad r_i:=d_i-f_i,\quad s_i:=r_i-h,\quad \mathsf V_r:=\sum_is_i^2 .
+\]
+We call $\Gamma_i$ the neighbourhood of $i$ in $\Gamma$. The \emph{weight} of $\calS$ is
+\begin{equation}
+  w(\calS):=\pb^{\,\nf}N^{-\nb}.
+  \label{eq:weight}
+\end{equation}
+For compatible $\calS$ define
+\begin{equation}
+\begin{split}
+  M(\calS)&:=N^{-\nb}D^{-\nf}\prod_i(d_i)_{f_i},\qquad \widehat M(\calS):=M(\calS)\Bigl(1+\frac{\Psi(\calS)}N\Bigr),\\
+  \Psi(\calS)&:=\gamma(\mathsf V_r-\mathsf V)+\frac{\nf}2+\frac{\nf^2-\nf\beta^2}h+\Bigl(\frac32-h\Bigr)\nb\\
+  &\qquad+\frac12\sum_i\binom{g_i}2-\#K_3(\Gamma)-\frac12\sum_ig_is_i-\frac1h\sum_{ij\in\Gamma}s_is_j .
+\end{split}
+\label{eq:Mhat}
+\end{equation}
+For incompatible $\calS$ all three quantities are zero. When a product of indicators contains the same event twice, it is first reduced to a prescription in which the event occurs once. For compatible prescriptions of bounded size $M(\calS)\asymp w(\calS)$, $\Psi(\calS)=O(h)$ and $\widehat M(\emptyset)=1$. Note that $\widehat M(\calS)$ depends on $\calS$ only through $\Gamma$, the degrees $f_i$ and the numbers $\nb$, $\nf$.
+
+\begin{theorem}[Local law with prescribed degrees]
+\label{thm:pinned-law}
+Fix $0<\kappa<\frac13$, $C_0'$, and bounds for $\nb$ and $\nf$. Uniformly over all nonempty classes with~\eqref{eq:window} and all prescriptions within these bounds,
+\begin{equation}
+  \Prob_d(\calS)=\widehat M(\calS)+w(\calS)\,\Ot(h^2/N^2).
+  \label{eq:pinned-law}
+\end{equation}
+\end{theorem}
+
+The probabilities satisfy two exact linear relations, one from the degree of a point and one from the unique block that covers a pair. The function $\widehat M$ satisfies them approximately.
+
+\begin{lemma}[Marginal relations]
+\label{lem:marginals}
+For compatible $\calS$ of bounded size and every $i$, and for every pair $ij\notin\Gamma$ with $i\ne j$,
+\begin{align}
+  \sum_{j\notin\Gamma_i\cup\{i\}}\widehat M(\calS+ij)&=r_i\widehat M(\calS)+\Ot\bigl(h\,w(\calS)\,\epsilon_*\bigr),
+  \label{eq:marg-L}\\
+  \sum_{l\notin\Gamma_i\cup\Gamma_j\cup\{i,j\}}\widehat M(\calS+ijl)&=\widehat M(\calS)-\widehat M(\calS+ij)+\Ot\bigl(w(\calS)\,\epsilon_*\bigr).
+  \label{eq:marg-B}
+\end{align}
+Here $\calS+ij$ prescribes in addition that $ij$ is uncovered, and $\calS+ijl$ that $\{i,j,l\}$ is a block. With $\Prob_d$ in place of $\widehat M$ both relations hold exactly.
+\end{lemma}
+
+\begin{proof}
+The exact relations are clear. For~\eqref{eq:marg-L} divide by $r_iM(\calS)$. The leading weight of $\calS+ij$ is then $r_j/D$, and
+\[
+  \sum_{j\notin\Gamma_i\cup\{i\}}\frac{r_j}D=1-\frac1D\Bigl(2\nf+r_i+\sum_{j\in\Gamma_i}r_j\Bigr)
+  =1-\frac1N\Bigl(1+g_i+\frac{s_i}h+\frac{2\nf}h+\frac{W_i}h\Bigr),\qquad W_i:=\sum_{l\in\Gamma_i}s_l .
+\]
+Now consider the increment $\Psi(\calS+ij)-\Psi(\calS)$. For a point $j$ outside $\calS$ it equals
+\begin{align*}
+  &\gamma\bigl[-2(s_i+s_j)+2\bigr]+\frac12+\frac{2\nf+1-\beta^2}h+\frac{g_i}2-\frac{s_i+s_j-g_i-2}2+\frac{W_i}h-\frac{(s_i-1)(s_j-1)}h .
+\end{align*}
+It is linear in $s_j$, and the mean of $d_j-h$ with weights $d_j/D$ is $\beta$. The boundedly many other points $j$ have total weight $O(1/N)$ and increments $O(h)$. So the weighted mean of the increment is, up to $O(h/N)$, the same expression with $s_j$ replaced by $\beta$. Since $\gamma=-\frac14-\frac\beta{2h}$, this simplifies to
+\[
+  1+g_i+\frac{s_i}h+\frac{2\nf}h+\frac{W_i}h .
+\]
+After division by $N$ it cancels the deficit in the leading weights. The products of the deficit with $\Psi/N$ are $\Ot(h/N^2)$.
+
+For~\eqref{eq:marg-B} divide by $M(\calS)$. Each term has leading weight $1/N$, and the number of terms is $N-2-g_i-g_j+|\Gamma_i\cap\Gamma_j|$. For a point $l$ outside $\calS$ the increment of $\Psi$ is
+\[
+  \frac32-h+\frac{2g_i+2g_j+3}2-1-|\Gamma_i\cap\Gamma_j|-(s_i+s_j+s_l)-\frac{s_is_j+s_is_l+s_js_l}h .
+\]
+The mean of $d_l-h$ is zero, so the average increment is, up to $O(h/N)$,
+\[
+  2+g_i+g_j-|\Gamma_i\cap\Gamma_j|-\frac{(h+s_i)(h+s_j)}h .
+\]
+After division by $N$ the first terms cancel the missing third points. The last one is $-r_ir_j/D=-M(\calS+ij)/M(\calS)$. Replacing $M(\calS+ij)$ by $\widehat M(\calS+ij)$ costs $O(\pb h/N)=O(\epsilon_*)$ relative to $M(\calS)$.
+\end{proof}
+
+\subsection{Concentration with prescribed degrees}
+
+\begin{lemma}
+\label{lem:pinned-conc}
+For every $K$ there is $C_K$ such that for all nonempty classes with~\eqref{eq:window}, outside probability $O(N^{-K})$ under $\Prob_d$,
+\begin{equation}
+  \|A-\pb J\|\le C_K\sqrt h\,(\log N)^{3/2},\qquad
+  \max_{x\ne y}|N_A(x)\cap N_A(y)|\le C_K\sqrt{h\log N}.
+  \label{eq:good}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix distinct points $y,z$ and use the paths of Lemma~\ref{lem:flip}. A path is of type $0$ if one of its ends is uncovered with $y$ and the other with $z$. It is of type $+$ if both ends are uncovered with $y$, and of type $-$ if both are uncovered with $z$. Let $k_+$ and $k_-$ be the numbers of paths of the last two types. Then
+\begin{equation}
+  2(k_+-k_-)=d_y-d_z .
+  \label{eq:imbalance}
+\end{equation}
+Flipping a path of type $0$ preserves all degrees. So does flipping one path of type $+$ together with one of type $-$, and this preserves $k_+$ and $k_-$.
+
+Let $T\subseteq[N]$, and let $Y$ be a statistic $\sum_fc_fA_f$ with $0\le c_f\le2$. These moves change the status of at most eight pairs, so $Y$ changes by at most $16$. Let $\Exp_t$ refer to the law on $\Omega(d)$ with density proportional to $\ee^{tY}$, $|t|\le1$. Let $n^+$ be the number of $w\in T\setminus\{y,z\}$ with $A_{yw}=1$, $A_{zw}=0$, and $n^-$ the same number with $y$ and $z$ interchanged. We claim that
+\begin{equation}
+  \Exp_tn^+\le\ee^{16|t|}\Exp_tn^-+|d_y-d_z|.
+  \label{eq:type-compare}
+\end{equation}
+For the ends of paths of type $0$ the flip of the path is a bijection between the two kinds of marked packings. If $k_+=k_-=0$ this proves~\eqref{eq:type-compare}. Otherwise give each pair of a path of type $+$ and one of type $-$ the weight $1/\max\{k_+,k_-\}$. Flipping both is a weight-preserving bijection. A path of type $+$ has total weight $k_-/\max\{k_+,k_-\}$, so the ends of type $+$ in $T$ are counted with total weight at least their number minus $2(k_+-k_-)^+$, because there are at most $2k_+$ of them. With~\eqref{eq:imbalance} this proves~\eqref{eq:type-compare}. Adding the common neighbours of $y$ and $z$ in $T$ and the at most two omitted points, we get
+\begin{equation}
+  \Exp_tA(\{y\},T)\le\ee^{16|t|}\,\Exp_tA(\{z\},T)+O(\sqrt{h\log N}).
+  \label{eq:row-compare}
+\end{equation}
+
+\emph{Rectangles.} Let $S,T\subseteq[N]$ be nonempty with $s=|S|\le t'=|T|$, $Y=A(S,T)$ and $\mu=hst'/N$. The sum $\sum_zA(\{z\},T)=\sum_{w\in T}d_w=ht'+O(t'\sqrt{h\log N})$ is deterministic. Average~\eqref{eq:row-compare} and the inequality with $y$ and $z$ interchanged over $z$, and sum over $y\in S$. This gives $|\Exp_tY-\mu|\le C(|t|\mu+s\sqrt{h\log N})$ for $|t|\le1$. Integrating in $t$ and using Markov's inequality at $|t|=\min\{1,(t'\log N/\mu)^{1/2}\}$, we find that
+\[
+  |Y-\mu|\le C'\bigl(s\sqrt{h\log N}+\sqrt{\mu t'\log N}+t'\log N\bigr)
+\]
+outside probability $2N^{-(K+5)t'}$, if $C'$ is large in terms of $K$. There are at most $N^{2t'}$ pairs $(S,T)$ of given sizes. So the bound holds simultaneously for all $S,T$, outside probability $O(N^{-K})$. The case $|S|>|T|$ follows by symmetry. Since also $|Y-\mu|=O(hs)$, the right-hand side can be replaced by $O(\sqrt{hst'\log N})$, as in the proof of Lemma~\ref{lem:typical-partial}. Lemma~\ref{lem:norm} gives the first part of~\eqref{eq:good}.
+
+\emph{Codegrees.} Fix $x$ and condition on the set $T=N_A(x)$. For $y,z\ne x$ allow only the flips above that do not involve a path with end $x$. There is at most one such path. The allowed moves change no pair at $x$, and the excluded path is the same before and after a move. Counting $k_\pm$ without this path changes the deficit in~\eqref{eq:type-compare} by at most $4$. So~\eqref{eq:row-compare} holds conditionally on $T$, for $Y=A(\{y\},T)$ and $0\le t\le1$. Averaging over $z\ne x,y$ and using $\sum_zA(\{z\},T)\le\sum_{w\in T}d_w=O(h^2)$, we get $\Exp_t[Y\mid T]=O(h^2/N+\sqrt{h\log N})=O(\sqrt{h\log N})$. Hence $\log\Exp[\ee^Y\mid T]=O(\sqrt{h\log N})$, and by Markov's inequality $Y\le C_K\sqrt{h\log N}$ outside a negligible probability. Take a union bound over $x$ and $y$.
+\end{proof}
+
+We call a packing \emph{good} if~\eqref{eq:good} holds. The constant $K$ will be chosen after all other parameters. We never condition on this event.
+
+\subsection{Alternating chains}
+
+Put $\eta:=h^{-1/3}$ and fix $j:=\lceil120/\kappa\rceil+10$. For a point $x$ let $\mathsf Q_x$ be the matching of all pairs $uu'$ such that $\{x,u,u'\}$ is a block. An \emph{open chain} of length $\ell$ at the \emph{root} $x$ with ends $a',b'$ is a sequence
+\[
+  a'=u_0,u_1,\dots,u_{2\ell-1}=b'
+\]
+in which $u_{2i}u_{2i+1}$ is uncovered for $0\le i<\ell$ and $u_{2i-1}u_{2i}\in\mathsf Q_x$ for $1\le i<\ell$. So $\ell$ free steps alternate with $\ell-1$ links. The ends are distinct and different from $x$. The interior points $u_1,\dots,u_{2\ell-2}$ are distinct and avoid a given \emph{forbidden set} $\calX$ that contains $x$, $a'$ and $b'$. We always assume that $|\calX|$ is at most a constant that depends on $j$ and on the sizes of the prescriptions. In particular $\calX$ may contain all points of another chain.
+
+\begin{lemma}[Number of chains]
+\label{lem:chain-count}
+Let $\ell\in\{j-1,j\}$. In a good packing the number of open chains of length $\ell$ at a given root, with given ends and a given forbidden set, is $(1+O(\eta))h^\ell/N$.
+\end{lemma}
+
+\begin{proof}
+Drop all pairs of $\mathsf Q_x$ that meet $\calX$, and let $\Sigma$ be the set of points covered by the remaining pairs. The complement of $\Sigma$ consists of $x$, its neighbours in $A$ and $O(1)$ other points, so $s=|\Sigma|=N-O(h)$. For $u\ne x$ we have $\sum_{v\in\Sigma}A_{uv}/h=1+O(\eta)$ by~\eqref{eq:window} and the codegree bound. The matrix $A/h-J/s$ on $\Sigma$ has norm $O(\eta)$ by~\eqref{eq:good}. The links act on $\Sigma$ as a permutation matrix.
+
+Consider products of boundedly many copies of $A_{\Sigma\Sigma}/h$ with arbitrary permutation matrices between them. By the row sums, and since the entries of $A/h$ are at most $1/h$, every entry of a product with at least one factor is $O(1/h)$. For a product with at least $\lceil10/\kappa\rceil$ factors write each factor as $J/s+E$. The word without $J$ has norm $O(\eta^{10/\kappa})=O(N^{-3})$. In any other word, a maximal run of factors $E$ acts on a constant vector on at least one side, and since $E\one=O(\eta)$ entrywise and the absolute row sums of $E$ are bounded, the word has entries $O(\eta/s)$ if it contains an $E$. So all entries of the product are $(1+O(\eta))/s$. The same holds after the first and the last step, which start or end outside $\Sigma$, are attached. If the interior points are only required to lie in $\Sigma$, the number of sequences is therefore $h^\ell(1+O(\eta))/N$.
+
+If an interior point is repeated, then a pair of $\mathsf Q_x$ occurs at two positions $i<i'$, in the same or in the reversed orientation. For fixed $i,i'$ and orientation, bound the kernel between the two occurrences by its largest entry and join the two remaining pieces by the identity or by the matching. The two resulting kernels have $i'-i$ and $\ell-(i'-i)$ free steps. Both numbers are positive and one of them is at least $\lceil10/\kappa\rceil+2$. So these sequences number $h^\ell\cdot O(1/h)\cdot O(1/N)$, a share $O(1/h)$ of the total.
+\end{proof}
+
+\subsection{Pairs of toggles}
+\label{sec:toggles}
+
+Let $x$ be a point and let $a,b\ne x$ be distinct. A \emph{toggle} at $x$ from $a$ to $b$ requires that $xa$ is uncovered and that there is a sequence of distinct points $a=v_0,v_1,\dots,v_{2j}=b$, different from $x$, such that $v_{2i}v_{2i+1}$ is uncovered and $v_{2i+1}v_{2i+2}\in\mathsf Q_x$ for $0\le i<j$. It removes the $j$ blocks $\{x,v_{2i+1},v_{2i+2}\}$ and inserts the $j$ triangles $\{x,v_{2i},v_{2i+1}\}$, as in Section~\ref{sec:toggling}. Afterwards $xb$ is uncovered and $xa$ is covered, and the reversed sequence describes a toggle from $b$ to $a$ that undoes the operation. The degree of $a$ in the leave decreases by $2$, that of $b$ increases by $2$, and all other degrees remain the same. The last link is $v_{2j-1}b$, where $\{x,b,v_{2j-1}\}$ is the block that covers $xb$. We call $v_{2j-1}$ the \emph{terminal mate} of $b$. So a toggle consists of the free pair $xa$, an open chain of length $j$ from $a$ to the terminal mate, and the terminal link.
+
+To keep the degree list, we combine a toggle at $x$ from $a$ to $b$ with a toggle at another point $y$ from $b$ to $a$. Let $\calS$ be a compatible prescription, called the \emph{base}. We use two comparisons.
+
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Edge comparison.} Here $xa\notin\Gamma$ is prescribed to be uncovered in addition to $\calS$, and $b$ is a point outside $\calS$ and different from $x,a$. The point $y$ and all interior points of both paths are distinct and \emph{fresh}, that is, different from all points of the base and from all named points.
+  \item \emph{Block comparison.} Here $\{x,b,c\}$ is prescribed to be a block in addition to $\calS$, and $a$ is a point outside $\calS$ and different from $x,b,c$. The terminal mate of $b$ at $x$ is then $c$. The point $y$ and all other interior points of both paths are distinct and fresh.
+\end{itemize}
+
+In both cases the \emph{forward} configurations require that $xa$ and $yb$ are uncovered, and the \emph{reverse} configurations that $xb$ and $ya$ are uncovered. In the block comparison the reverse configuration has $bc$ as its first free step at $x$, and the next step is a link $cz$.
+
+\begin{lemma}[Paired toggles]
+\label{lem:paired}
+Applying both toggles is a bijection between the packings in $\Omega(d)$ with a marked forward configuration and those with a marked reverse configuration, for fixed base and fixed $a,b$ (and $c$). It preserves the graph $\Gamma$ of all pairs used by the base and the configuration, the number of prescribed blocks, the number of prescribed free pairs and the degrees $f_i$. Hence the sums of $\Prob_d$ over all forward and all reverse configurations are equal, and the same is true for $\widehat M$.
+\end{lemma}
+
+\begin{proof}
+All pairs of a path at $x$ are pairs $xv_i$ or $v_iv_{i+1}$. The two paths have only the points $a$ and $b$ in common, and $ab$ is not a step of either. So they use no common pair, and no pair of the base. Each toggle leaves the other path and the base unchanged. The degrees of the leave return to $d$. On each path the blocks together with the prescribed free pairs use exactly the spokes $xv_i$ and the successive pairs $v_iv_{i+1}$ (with $y$ in place of $x$ on the other path). Thus $\Gamma$ is unchanged. Forward, the free pairs of the configuration are $xa$, $yb$ and the $2j$ free steps. Their degree is $2$ at $a$ and at $b$, and $1$ at $x$, $y$ and each interior point. In the reverse configuration they are $xb$, $ya$ and the $2j$ new free steps, with the same degrees. The last statement follows because $\widehat M$ depends only on the data that are preserved.
+\end{proof}
+
+\begin{lemma}[Crude bound]
+\label{lem:crude}
+$\Prob_d(\calS)=O(w(\calS))$ uniformly for prescriptions of bounded size.
+\end{lemma}
+
+\begin{proof}
+Put $\Lambda=h^j/N$. In the \emph{edge comparison} sum over $b$. Consider a good packing that satisfies the base and has $xa$ uncovered. There are at least $N-O(h)$ choices of $b$ such that $xb$ is covered and its terminal mate is fresh. Then choose $y$ among the $h(1+O(\eta))$ neighbours of $b$ such that $ya$ is covered and its third point is fresh and different from the first terminal mate. By~\eqref{eq:good} at most $O(\sqrt{h\log N})$ choices are lost because $ya$ is uncovered. Only $O(1)$ are lost because of the third point, since different $y$ have different third points with $a$. Both terminal mates are now fixed, and Lemma~\ref{lem:chain-count}, applied first at $x$ and then at $y$, gives $\Lambda^2(1+O(\eta))$ choices of the chains. So the number of forward configurations is at least $cNh\Lambda^2$. In a good packing that satisfies the base the number of reverse configurations is at most $O(h)\cdot O(h)\cdot O(\Lambda^2)$, for $b$, $y$ and the chains. Packings that are not good contribute $O(N^{-K'})$ with $K'$ as large as we want. By Lemma~\ref{lem:paired}
+\[
+  \Prob_d(\calS+xa)\le C\pb\,\Prob_d(\calS)+O(N^{-K'}).
+\]
+In the \emph{block comparison} sum over $a$. Forward there are $h(1+O(\eta))$ choices of $a$ with $xa$ uncovered, then at least $\frac12h$ choices of $y$, and $\Lambda^2(1+O(\eta))$ choices of the chains. In reverse there are at most $N$ choices of $a$ and $O(h)$ choices of $y$. The chain at $y$ has $O(\Lambda)$ choices. At $x$ the first step $bc$ and the link $cz$ are forced, and the remaining open chain of length $j-1$ has $O(\Lambda/h)$ choices. Hence
+\[
+  \Prob_d(\calS+xbc)\le C\,\frac N{h^2}\,\Prob_d(\calS+xb+bc)+O(N^{-K'}).
+\]
+Removing first the blocks and then the free pairs gives the claim.
+\end{proof}
+
+\subsection{Contraction along chains}
+
+Let $\dfc(\calS):=\Prob_d(\calS)-\widehat M(\calS)$ be the \emph{defect} of $\calS$. We extend $\Prob_d$, $\widehat M$ and $\dfc$ linearly to linear combinations of products of events. Suppose that for every fixed size
+\begin{equation}
+  |\dfc(\calS)|=O(w(\calS)\,\delta),\qquad \epsilon_*\le\delta\le1,
+  \label{eq:hyp-delta}
+\end{equation}
+where the constant may depend on the size. By Lemma~\ref{lem:crude} this holds with $\delta=1$. Put
+\[
+  \epsilon:=\eta\delta+\epsilon_* .
+\]
+
+\begin{proposition}
+\label{prop:contraction}
+Assume~\eqref{eq:hyp-delta}. Let $\calS$ be a compatible prescription of bounded size and weight $w$, let $\ell\in\{j-1,j\}$, and consider open chains of length $\ell$ at a root $x$ with given ends, whose forbidden set $\calX$ contains all points of $\calS$. Then
+\begin{equation}
+  \frac N{h^\ell}\sum\dfc(\calS+\text{chain})=\dfc(\calS)+\Ot(w\epsilon),
+  \label{eq:contraction}
+\end{equation}
+where the sum is over all choices of distinct interior points outside $\calX$, and the chain prescribes its $\ell$ free steps and its $\ell-1$ link blocks through $x$.
+\end{proposition}
+
+\begin{proof}
+Let $e_1,\dots,e_\ell$ be the free steps. For real numbers $\alpha_i$ and $g$
+\[
+  \prod_{i=1}^\ell\alpha_i=\prod_{i=1}^\ell(\alpha_i-g)+\sum_{\emptyset\ne\mathcal K\subseteq\{1,\dots,\ell\}}(-1)^{|\mathcal K|+1}g^{|\mathcal K|}\prod_{i\notin\mathcal K}\alpha_i .
+\]
+We use this with $\alpha_i=A_{e_i}/h$ and $g=1/N$. The steps in $\mathcal K$ are called \emph{dummy} steps, and the others \emph{real} steps. The signs satisfy $\sum_{\mathcal K\ne\emptyset}(-1)^{|\mathcal K|+1}=1$. So~\eqref{eq:contraction} follows from two claims. First, each word with $\mathcal K\neq\emptyset$ contributes $\dfc(\calS)+\Ot(w\epsilon)$ without its sign. Secondly, the product of the centred factors $\Tm_{uv}:=A_{uv}/h-1/N$ contributes $\Ot(w\epsilon)$.
+
+\emph{Words with a dummy step.} Choose one dummy step and cancel its factor $1/N$ against the factor $N$ in front. The chain is now cut into two half-chains, each attached to one of the ends. Sum over the interior points one after another, starting at the cut. The point to be summed always lies in exactly one remaining factor.
+
+If this factor is a dummy step, the sum gives $1+O(1/N)$. If it is a real step $uv$ with $u$ retained, then by~\eqref{eq:marg-L} the sum of $\dfc(\calS'+uv)/h$ over all allowed $v$ is $(r_u/h)\dfc(\calS')+\Ot(w(\calS')\epsilon_*)$, where $\calS'$ is the prescription that remains and $r_u/h=1+O(\eta)$. If it is a link with retained point $u$, then $xu\notin\Gamma(\calS')$, because $u$ is a fresh interior point and this was the only link that contains it. By~\eqref{eq:marg-B} the sum of $\dfc(\calS'+xuv)$ over all allowed $v$ is $\dfc(\calS')-\dfc(\calS'+xu)+\Ot(w(\calS')\epsilon_*)$, and $\dfc(\calS'+xu)=O(\pb\,w(\calS')\delta)$. In each case the points $v$ that must be excluded because they are not fresh are bounded in number. For a real step they cost $O(\delta/h)$ relative to $w(\calS')$, even if the pair $uv$ is already prescribed. For a link they cost $O(\delta/N)$.
+
+The number of choices of a point that remains to be summed is at most $N$. It is compensated by the weight of its factor, which is $1/N$ for a dummy step or a link and $\pb/h=1/N$ for a real step. So all errors remain of size $\Ot(w\epsilon)$ after the remaining summations. In the end we obtain $\dfc(\calS)+\Ot(w\epsilon)$.
+
+\emph{The centred product, for $\Prob_d$.} In the rest of the proof the sum is first taken over all \emph{unrestricted} sequences of interior points outside $\calX$, with repetitions allowed. Here $\Tm=A/h-J/N$ has diagonal entries $-1/N$. A dummy step may be a loop, or may coincide with a link or with another step. Dummy steps are counted with multiplicity. A real step that is a loop or that coincides with a link pair gives zero, both for $\Prob_d$ and for $\widehat M$. For a fixed packing the unrestricted sum of the centred products is exactly an entry of the matrix product
+\[
+  \Tm\,\mathsf Q\,\Tm\,\mathsf Q\cdots\mathsf Q\,\Tm ,
+\]
+where $\mathsf Q$ is the matching matrix of $\mathsf Q_x$ restricted to the points outside $\calX$. Since $\|\mathsf Q\|\le1$, in a good packing it is at most
+\[
+  N\Bigl(\frac{C(\log N)^{3/2}}{\sqrt h}\Bigr)^\ell\le N^{-10}
+\]
+after multiplication by $N$. Multiply by the indicator of $\calS$ and use Lemma~\ref{lem:crude}. On the exceptional set the sum is at most $N^{2\ell}$ in absolute value by counting sequences, so taking $K$ large compared with $\ell$ and the size of $\calS$ gives $O(wN^{-10})$ for the unrestricted sum under $\Prob_d$. The dependence between the links and the leave plays no role, because the bound holds for every good packing.
+
+\emph{Sequences with repeated points.} Consider all unrestricted sequences with a given pattern of coincidences and given choices of real and dummy steps. If a point occurs twice, then the whole link pair occurs twice, in the same or in the reversed orientation, because two different blocks through $x$ share only $x$. Let $r$ be the number of different link pairs and $a:=\ell-1-r$. Let $k'$ be the number of dummy steps and $t$ the number of different real steps, and put $z:=\ell-t-k'$. There are at most $N^{2r}$ sequences. No real step is a pair of $\calS$, since every step contains an interior point. So the total contribution to $N\sum|\Prob_d|$ or $N\sum|\widehat M|$, divided by $w$, is
+\begin{equation}
+  O\bigl(N\cdot N^{2r}\cdot N^{-r}\,\pb^{\,t}\,N^{-k'}h^{-(\ell-k')}\bigr)=O\bigl(N^{-(a-z)}h^{-z}\bigr).
+  \label{eq:repeat-bound}
+\end{equation}
+Contract every link pair to a point. The steps connect the resulting $r+2$ points, and at most $t+k'$ of them are different, so $t+k'\ge r+1$ and $0\le z\le a$. For sequences with repetitions $a\ge1$, and~\eqref{eq:repeat-bound} is $O(1/h)$. For the defect there is an additional factor $\delta$ by~\eqref{eq:hyp-delta}. Hence the sequences with repetitions contribute $O(w\delta/h)$ to the centred sum of $\dfc$.
+
+\emph{The centred product, for $\widehat M$.} We show that the unrestricted centred sum of $\widehat M$ is $O(wN^{-10})$. For patterns with $a\ge\ell/10$ this follows from~\eqref{eq:repeat-bound}, since $h^{-a}\le N^{-10}$. Let $a<\ell/10$. Call a step \emph{clean} if it lies between two link pairs that each occur only once in the sequence. At most $2a$ positions carry a repeated link pair, so there are at least $\ell-2-4a$ clean steps. The end points of a clean step lie on no other step and not in $\calS$. Fix the points and the choices at all other steps, and sum over the choices between real and dummy at the clean steps. A clean step $uv$ multiplies $M$ by $d_ud_v/D$ if it is real. So its two choices have the factors $\frac1N\cdot\frac{d_ud_v}{h^2}$ and $-\frac1N$. In addition there is the factor $1+\Psi/N$. By~\eqref{eq:Mhat} it is a polynomial of degree at most three in the indicators $\varepsilon_e\in\{0,1\}$ of the events that the clean step $e$ is real. Indeed the $s_i$ and $g_i$ are affine and depend on one indicator each, $\nf$ is affine, each triangle of $\Gamma$ contains at most three clean steps, and $\beta,\gamma,\mathsf V$ are fixed. After multilinear reduction its coefficients are bounded, since each is an alternating sum of boundedly many values of $1+\Psi/N$. In each of its monomials at most three clean steps are fixed, and at each of the others the two choices add up to
+\[
+  \frac1N\Bigl(\frac{d_ud_v}{h^2}-1\Bigr)=O\Bigl(\frac\eta N\Bigr).
+\]
+Compared with~\eqref{eq:repeat-bound}, where these steps are counted as dummy steps, we gain $\eta^{\ell-5-4a}\le\eta^{0.6\ell-5}\le N^{-10}$.
+
+\emph{Conclusion.} Write $\Sigma_{\rm inj}$, $\Sigma_{\rm unr}$ and $\Sigma_{\rm rep}$ for the centred sums over sequences without repetition, over all sequences, and over sequences with repetition. Then
+\[
+  \Sigma_{\rm inj}(\dfc)=\Sigma_{\rm unr}(\Prob_d)-\Sigma_{\rm unr}(\widehat M)-\Sigma_{\rm rep}(\dfc)=O(wN^{-10})+O(w\delta/h)=O(w\epsilon).
+\]
+This proves the second claim.
+\end{proof}
+
+The proposition can be applied to two chains with disjoint interiors one after the other. While the first interior is summed, the points of the second one belong to the forbidden set. The errors add up at constant cost, since $(N/h^\ell)\,N^{2\ell-2}\,\pb^{\,\ell}N^{-(\ell-1)}=1$.
+
+\subsection{Proof of Theorem~\ref{thm:pinned-law}}
+
+We show that~\eqref{eq:hyp-delta} implies the same estimate with $\delta$ replaced by $\Ot(\epsilon)$. We use induction on the number of prescribed blocks and free pairs, starting from $\dfc(\emptyset)=0$. Let $w$ be the weight of the base $\calS$. We append free pairs and blocks to $\calS$ without further notation, so that $\dfc(\calS,xa,yb,xbu)$ prescribes the free pairs $xa,yb$ and the block $\{x,b,u\}$ in addition to $\calS$.
+
+\emph{Free pairs.} Take the edge comparison with fixed $b$. By Lemma~\ref{lem:paired} the sums of $\dfc$ over all forward and over all reverse configurations are equal. Divide by $(h^j/N)^2$ and apply Proposition~\ref{prop:contraction} to both chains. This gives
+\begin{equation}
+  \sum_{y,u,v}\dfc(\calS,xa,yb,xbu,yav)=\sum_{y,u,v}\dfc(\calS,xb,ya,xau,ybv)+\Ot(w\,\pb h\,\epsilon),
+  \label{eq:edge-skeleton}
+\end{equation}
+where $y,u,v$ are fresh. The error is as stated because the weights sum to $N^3\cdot w\pb^2N^{-2}=w\,\pb h$. Now sum over the third points $u$ and $v$ by~\eqref{eq:marg-B} and then over $y$ by~\eqref{eq:marg-L}, as in the proof of Proposition~\ref{prop:contraction}. Up to $\Ot(w\,\pb h\,\epsilon)$, the left-hand side becomes $d_b\,\dfc(\calS,xa)$ and the right-hand side $r_a\,\dfc(\calS,xb)$, where $r_a=d_a-\deg_Fa$. Both multipliers are $h(1+O(\eta))$. Dividing by $h$ we get
+\begin{equation}
+  \dfc(\calS,xa)-\dfc(\calS,xb)=\Ot(w\,\pb\,\epsilon).
+  \label{eq:edge-diff}
+\end{equation}
+By~\eqref{eq:marg-L} the average of $\dfc(\calS,xb)$ over the points $b$ outside $\calS$ is $\pb\,\dfc(\calS)+\Ot(w\,\pb\,\epsilon)$. Hence
+\begin{equation}
+  \dfc(\calS,xa)=\pb\,\dfc(\calS)+\Ot(w\,\pb\,\epsilon).
+  \label{eq:edge-step}
+\end{equation}
+
+\emph{Blocks.} Take the block comparison with fixed $a$. In the reverse configuration the chain at $x$ after the step $bc$ and the link $cz$ is an open chain of length $j-1$ from $z$ to the terminal mate $u$ of $a$. So the same argument gives
+\begin{equation}
+  \sum_{y,v}\dfc(\calS,xa,yb,xbc,yav)=\frac1h\sum_{y,z,u,v}\dfc(\calS,xb,bc,ya,xcz,xau,ybv)+\Ot(w\,\pb^2\epsilon).
+  \label{eq:block-skeleton}
+\end{equation}
+The weights are $N^2\cdot w\pb^2N^{-2}$ on the left and $h^{-1}N^4\cdot w\pb^3N^{-3}=w\pb^2$ on the right. The pair $xc$ is not in $\Gamma(\calS)$, because the block $\{x,b,c\}$ is compatible with the base. So~\eqref{eq:marg-B} applies to the sum over $z$ and to the sums over $u$ and $v$. Summing also over $y$ we get
+\[
+  h\,\dfc(\calS,xa,xbc)=\dfc(\calS,xb,bc)+\Ot(w\,\pb^2\epsilon).
+\]
+Average over the points $a$ outside $\calS$ by~\eqref{eq:marg-L}, and use~\eqref{eq:edge-step} twice on the right. This gives $h\pb\,\dfc(\calS,xbc)=\pb^2\dfc(\calS)+\Ot(w\,\pb^2\epsilon)$. Since $\pb/h=1/N$,
+\begin{equation}
+  \dfc(\calS,xbc)=\frac1N\,\dfc(\calS)+\Ot\Bigl(\frac wN\,\epsilon\Bigr).
+  \label{eq:block-step}
+\end{equation}
+
+By induction, \eqref{eq:edge-step} and~\eqref{eq:block-step} give $\dfc(\calS)=\Ot(w(\calS)\epsilon)$ for all prescriptions of bounded size.
+
+\emph{Iteration.} The parameters are chosen in the following order: $\kappa$ and $C_0'$, then $j$, then the number $\lceil10/\kappa\rceil$ of iterations, then the maximal size of the prescriptions that occur, then the exponent $K$ in Lemma~\ref{lem:pinned-conc}, and finally $N$. Put $\delta_0=1$ and $\delta_{i+1}=\min\{1,(\log N)^{C_i}(\eta\delta_i+\epsilon_*)\}$, where $C_i$ depends on $i$ and on the sizes. The estimate with $\delta_{i+1}$ for prescriptions of size $s$ uses the estimate with $\delta_i$ for prescriptions of size at most $s+8j+10$. So only finitely many sizes occur. After $\lceil10/\kappa\rceil$ iterations $\eta^{10/\kappa}\le N^{-3}$ is smaller than $\epsilon_*$, and~\eqref{eq:pinned-law} follows. \qed
+
+\subsection{Ratios of neighbouring degree classes}
+
+\begin{lemma}
+\label{lem:ratio}
+Let $d$ and $d'=d+2\one_u-2\one_v$ both satisfy~\eqref{eq:window}, and let $\Omega(d)\ne\emptyset$. Then $\Omega(d')\neq\emptyset$ and
+\begin{equation}
+  \log\frac{|\Omega(d')|}{|\Omega(d)|}=\log\Upsilon(d')-\log\Upsilon(d)+\Ot\Bigl(\frac{h^2}{N^2}\Bigr),
+  \label{eq:ratio}
+\end{equation}
+where
+\begin{equation}
+  \Upsilon(d):=\ee^{-\mathsf U(d)}\prod_i\frac1{d_i!},\qquad
+  \mathsf U(d):=\frac{\mathsf V}{4N}+\frac{\mathsf V^2}{4N^2h^2}.
+  \label{eq:Upsilon}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replacing a block $\{u,x,y\}$ by $\{v,x,y\}$, where $vx$ and $vy$ are uncovered, is a bijection between marked packings in $\Omega(d)$ and packings in $\Omega(d')$ with a marked block $\{v,x,y\}$ such that $ux$ and $uy$ are uncovered. For any pair $xy$ outside $\{u,v\}$ the forward prescription is compatible, so~\eqref{eq:pinned-law} gives it positive probability. Thus $\Omega(d')\ne\emptyset$ and
+\[
+  |\Omega(d)|\sum_{x,y}\Prob_d(uxy;\,vx,vy)=|\Omega(d')|\sum_{x,y}\Prob_{d'}(vxy;\,ux,uy),
+\]
+where both sums run over such pairs $xy$. Compare the terms with the same $x,y$. In both prescriptions the graph $\Gamma$ is the same, and $\nb=1$, $\nf=2$. The residual degrees $r_i$ also agree: at $u$ both are $d_u$, at $v$ both are $d_v-2$, and at $x$ and $y$ they are $d_x-1$ and $d_y-1$. The ratio of the leading terms $M$ is $(d_v)_2/(d_u+2)_2$. Let $\vartheta=d_u-d_v+2$. Then $\mathsf V(d')-\mathsf V(d)=4\vartheta$. In the difference of the two values of $\Psi$ only the terms with $\mathsf V$, $\beta$ and $\gamma$ remain. We have $\beta(d')-\beta(d)=4\vartheta/(Nh)$, $\vartheta=\Ot(\sqrt h)$ and $\mathsf V_r-\mathsf V=\Ot(\sqrt h)$, so the difference is $4\gamma\vartheta+\Ot(1/N)$. All prescriptions have weight $\asymp M$. Thus
+\[
+  \log\frac{|\Omega(d')|}{|\Omega(d)|}=\log\frac{(d_v)_2}{(d_u+2)_2}-\frac\vartheta N-\frac{2\beta\vartheta}{Nh}+\Ot\Bigl(\frac{h^2}{N^2}\Bigr).
+\]
+On the other hand
+\[
+  \mathsf U(d')-\mathsf U(d)=\frac\vartheta N+\frac{2\beta\vartheta}{Nh}+\frac{4\vartheta^2}{N^2h^2},
+\]
+and the last term is $\Ot(1/(N^2h))$.
+\end{proof}
+
+By Lemma~\ref{lem:rare-subgraphs}, $a_I>0$. Under the uniform law on all packings with $I$ blocks, the degrees satisfy~\eqref{eq:window} with probability $1-O(N^{-1})$ if $C_0'$ is large enough. This is~(T1) in Lemma~\ref{lem:typical-partial}. (The parity holds because $d_i=N-1-2\cdot\#\{\text{blocks at }i\}$.) So some class with~\eqref{eq:window} is nonempty. To reach a target list, transfer two units from any coordinate in excess to one in deficit. Parity prevents overshooting, so the lists stay in~\eqref{eq:window} and the $\ell^1$ distance decreases by four at each of $O(N\sqrt{h\log N})$ steps. Hence all these classes are nonempty, and adding~\eqref{eq:ratio} along the sequence gives a total error $\Ot(h^{5/2}/N)=o(1)$. Since $d^*$ satisfies~\eqref{eq:window},
+\begin{equation}
+  \Prob_I(d=d^*)=(1+o(1))\,\frac{\Upsilon(d^*)}{\sum_d\Upsilon(d)},
+  \label{eq:normalized}
+\end{equation}
+where the sum is over all lists with~\eqref{eq:window}.
+
+\subsection{The normalizing sum}
+
+Let $X_1,\dots,X_N$ be independent Poisson variables with mean $H$, each conditioned to have the parity of $H$, and let $S_X=\sum_iX_i$. Put $\sigma=(-1)^H$. Then
+\begin{equation}
+  \Prob(X_1=d_1,\dots,X_N=d_N)=\Bigl(\frac{2\ee^{-H}}{1+\sigma\ee^{-2H}}\Bigr)^{\!N}H^{\sum d_i}\prod_i\frac1{d_i!}.
+  \label{eq:poisson-mass}
+\end{equation}
+
+\begin{lemma}
+\label{lem:llt}
+$\Prob(S_X=D)=(1+o(1))\dfrac2{\sqrt{2\pi NH}}$.
+\end{lemma}
+
+\begin{proof}
+The variable $X_i$ has the characteristic function $\phi(t)=(\ee^{H(\ee^{\ii t}-1)}+\sigma\ee^{H(-\ee^{\ii t}-1)})/(1+\sigma\ee^{-2H})$. All values of $S_X$ have the parity of $NH$, and so does $D$. Therefore $\Prob(S_X=D)=\frac1\pi\int_{-\pi/2}^{\pi/2}\phi(t)^N\ee^{-\ii tD}\dd t$. On this interval $\phi(t)$ differs from $\ee^{H(\ee^{\ii t}-1)}$ by $O(\ee^{-H})$, and $|\ee^{H(\ee^{\ii t}-1)}|\le\ee^{-cHt^2}$. Replacing $\phi(t)^N$ by $\exp(NH(\ee^{\ii t}-1))$ therefore costs $O(N\ee^{-H})=o((NH)^{-1/2})$ in the integral. Substitute $t=z/\sqrt{NH}$ in the latter integral. Since $NH-D=H(H-1)=o(\sqrt{NH})$ for $\kappa<\frac13$, the integrand tends to $\ee^{-z^2/2}$ and is dominated by $\ee^{-cz^2}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:tilt}
+Let $\mathcal W$ be the event that $|X_i-h|\le C_0'\sqrt{h\log N}$ for all $i$. If $C_0'$ is large enough, then
+\[
+  \Exp\bigl[\one_{\mathcal W}\,\ee^{-\mathsf U(X)}\bigm|S_X=D\bigr]=(1+o(1))\,\ee^{-(h+1)/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the Chernoff bound for Poisson variables and Lemma~\ref{lem:llt}, $\Prob(\mathcal W^c\mid S_X=D)=o(1)$. For the main estimate an error $o(1)$ is not enough, because the right-hand side is exponentially small in $h$. Let $Z_i=(X_i-h)^2$ if $|X_i-h|\le C_0'\sqrt{h\log N}$ and $Z_i=0$ otherwise. Then $0\le Z_i=O(h\log N)$, and
+\[
+  \Exp Z_i=\Exp(X_i-h)^2+o(1)=H+(H-h)^2+o(1)=h+o(1),
+\]
+since $H-h=O(H^2/N)$ and the parity condition changes the first two moments only by $O(H^2\ee^{-2H})$. The truncation costs $o(1)$ by the Chernoff bound and the Cauchy--Schwarz inequality. Choose $\gamma_0>0$ with $1-3\kappa-2\gamma_0>0$. By Hoeffding's inequality
+\[
+  \Prob\Bigl(\Bigl|\frac1N\sum_i(Z_i-\Exp Z_i)\Bigr|>N^{-\gamma_0}\Bigr)\le2\exp\Bigl(-\frac{cN^{1-2\gamma_0}}{h^2(\log N)^2}\Bigr)=\ee^{-\omega(h)}.
+\]
+Conditioning on $S_X=D$ costs at most a factor $O(\sqrt{NH})$ by Lemma~\ref{lem:llt}, so the bound remains $\ee^{-\omega(h)}$. On $\mathcal W$ we have $\sum_iZ_i=\mathsf V$. So outside an event of conditional probability $\ee^{-\omega(h)}$, on which $\ee^{-\mathsf U}\le1$, we have $\mathsf V/N=h+o(1)$ on $\mathcal W$, and hence $\mathsf U=\frac h4+\frac14+o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pin}]
+By~\eqref{eq:poisson-mass} and Lemmas~\ref{lem:llt} and~\ref{lem:tilt},
+\[
+  \sum_d\Upsilon(d)=(1+o(1))\Bigl(\frac{\ee^H}2\Bigr)^{\!N}H^{-D}\cdot\frac2{\sqrt{2\pi NH}}\cdot\ee^{-(h+1)/4}.
+\]
+For $d=d^*$ we have $\mathsf V=m(H-2-h)^2+(N-m)(H-h)^2=O(H^2)$, so $\mathsf U(d^*)=o(1)$, and
+\[
+  \prod_vd^*_v!=(H!)^N\,(H(H-1))^{-m}.
+\]
+Since $H^D=H^{NH-2m}$, the factors with $m$ combine to $(H(H-1))^mH^{-2m}=(1-\frac1H)^m$. As $h=H+o(1)$, \eqref{eq:normalized} gives~\eqref{eq:pin}. For~\eqref{eq:pin-P0} note that by Stirling's formula
+\[
+  \frac{D!}{N^D}=(1+o(1))\sqrt{2\pi D}\;\ee^{-D}h^D=(1+o(1))\sqrt{2\pi NH}\;\ee^{-NH}H^D,
+\]
+because $D\log(h/H)=-H(H-1)+o(1)$ and $-D=-NH+H(H-1)$. So $P_0$ is asymptotic to the right-hand side of~\eqref{eq:pin} without the last factor.
+\end{proof}
+
+\begin{remark}
+\label{rem:kappa}
+The condition $\kappa<\frac13$ is used only in Lemmas~\ref{lem:llt} and~\ref{lem:tilt} and in the comparison of~\eqref{eq:pin} with $P_0$, where $H^3=o(N)$ is needed. The sum of the errors in~\eqref{eq:ratio} is $o(1)$ for $\kappa<\frac25$, and all other steps allow larger exponents.
+\end{remark}

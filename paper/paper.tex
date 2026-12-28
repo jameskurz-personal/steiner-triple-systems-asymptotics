@@ -1,0 +1,95 @@
+% The Asymptotic Number of Steiner Triple Systems, version 5.0
+% Build:  tectonic paper.tex
+\documentclass[11pt,a4paper]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\def\UrlBreaks{\do\/\do-}
+\hypersetup{pdfauthor={James Kurz},pdftitle={The Asymptotic Number of Steiner Triple Systems}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\avg}{\operatorname*{avg}}
+\newcommand{\STS}{\mathrm{STS}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\Ot}{\widetilde{O}}
+\newcommand{\gpk}{\mathsf{g}}
+\newcommand{\pb}{\bar p}
+\newcommand{\dfc}{\mathfrak{d}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\nb}{\mathsf{b}}
+\newcommand{\nf}{\mathsf{f}}
+\newcommand{\Tm}{\mathsf{T}}
+
+\title{\Large\bfseries\boldmath The Asymptotic Number of Steiner Triple Systems}
+\author{James Kurz\thanks{Independent Researcher. Email: \texttt{james.kurz@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}. This work is licensed under CC BY 4.0. For verification and the use of AI systems, see Section~\ref{sec:verification} and \hyperref[sec:declarations]{Declarations and Provenance}.}}
+\date{December 2026 (version 5.0)}
+
+\allowdisplaybreaks
+\emergencystretch=2.2em
+\raggedbottom
+\setlength{\tabcolsep}{5pt}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S_n$ be the number of Steiner triple systems on a fixed set of $n$ labelled points. We prove that
+\[
+  S_n=(1+o(1))\,\sqrt{\tfrac32}\;\ee^{19/72}\left(\frac n{\ee^2}\right)^{n(n-1)/6}
+  \exp\left(\Bigl(\frac1{12}+\frac{\log2}2\Bigr)n\right)
+\]
+as $n\to\infty$ through the admissible orders $n\equiv1,3\pmod6$. The proof removes a small reserve of points. For a fixed reserve pattern, the number of systems realizing it is exactly the product of the number of partial systems, the probability of the prescribed uncovered degrees, and the conditional mean number of compatible edge colourings, and passing from the sum over patterns to $S_n$ incurs a negligible relative error. We determine the first factor up to $1+O(\log N/N)$ for partial systems on $N$ points, uniformly as long as the mean uncovered degree is at least a fixed positive power of $N$. We determine the second up to $1+o(1)$ by comparing neighbouring degree sequences. For the third we split the reserve into three groups; the three normalized colouring counts are exchangeable, and the packing and two parts determine the third. What remains is a concentration statement for packings of triangles that avoid a fixed sparse graph, which we prove with alternating cycles in the links of single points. As a consequence of the same fixed-host local law, any fixed partial system of $b$ blocks appears in a uniformly random Steiner triple system with probability $(1+o(1))n^{-b}$, and the number of order-$7$ subsystems converges in distribution to $\mathrm{Poisson}(1/168)$.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/sec1_intro}
+\input{sections/sec2_pattern}
+\input{sections/sec3_partial}
+\input{sections/sec4_pinning}
+\input{sections/sec5_colourings}
+\input{sections/sec6_exchangeable}
+\input{sections/sec7_host}
+\input{sections/sec8_verification}
+\input{sections/references}
+
+\end{document}

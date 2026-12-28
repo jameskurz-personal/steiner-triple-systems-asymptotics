@@ -1,0 +1,67 @@
+% =============================================================================
+\section{Computations and Formalization}
+\label{sec:verification}
+% =============================================================================
+
+\subsection{Computations}
+\label{sec:scripts}
+
+The scripts and the Lean~4 formalization described below are archived with the source of the paper on Zenodo (concept DOI \url{https://doi.org/10.5281/zenodo.25651760}, which resolves to the latest version) and hosted in the public repository \url{https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics}.
+
+In the written proof of Theorem~\ref{thm:main}, the coefficient $c_2$ in Theorem~\ref{thm:partial} uses the solution of the finite linear system~\eqref{eq:second-order} over the field of rational functions in $q$, given explicitly in Table~\ref{tab:second-order} and~\eqref{eq:phi-second}. In the Lean~4 formalization (Section~\ref{sec:lean}), this finite system and all $601$ edge equations are also verified inside the Lean kernel (\texttt{StsV4/SecondOrderSystem.lean}), so the formalized proof of Theorem~\ref{thm:main} does not depend on any external script. The two Python scripts remain archived as independent checks of the finite algebra and of the numerical tables in Section~\ref{sec:pattern}:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{scripts/second\_order.py} generates the graph types with at most six edges, solves~\eqref{eq:second-order} exactly, checks the equation for all $601$ choices of a type and an edge, and confirms the $17$ nonzero values, the functions $c_1,c_2$, their primitives $f,\gpk$ and the limit~\eqref{eq:g-limit}.
+  \item \texttt{scripts/verify\_tables.py} recomputes Table~\ref{tab:exact-small}, checks the products in Table~\ref{tab:finite-ledger} in rational arithmetic, and evaluates the main terms of~\eqref{eq:partial-count}, \eqref{eq:pin-P0} and~\eqref{eq:col-mean} with up to $280$ digits without using Stirling's formula. The logarithm of their product with $(N)_m$ differs from $L_n+cn+C_0$ by $7\cdot10^{-18}$ for $H=10$ and $N\approx10^{20}$, and by about $10^{-19}$ for $H=10^3$ and $N\approx10^{30}$. This is an independent check of the algebra in Proposition~\ref{prop:ledger}. It does not test the three asymptotic formulas themselves.
+  \item The entries of Table~\ref{tab:finite-ledger} were computed by exhaustive enumeration in integer arithmetic. The numbers of packings were obtained with two different elimination orders and by a second program. The colourings of leaves were counted through the completions of pairs of links, and the graphs and their colourings by a recursion over the vertices with inclusion and exclusion over multiple edges. The value of $\calR(19,3)$ is a Monte Carlo estimate that also uses the known number $S_{19}$. Its standard error is estimated from the sample.
+  \item The following finite statements were tested on small cases during the preparation of the paper: the exact linear identity of Lemma~\ref{lem:loop} on all packings with six and seven points, the bijections of Lemma~\ref{lem:paired} on random packings with $19$ to $25$ points, the block exchange in the proof of Lemma~\ref{lem:ratio} on all packings with at most nine points, the Gaussian identity~\eqref{eq:gauss-id} for $k=3$, the eigenvalue estimate in Proposition~\ref{prop:gap} term by term on six small spaces of graphs, and the correspondence between rooted cycles and open chains in Lemma~\ref{lem:host-smoothing} on all packings of $K_7$ minus one edge.
+\end{itemize}
+
+\subsection{Formalization in Lean 4}
+\label{sec:lean}
+
+The full proof of Theorems~\ref{thm:main}, \ref{thm:partial}, \ref{thm:pin} and~\ref{thm:config}, together with Lemma~\ref{lem:pattern}, Proposition~\ref{prop:ledger}, Theorems~\ref{thm:pinned-law} and~\ref{thm:host-law}, and the intermediate propositions of Sections~\ref{sec:partial}--\ref{sec:host}, has been formalized unconditionally in Lean~4.37.0 over Mathlib. The formalization comprises $64$ library modules ($62{,}144$ lines of Lean), $68$ core Lean files ($62{,}844$ lines including the library root \texttt{StsV4.lean}, the Mathlib-only specification \texttt{PalomarChallenge.lean}, the term-mode wrapper \texttt{PalomarSolution.lean}, and the axiom audit \texttt{Audit.lean}), and the $123$-line kernel comparator script \texttt{scripts/KernelComparator.lean} ($69$ Lean files and $62{,}967$ lines in total). Every Lean file begins with a Lean~4 \texttt{module} header.
+
+All $11$ specification statements in \texttt{PalomarChallenge.lean} (covering Theorems~\ref{thm:main}--\ref{thm:pin}, Lemma~\ref{lem:pattern} and Proposition~\ref{prop:ledger}) are discharged by \texttt{PalomarSolution.lean} with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero \texttt{native\_decide} and zero \texttt{unsafe} declarations. Theorem~\ref{thm:config} (fixed configurations and $\mathrm{Poisson}(1/168)$ order-$7$ subsystems) is proved unconditionally in \texttt{StsV4/Main.lean} and included in \texttt{Audit.lean}. A clean from-scratch strict build (\texttt{lake build --wfail StsV4 PalomarSolution Audit}) completes with zero errors and zero warnings; independent kernel replay via \texttt{leanchecker} exits $0$ on \texttt{PalomarSolution}, \texttt{StsV4} (replaying all $64$ library modules), and \texttt{Audit}; the kernel-level type comparator confirms exact definitional equality on all $11$ challenge-versus-solution theorem statements; and \texttt{\#print axioms} confirms that all $45$ audited flagship declarations depend solely on Lean's three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. The one-command verification script \texttt{./verify\_all.sh} at the root of the repository reproduces both the Python checks and all five Lean verification gates.
+
+Table~\ref{tab:lean-map} lists the direct correspondence between the main results of this paper and their formalized declarations. Earlier exploratory Lean~4 libraries from versions~1--3 of this paper (which treated $\log S_n$ by a different method and left analytic steps conditional) are superseded and not used by the present proof.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Correspondence between the main results of the paper and the unconditional Lean~4.37.0 declarations.}
+\label{tab:lean-map}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+Paper result & Lean file & Declaration \\
+\midrule
+Theorem~\ref{thm:main} (ratio \& log) & \texttt{StsV4/Main.lean} & \texttt{main\_thm\_1\_1}, \texttt{main\_thm\_1\_1\_log} \\
+Theorem~\ref{thm:partial}(i)--(ii) & \texttt{StsV4/Partial/Theorem12.lean} & \texttt{main\_thm\_1\_2\_ratio}, \texttt{main\_thm\_1\_2\_count} \\
+Theorem~\ref{thm:pin} (ratio \& log) & \texttt{StsV4/Pinning/Theorem13.lean} & \texttt{theorem\_1\_3}, \texttt{theorem\_1\_3\_log} \\
+Theorem~\ref{thm:config}(i)--(ii) & \texttt{StsV4/Main.lean} & \texttt{theorem\_1\_4\_i}, \texttt{theorem\_1\_4\_ii} \\
+Theorem~\ref{thm:config}(iii) ($\mathrm{Poisson}(1/168)$) & \texttt{StsV4/Main.lean} & \texttt{theorem\_1\_4\_iii\_poisson\_prob}, \texttt{theorem\_1\_4\_iii\_poisson\_positive} \\
+Lemma~\ref{lem:pattern} & \texttt{StsV4/PatternLemma.lean} & \texttt{QH\_eq}, \texttt{pattern\_bounds}, \texttt{QH\_eq\_sum\_col} \\
+Proposition~\ref{prop:ledger} & \texttt{StsV4/Main.lean} & \texttt{prop\_2\_2} \\
+Linear system~\eqref{eq:second-order} & \texttt{StsV4/SecondOrderSystem.lean} & \texttt{StsV4.SecondOrder.full\_system}, \texttt{table\_certificate} \\
+Theorem~\ref{thm:pinned-law} & \texttt{StsV4/Pinning/LocalLaw.lean} & \texttt{theorem\_4\_1} \\
+Proposition~\ref{prop:palette} & \texttt{StsV4/Colour/Moments.lean} & \texttt{palette\_moments} \\
+Proposition~\ref{prop:tuples} & \texttt{StsV4/Colour/Disjoint.lean} & \texttt{proposition57} \\
+Proposition~\ref{prop:gap} & \texttt{StsV4/Gap/Switching.lean} & \texttt{proposition\_5\_8} \\
+Corollary~\ref{cor:moments} & \texttt{StsV4/Gap/HighMoments.lean} & \texttt{corollary\_5\_9} \\
+Props.~\ref{prop:three}, \ref{prop:two-reserves} \& Cor.~\ref{cor:reduction} & \texttt{StsV4/Main.lean} & \texttt{proposition\_6\_2}, \texttt{proposition\_6\_3}, \texttt{corollary\_6\_4} \\
+Theorem~\ref{thm:host-law} & \texttt{StsV4/Host/SchemeBridge.lean} & \texttt{theorem\_7\_1\_unconditional} \\
+Proposition~\ref{prop:host} ($O(k^3/N)$ \& floor form) & \texttt{StsV4/Host/Main.lean}, \texttt{SchemeBridge.lean} & \texttt{proposition\_7\_13\_reserve}, \texttt{proposition\_7\_13\_unconditional} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Declarations and Provenance}
+\label{sec:declarations}
+\addcontentsline{toc}{section}{Declarations and Provenance}
+
+\noindent\textbf{Research direction.} The author chose the problem, set the targets, directed the work and decided what is claimed.
+
+\noindent\textbf{AI use declaration.} The mathematical arguments, the computations, the Lean~4 formalization and the text were produced by AI systems under the author's direction. The main systems were Claude Opus~5.6 (Anthropic) and Astra~6.3 (OpenAI). The proofs of Section~\ref{sec:partial}, the three-group reduction of Section~\ref{sec:three}, and Theorem~\ref{thm:config} in Section~\ref{sec:configurations} were first drafted by Claude, and those of Sections~\ref{sec:pinning}, \ref{sec:colourings} and~\ref{sec:host} (Sections~7.1--7.10) by Astra. The main arguments were reviewed across model families by instances instructed to find errors, and none of the reports found an error that affects the results stated here. xAI Grok~4.7 independently reviewed the two candidate approaches to the final step and their inputs and conducted a prior-art scan. The manuscript was drafted by Claude and audited across model families by Astra~6.3; the Lean~4.37.0 formalization was authored in parallel waves across Claude Opus~5.6 and Astra~6.3 and mechanically verified by the Lean~4 kernel and \texttt{leanchecker}.
+
+\noindent\textbf{Verification and responsibility.} Mechanical verification in Lean~4 checks the logical deduction of the formalized statements from Mathlib and Lean's three standard axioms, but does not substitute for external human peer review or independent human audit of statement fidelity between the prose and the formal specification \texttt{PalomarChallenge.lean}. No external human expert has refereed this paper so far. The author takes responsibility for its content and welcomes corrections.

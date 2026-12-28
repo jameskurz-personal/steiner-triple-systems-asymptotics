@@ -1,0 +1,424 @@
+% =============================================================================
+\section{Partial Systems}
+\label{sec:partial}
+% =============================================================================
+
+This section proves Theorem~\ref{thm:partial}. We begin with an exchange operation at two points. It yields the concentration estimates that are needed here and in Section~\ref{sec:pinning}.
+
+\subsection{Exchange at two points}
+\label{sec:exchange}
+
+Let $\Omega_l=\Omega_l(N)$ be the set of packings with $l$ blocks on $[N]$. For $\calP\in\Omega_l$ and distinct points $y,z$, let $\mathcal M_y$ be the set of pairs $uu'$ with $\{y,u,u'\}\in\calP$, omitting the block through $y$ and $z$ if there is one, and define $\mathcal M_z$ in the same way. These are matchings on $[N]\setminus\{y,z\}$. Their union is a disjoint union of alternating cycles, alternating paths and isolated points. A point $w\ne y,z$ is an end of a nontrivial path if and only if exactly one of the pairs $yw$, $zw$ is uncovered. This is clear if $\{y,z,w\}\notin\calP$, and if $\{y,z,w\}\in\calP$, then $w$ is isolated and both pairs are covered. To \emph{flip} a path means to exchange $y$ and $z$ in all blocks that correspond to its edges.
+
+\begin{lemma}[Flips]
+\label{lem:flip}
+Flipping a path gives a packing in $\Omega_l$ with the same paths. It interchanges the status of $yw$ and $zw$ for the two ends $w$ of the path and changes the status of no other pair. If all blocks that contain neither $y$ nor $z$, the block through $y$ and $z$, the cycles with their orientation and the paths without their orientation are given, then all choices of the orientations of the paths occur, each for exactly one packing.
+\end{lemma}
+
+\begin{proof}
+At an interior point $u$ of a path, both $yu$ and $zu$ are covered before and after the flip. The pairs $uu'$ of the path remain covered. The rest is clear.
+\end{proof}
+
+\begin{lemma}[Concentration of linear statistics]
+\label{lem:bernstein}
+There is an absolute constant $c>0$ with the following property. Let $\Omega_l\neq\emptyset$, let $p=1-l/B_N>0$, and let $\Prob$ be the uniform law on $\Omega_l$. Let $Y=\sum_fc_fA_f$ be a sum over pairs with real coefficients $|c_f|\le1$. Put $v=p\sum_f|c_f|$. If $v>0$, then for all $u\ge0$
+\[
+  \Prob\bigl(|Y-\Exp Y|\ge u\bigr)\le2\exp\bigl(-c\min\{u^2/v,\,u\}\bigr).
+\]
+If $v=0$, then $Y=0$ identically and the tail probability is zero for $u>0$ and one for $u=0$.
+\end{lemma}
+
+\begin{proof}
+If $v=0$, then $c_f=0$ for every $f$ and the assertion is immediate; assume $v>0$. For $|t|\le1$ let $\Exp_t$ be the expectation under the law with density proportional to $\ee^{tY}$. Let $y,z,w$ be distinct. Flipping the path that ends in $w$ is a bijection between the packings with $A_{yw}=1$, $A_{zw}=0$ and those with $A_{yw}=0$, $A_{zw}=1$. It changes the status of four pairs, so $Y$ changes by at most $4$. Hence $\Exp_t[A_{yw}(1-A_{zw})]\le\ee^{4|t|}\,\Exp_t[A_{zw}(1-A_{yw})]$, and therefore $\Exp_tA_{yw}\le\ee^{4|t|}\,\Exp_tA_{zw}$. Any two pairs are connected by at most two such steps. So $\Exp_tA_f\le\ee^{8|t|}\,\Exp_tA_{f'}$ for all pairs $f,f'$. The average of $\Exp_tA_f$ over all $f$ is exactly $p$. We conclude that $\ee^{-8|t|}p\le\Exp_tA_f\le\ee^{8|t|}p$ for every $f$, and $|\Exp_tY-\Exp Y|\le C|t|v$. Since $\frac{\dd}{\dd t}\log\Exp\,\ee^{t(Y-\Exp Y)}=\Exp_tY-\Exp Y$, we get $\log\Exp\,\ee^{t(Y-\Exp Y)}\le Ct^2v$ for $|t|\le1$. Apply Markov's inequality with $|t|=\min\{1,u/(2Cv)\}$.
+\end{proof}
+
+\begin{lemma}[From rectangles to the norm]
+\label{lem:norm}
+Let $X$ be a real symmetric $N\times N$ matrix and $K_0>0$. If $|\sum_{u\in S,v\in T}X_{uv}|\le K_0\sqrt{|S||T|}$ for all $S,T\subseteq[N]$, then $\|X\|\le CK_0\log(2N)$ with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Let $a,b$ be unit vectors. Splitting them into positive and negative parts, we may assume that they are nonnegative. Then
+\begin{align*}
+  \Bigl|\sum_{u,v}a_uX_{uv}b_v\Bigr|&=\Bigl|\int_0^\infty\!\!\int_0^\infty\sum_{u:a_u>s}\,\sum_{v:b_v>s'}X_{uv}\,\dd s\,\dd s'\Bigr|\\
+  &\le K_0\int_0^\infty|\{u:a_u>s\}|^{1/2}\dd s\int_0^\infty|\{v:b_v>s'\}|^{1/2}\dd s'.
+\end{align*}
+If $a_{(1)}\ge a_{(2)}\ge\cdots$ are the entries of $a$ in decreasing order, then the first integral is $\sum_ia_{(i)}(\sqrt i-\sqrt{i-1})\le(\sum_i(\sqrt i-\sqrt{i-1})^2)^{1/2}=O(\sqrt{\log(2N)})$ by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\subsection{Correlations of uncovered pairs}
+
+Fix $\kappa_0\in(0,1)$. We take expectations under the uniform law at a nonempty level $l$ and put
+\[
+  q=l/B_N,\qquad p=1-q,\qquad h=p(N-1),\qquad \nu=\frac1{N-2}.
+\]
+For a pair $f$ let $A_f$ be the indicator that $f$ is uncovered, so $\Exp A_f=p$. Put
+\[
+  \theta_f:=\frac{A_f}{p}-1,\qquad \theta_G:=\prod_{f\in G}\theta_f,\qquad
+  \Phi(G):=\Exp\theta_G,\qquad \rho(F):=\frac{\Prob(F\subseteq\calL(\calP))}{p^{|F|}}.
+\]
+Here $G$ and $F$ are sets of pairs, regarded as simple graphs without isolated vertices, and $|G|$ is the number of edges. By symmetry $\Phi(G)$ and $\rho(F)$ depend only on isomorphism types. We have $\Phi(\emptyset)=1$ and $\Phi(G)=0$ for $|G|=1$. Let $P_3$ be the path with two edges. Counting pairs consisting of a partial system and a triangle that can be added to it gives the exact identity
+\begin{equation}
+  \frac{(l+1)a_{l+1}}{a_l\binom N3p^3}=\rho(K_3)=1+3\Phi(P_3)+\Phi(K_3).
+  \label{eq:rho-K3}
+\end{equation}
+Write $p^+,q^+$ for the densities at level $l+1$, and
+\begin{equation}
+  \omega:=\frac{p-p^+}{p^+}=\frac{6}{N(N-1)p^+},\qquad
+  \theta_f^+:=\frac{A_f}{p^+}-1=\theta_f+\omega(1+\theta_f).
+  \label{eq:omega-def}
+\end{equation}
+When $h\ge N^{\kappa_0}$ we have $p^+>0$ and $\omega\le7/(Nh)$ for large $N$. Lemma~\ref{lem:rare-subgraphs} below gives nonemptiness also at $l+1$, since $h$ decreases by $6/N$ per step. Its proof uses only Section~\ref{sec:exchange} and the counting identity~\eqref{eq:rho-K3} from the preceding arguments. An estimate is \emph{uniform} if it holds uniformly over all levels with $h\ge N^{\kappa_0}$. Constants may depend on $\kappa_0$ and on the sizes of the graphs.
+
+\begin{theorem}[Order of the correlations]
+\label{thm:correlations}
+Uniformly $|\Phi(G)|\le C_GN^{-\lceil|G|/3\rceil}$ for every fixed nonempty $G$. Moreover, for every $K$, $\Phi(G)$ is a polynomial in $\nu$ and $\omega$, whose coefficients are polynomials in $q$, $(1+q)^{-1}$ and $(1+2q)^{-1}$ with rational coefficients, up to an error $O(N^{-K})$.
+\end{theorem}
+
+One block covers three pairs, which explains the exponent. The coefficients have no pole at $p=0$, and this is why the result holds down to small densities.
+
+\subsection{A closed linear identity}
+
+For sets $G,S$ of pairs and a pair $e=yz\notin G$ define averages over all triangles $T$ in $K_N$, and over all points $w\ne y,z$, by
+\begin{align*}
+  \mathsf X(S)&:=\avg_{T}\,(-1)^{|T\cap S|}\,\Exp\Bigl[\prod_{f\in T}(1+\theta_f)\prod_{f\in S\setminus T}\theta_f^+\Bigr],\\
+  \mathsf Y(G,e)&:=\avg_{w\ne y,z}(-1)^{|T_w\cap G|}\,\Exp\Bigl[\prod_{f\in T_w}(1+\theta_f)\prod_{f\in G\setminus T_w}\theta_f^+\Bigr],
+  \qquad T_w:=\{yz,yw,zw\}.
+\end{align*}
+
+\begin{lemma}[Loop identity]
+\label{lem:loop}
+If $\Omega_{l+1}\ne\emptyset$ and $p^+>0$, then for all $G$ and all $e\notin G$
+\begin{equation}
+  q^+\,\mathsf X(G)-p^+\,\mathsf X(G\cup\{e\})=q^+\,\mathsf Y(G,e).
+  \label{eq:loop}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Removing a block $T$ from $\calP'\in\Omega_{l+1}$ is a bijection onto pairs $(\calP,T)$ with $\calP\in\Omega_l$ and $T\subseteq\calL(\calP)$. Hence for every function $\varphi$ on $\Omega_{l+1}$
+\[
+  \Exp_{l+1}\bigl[\one\{T\in\calP'\}\varphi(\calP')\bigr]
+  =\frac{a_l}{a_{l+1}}\,\Exp_l\bigl[\one\{T\subseteq\calL(\calP)\}\varphi(\calP\cup\{T\})\bigr].
+\]
+Take $\varphi=\prod_{f\in G}\theta^+_f$. In $\calP\cup\{T\}$ the pairs of $T$ are covered, so their factors are $-1$. Summing over all $T$ and using~\eqref{eq:rho-K3} gives $\Exp_{l+1}\varphi=\mathsf X(G)/\rho(K_3)$. Summing over the triangles $T\supset e$, and using $(l+1)(N-2)/\binom N3=q^+$, gives $\Exp_{l+1}[(1-A_e)\varphi]=q^+\mathsf Y(G,e)/\rho(K_3)$. Finally $1-A_e=q^+-p^+\theta_e^+$. Multiply by $\rho(K_3)$.
+\end{proof}
+
+In~\eqref{eq:loop} the unknown ratio $a_{l+1}/a_l$ has cancelled. The identity is linear in the functions $\Phi$ at the single level $l$, and $1/p$ enters only through $\omega$. We also use the two rules
+\begin{equation}
+  \sum_f\theta_f=0,\qquad \theta_f^2=\frac qp+\Bigl(\frac1p-2\Bigr)\theta_f .
+  \label{eq:sum-square-rules}
+\end{equation}
+
+For $m\ge2$ let $\mathfrak G_m$ denote any finite combination of terms of the forms below, with coefficients bounded uniformly in $p$. The number of terms and the sizes of the graphs are bounded in terms of $m$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+  \item $\Phi(G')$ with $|G'|\ge m+1$;
+  \item $\omega^i\nu^j\,\Phi(G')$ with $i+j\ge1$ and $|G'|\ge m-2i-3j$, where $i,j\in\mathbb Z_{\ge0}$ and $G'$ may be empty.
+\end{enumerate}
+
+\begin{lemma}[Leading part]
+\label{lem:leading-part}
+Let $|G|=m-1$, $e=yz\notin G$, and let $w$ be a point outside $V(G)\cup\{y,z\}$. Then
+\begin{equation}
+  \Phi(G+yz)+q\,\Phi(G+yw)+q\,\Phi(G+zw)=\mathfrak G_m .
+  \label{eq:leading-part}
+\end{equation}
+Here the coefficients of $\mathfrak G_m$ are polynomials in $q$ with rational coefficients.
+\end{lemma}
+
+\begin{proof}
+Put $D_\nu:=(1+\nu)(1+2\nu)$ and multiply~\eqref{eq:loop} by $D_\nu^2$ before collecting terms. This makes all weights polynomials in $\nu$. Indeed, given $v$ points, a random triangle meets them in a given set of $t$ points with probability $\binom{N-v}{3-t}/\binom N3$, which is $D_\nu^{-1}$ times a polynomial in $\nu$ divisible by $\nu^t$. A given point $w$ has weight $\nu$ in $\mathsf Y$. Finally $p^+=p-\varpi$ and $q^+=q+\varpi$ with $\varpi:=\frac6{N(N-1)}=6\nu^2/D_\nu$. The average contributes at most one factor $D_\nu^{-1}$, and $p^+$ or $q^+$ contributes at most one more. The products of $D_\nu^2-1$ with the leading terms are of type~(b), since $D_\nu^2-1$ is divisible by $\nu$. We do not write the factor $D_\nu^2$ below.
+
+Let $S$ be $G$ or $G+e$. In $\mathsf X(S)$ consider first the triangles $T$ that share no pair with $S$, and expand $\prod_{f\in T}(1+\theta_f)$. The factor $\prod_{f\in S}\theta_f^+$ is $\theta_S$ plus terms with a factor $\omega^k$, $k\ge1$, and at least $|S|-k\ge m-1-k\ge m-2k$ edges.
+
+\emph{Linear part.} Summed over all $T$, $\sum_T\sum_{f\in T}\theta_f=(N-2)\sum_f\theta_f=0$. So the sum over the $T$ that share no pair with $S$ is minus the sum over the at most $|S|(N-2)$ others, which have total weight $O(\nu^2)$. When $f\notin S$, multiplication by $\theta_f$ adds an edge. For $f\in S$ the triangles containing $f$ have total weight $\varpi$. By~\eqref{eq:sum-square-rules} and $\varpi(1+\omega)/p=\omega$,
+\[
+  \varpi\,\theta_f\theta_f^+=\omega q+\bigl(\omega(1-2p)+\varpi\omega\bigr)\theta_f ,
+\]
+so there is no division by $p$. If $k$ of the other factors contribute $\omega$, there remain at least $|S|-1-k\ge m-2(k+1)$ edges, with a factor $\omega^{k+1}$.
+
+\emph{Quadratic and cubic parts.} These have at least $|S|+2\ge m+1$ edges, apart from terms with factors $\omega^k$ that have at least $m+1-k$ edges.
+
+\emph{Triangles that share a pair with $S$.} A triangle sharing exactly one pair removes one edge of $S$, and the total weight of such triangles is $O(\nu^2)$. Sharing two or more pairs fixes all three vertices, so these triangles have total weight $O(\nu^3)$ and remove at most three edges.
+
+Therefore $\mathsf X(G)=\Phi(G)+\mathfrak G_m$ and $\mathsf X(G+e)=\Phi(G+e)+\mathfrak G_m$. In $\mathsf Y(G,e)$ a point $w$ outside $V(G)\cup\{y,z\}$ gives
+\[
+  \Phi(G)+\Phi(G+yz)+\Phi(G+yw)+\Phi(G+zw)+\mathfrak G_m .
+\]
+Each of the $O(1)$ other points has weight $\nu$. For such a point at most two pairs of $T_w$ lie in $G$, so at least $m-3$ edges remain, up to factors $\omega^k$ with $k$ further edges lost. Insert all this in~\eqref{eq:loop}. The terms $q^+\Phi(G)$ cancel, and $p^++q^+=1$. Replacing $q^+$ by $q$ in the two remaining coefficients introduces only terms of type~(b), since $D_\nu^2(q^+-q)=6\nu^2D_\nu$. This gives~\eqref{eq:leading-part}.
+\end{proof}
+
+\begin{lemma}[Inversion]
+\label{lem:inversion}
+Every $\Phi(S)$ with $|S|=m\ge2$ is a $\mathfrak G_m$, whose coefficients are polynomials in $q$, $(1+q)^{-1}$ and $(1+2q)^{-1}$ with rational coefficients.
+\end{lemma}
+
+\begin{proof}
+Write $S=G+e$ and fix $G$. Let $\phi_0$ be the value of $\Phi(G+e)$ when both ends of $e$ lie outside $V(G)$. Let $\phi_y$ be the value when only the end $y$ lies in $V(G)$, and $\phi_{yz}$ the value when both do. Lemma~\ref{lem:leading-part} gives the triangular system
+\begin{equation}
+  (1+2q)\,\phi_0=\mathfrak G_m,\qquad (1+q)\,\phi_y+q\,\phi_0=\mathfrak G_m,\qquad
+  \phi_{yz}+q(\phi_y+\phi_z)=\mathfrak G_m .
+  \label{eq:triangular}
+\end{equation}
+Its diagonal entries are at least $1$ for all $q\in[0,1]$. The right-hand sides have coefficients that are polynomials in $q$ by Lemma~\ref{lem:leading-part}, and solving the system introduces only the factors $(1+q)^{-1}$ and $(1+2q)^{-1}$.
+\end{proof}
+
+The terms of type~(a) have coefficients of order one and more edges, so~\eqref{eq:triangular} alone does not determine $\Phi$. We need to know from another source that correlations of many pairs are small.
+
+\begin{proposition}[A priori decay]
+\label{prop:apriori}
+There are $c=c(\kappa_0)>0$ and constants $C_G$ such that uniformly $|\Phi(G)|\le C_GN^{-c|G|}$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:correlations} from Proposition~\ref{prop:apriori}]
+We may assume $c\le1/4$. Put $\beta(m)=\lceil m/3\rceil$. We claim that for each integer $s\ge0$ and every nonempty $G$
+\begin{equation}
+  |\Phi(G)|\le C_{G,s}\,N^{-\min\{\beta(|G|),\;c|G|+cs\}} .
+  \label{eq:bootstrap}
+\end{equation}
+For $s=0$ this is Proposition~\ref{prop:apriori}. For the step from $s$ to $s+1$ apply Lemma~\ref{lem:inversion} with $m=|G|\ge2$. A term of type~(a) gains $c$ from the additional edge, and $\beta$ is monotone. Consider a term of type~(b) with $G'\ne\emptyset$. Its weight is $O(N^{-(i+j)})$. We have $i+j+\beta(|G'|)\ge\beta(m)$, and
+\[
+  i+j+c|G'|+cs\;\ge\;cm+cs+(1-3c)(i+j)\;\ge\;cm+c(s+1).
+\]
+If $G'=\emptyset$, then $m\le2i+3j$ and the weight is $O(N^{-\beta(m)})$. This proves~\eqref{eq:bootstrap}. Taking $s$ large gives the first claim.
+
+For the expansion, substitute Lemma~\ref{lem:inversion} into itself repeatedly. For a term with $d$ factors $\omega,\nu$ and $m'$ remaining edges, the quantity $m'+4d$ increases by at least $1$ in each substitution, since a factor costs at most three edges. Stop when it reaches $4K$, or when no edge or one edge remains. If $m'+4d\ge4K$, then $d+\lceil m'/3\rceil\ge K$ and the term is $O(N^{-K})$ by the first claim. So the procedure ends after finitely many steps. All coefficients in Lemma~\ref{lem:inversion} are free of $\nu$ and $\omega$, so the result is a polynomial in $\nu$ and $\omega$ of the stated form.
+\end{proof}
+
+\subsection{Nearly empty and typical configurations}
+
+It remains to prove Proposition~\ref{prop:apriori}. Put $\eta_0=\kappa_0/8$.
+
+\emph{Levels with $q\le N^{-\eta_0}$.} For these levels $1-3q\ge1/2$ for large $N$. If $k$ given pairs are covered, they are covered by $r\ge\lceil k/3\rceil$ distinct blocks. A block that covers exactly one of them can be chosen in $N-2$ ways, and a block that covers more than one in at most one way for each choice of these pairs. At levels $l'\le l$ the mean number of triangles in $\calL(\calP)$ is at least $\binom N3(1-3q)\ge\frac12\binom N3$. Thus $a_{l'-1}/a_{l'}\le2l'/\binom N3$, and any $r$ given blocks occur together with probability at most $(2q/(N-2))^r$. Hence $k$ given pairs are covered with probability $O(q^{\lceil k/3\rceil})$. Since $\theta_f=-1$ on covered pairs and $\theta_f=q/p$ on uncovered ones, $|\Phi(G)|\le\Exp|\theta_G|=O(q^{\lceil|G|/3\rceil})=O(N^{-\eta_0|G|/3})$.
+
+\smallskip
+From now on $q\ge\frac12N^{-\eta_0}$ and $h\ge\frac12N^{\kappa_0}$. The factors $\frac12$ could be any smaller positive constants, which allows us to pass to levels that differ by $O(1)$. In Lemmas~\ref{lem:path-count} and~\ref{lem:rare-subgraphs} and Proposition~\ref{prop:many-paths} the constants are uniform over these levels. The levels with smaller $q$ have just been treated. Put
+\[
+  \varepsilon:=N^{-\kappa_0/4}.
+\]
+
+\emph{Typical configurations.} Let $\calT$ be the event that for all distinct $u,v$
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3em,itemsep=1pt]
+  \item $|d_v-h|\le C\sqrt{h\log N}$;
+  \item $\bigl||N_A(u)\cap N_A(v)|-hp\bigr|\le C\bigl(\sqrt{hp\log N}+\log N+p\sqrt{h\log N}\bigr)$;
+  \item $\|A-pJ\|\le C\sqrt h\,(\log N)^{3/2}$.
+\end{enumerate}
+
+\begin{lemma}
+\label{lem:typical-partial}
+For every $K$ one can choose $C=C(K,\kappa_0)$ such that $\Prob(\calT^c)=O(N^{-K})$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:bernstein} with $Y=d_v$, $\Exp d_v=h$ and $u=C\sqrt{h\log N}$ gives~(T1).
+
+For~(T2) let $v,y,z$ be distinct and put $W=N_A(v)\setminus\{y,z\}$. Fix the data in Lemma~\ref{lem:flip} for the points $y$ and $z$. The orientations of the paths are then independent fair bits. They change neither $W$ nor $s:=|N_A(y)\cap W|+|N_A(z)\cap W|$. The difference of these two numbers is a signed sum over at most $s$ paths with coefficients of absolute value at most $2$. By Hoeffding's inequality it is at most $C\sqrt{(s+1)\log N}$ outside probability $O(N^{-K-3})$. Each of the two numbers differs by at most one from the codegree $C_{vy}$ or $C_{vz}$, where $C_{vy}=|N_A(v)\cap N_A(y)|$. Hence $|C_{vy}-C_{vz}|\le C\sqrt{(C_{vy}+C_{vz}+1)\log N}$ for all $v,y,z$, outside probability $O(N^{-K})$. The average of $C_{vz}$ over $z\ne v$ is $(N-1)^{-1}\sum_{w\in N_A(v)}(d_w-1)=hp+O(p\sqrt{h\log N}+1)$ by~(T1). If $B$ is this average and $D_0$ the range of the codegrees at $v$, comparison of the extremes gives $D_0^2\le C(2B+D_0+1)\log N$. Hence $D_0=O(\sqrt{B\log N}+\log N)$, proving~(T2).
+
+For~(T3) let $S,T\subseteq[N]$ be nonempty with $s=|S|\le t=|T|$. The number $A(S,T)$ is a linear statistic with coefficients in $\{0,1,2\}$, and its mean is $pst-p|S\cap T|$. Lemma~\ref{lem:bernstein} for $\frac12A(S,T)$ gives
+\[
+  |A(S,T)-pst|\le C_1\bigl(\sqrt{pst\cdot t\log N}+t\log N\bigr)+ps
+\]
+outside probability $N^{-(K+5)t}$, if $C_1$ is large in terms of $K$. There are at most $N^{2t}$ choices of $S,T$ with given sizes, so this holds for all $S,T$ outside probability $O(N^{-K})$. Since $pt\le2h$, the first term is $O(\sqrt{hst\log N})$. By~(T1) we also have $|A(S,T)-pst|=O(hs)$. If $t\log N\le hs$, then $t\log N\le\sqrt{hst\log N}$, and if $t\log N>hs$, then $hs\le\sqrt{hst\log N}$. The term $ps$ is smaller. So $|A(S,T)-pst|=O(\sqrt{hst\log N})$ in all cases, and Lemma~\ref{lem:norm} gives~(T3).
+\end{proof}
+
+The event $\calT^c$ is always negligible: for each required exponent $K$, the constant $C=C(K,\kappa_0)$ in the definition of $\calT$ is chosen accordingly. All sums below are bounded by a fixed power of $N$, and $K$ is chosen after all other parameters. In particular we never condition on $\calT$, and events $\{F\subseteq\calL(\calP)\}$ of small polynomial probability cause no difficulty.
+
+\subsection{Toggling paths of bounded length}
+\label{sec:toggling}
+
+Fix $\ell_0:=\lceil12/\kappa_0\rceil$ and $j:=3\ell_0$. For a root $x$ and distinct $a,b\ne x$ let $\mathcal W_{ab}^x(\calP)$ be the set of sequences $\gamma=(a=v_0,v_1,\dots,v_{2j}=b)$ of distinct points different from $x$ such that
+\[
+  xa\in\calL(\calP),\qquad v_{2r}v_{2r+1}\in\calL(\calP)\ (0\le r<j),\qquad \{x,v_{2r-1},v_{2r}\}\in\calP\ (1\le r\le j).
+\]
+The \emph{toggle} along $\gamma$ removes the $j$ blocks $\{x,v_{2r-1},v_{2r}\}$ and inserts the $j$ triangles $\{x,v_{2r},v_{2r+1}\}$. The result $\calP^\gamma$ is again in $\Omega_l$, and the reversed sequence belongs to $\mathcal W_{ba}^x(\calP^\gamma)$. So $(\calP,\gamma)\mapsto(\calP^\gamma,\text{reversed }\gamma)$ is an involution that exchanges the two kinds of pairs. Put
+\[
+  \Supp\gamma:=\{xv_i:0\le i\le2j\}\cup\{v_iv_{i+1}:0\le i<2j\}.
+\]
+Every pair whose status changes, and every pair of a removed or inserted block, lies in $\Supp\gamma$. The support is the same for the reversed sequence.
+
+\begin{lemma}[Number of paths]
+\label{lem:path-count}
+Let $\Lambda:=(pqN)^j/(qN)$. On $\calT$, for all distinct $x,a,b$ with $xa\in\calL(\calP)$ and $xb\notin\calL(\calP)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $|\mathcal W^x_{ab}|=\Lambda(1+O(\varepsilon))$;
+  \item let $c$ be the third point of the block containing $xb$. For every pair $\pi\notin\{xa,xb,xc,bc\}$, at most $C\varepsilon\Lambda$ of these paths have $\pi$ in their support.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S$ be the set of points covered with $x$, and $s=|\mathcal S|=N-1-d_x$. Let $\mathsf P$ be the permutation matrix on $\mathcal S$ that maps $u$ to the third point of the block containing $xu$. By~(T1), $s=qN(1+O(\varepsilon))$. Put $M:=A_{\mathcal S\mathcal S}/(ps)$. For $u\in\mathcal S$ the row sum of $M$ is $(d_u-|N_A(u)\cap N_A(x)|)/(ps)$. By~(T1), (T2) and $h-hp=hq$ it equals $1+O(\varepsilon)$, since $\sqrt{h\log N}/(hq)\le N^{-3\kappa_0/8+o(1)}$. By~(T3), $M=J/s+E$ with $\|E\|\le C\sqrt h(\log N)^{3/2}/(hq)\le\varepsilon$.
+
+\emph{Kernel bounds.} Let $\mathbf X$ be a product of $k\ge1$ copies of $M$ with arbitrary permutation matrices before, after and between them, where $k\le j$. Every entry of $\mathbf X$ is at most $2/(ps)$, because the entries of $M$ are at most $1/(ps)$ and its row and column sums are $1+O(\varepsilon)$. If $k\ge\ell_0$, then every entry of $\mathbf X$ is $(1+O(\varepsilon))/s$. To see this, expand each $M=J/s+E$. The word without $J$ has entries at most $(C\varepsilon)^{\ell_0}\le N^{-2}$. In any other word each maximal run of factors $E$ is applied to a constant vector on at least one side. Since $E\one$ and $\one^TE$ are $O(\varepsilon)$ entrywise and the absolute row and column sums of $E$ are at most $3$, such a word has entries $O(\varepsilon)/s$ if it contains an $E$. The word of all $J$'s has entries $1/s$.
+
+\emph{Walks.} If we drop the condition that the points are distinct, the number of sequences is
+\[
+  (ps)^j\bigl[r_a\mathsf P(M\mathsf P)^{j-1}\bigr]_b,\qquad r_a:=A_{a,\mathcal S}/(ps).
+\]
+The vector $r_a$ has total mass $1+O(\varepsilon)$ by~(T1) and~(T2), and $j-1\ge\ell_0$. So this number is $(ps)^js^{-1}(1+O(\varepsilon))=\Lambda(1+O(\varepsilon))$.
+
+\emph{Repetitions.} Since $a\notin\mathcal S$, a repeated point means that two of the $j$ pairs $\{v_{2r-1},v_{2r}\}$ coincide, say those with indices $r<r'$. Put $\mathbf R=M\mathsf P$, $\alpha=r_a\mathsf P$ and $d=r'-r$. The second of the two even points is $\mathsf P^\tau u$ with $\tau\in\{0,1\}$, where $u=v_{2r}$ is the first. For given $r,r',\tau$ the number of these walks, divided by $(ps)^j$, is
+\[
+  \sum_u(\alpha\mathbf R^{r-1})_u(\mathbf R^d)_{u,\mathsf P^\tau u}(\mathbf R^{j-r'})_{\mathsf P^\tau u,b}
+  \;\le\;\max_u(\mathbf R^d)_{u,\mathsf P^\tau u}\;\bigl(\alpha\mathbf R^{r-1}\mathsf P^\tau\mathbf R^{j-r'}\bigr)_b .
+\]
+The two factors are entries of kernels with $d\ge1$ and $j-d\ge1$ steps, where the second count includes the initial row $r_a$. Both are at most $2/(ps)$. Since $j=3\ell_0$, either $d\ge\ell_0$ or the second kernel contains at least $\ell_0$ factors $M$ besides the initial row, so one of the two is at most $2/s$. The product is $O(1/(ps^2))$, against a total of order $1/s$. So these walks form a share $O(1/(ps))=O(\varepsilon)$ of the total. This proves~(i).
+
+For~(ii), note that $a,b$ are not consecutive on the path, and neither are $a,c$, as $j\ge2$. So $\pi$ determines, up to two choices, a point $v\notin\{a,b,c\}$ of the path, which lies in the pair with some index $r\le j-1$. If $v=v_{2r-1}$, we replace it by its mate $v_{2r}=\mathsf Pv$, which is determined by $v$. The number of such walks is at most $(ps)^j$ times a sum of $O(1)$ products of a kernel from $a$ to $v$ with $r\ge1$ steps and a kernel from $v$ to $b$ with $j-r\ge1$ steps. Again one factor is at most $2/s$ and the other at most $2/(ps)$.
+\end{proof}
+
+\begin{lemma}[Rare subgraphs]
+\label{lem:rare-subgraphs}
+Uniformly $\rho(F)=1+O(\varepsilon)$ for every fixed $F$. All levels with $h\ge\frac12N^{\kappa_0}$ are nonempty. For distinct triangles $T_1,\dots,T_r$ and a set $F$ of pairs, with $r$ and $|F|$ bounded,
+\begin{equation}
+  \Prob(T_1,\dots,T_r\in\calP,\;F\subseteq\calL(\calP))=O\bigl(N^{-r}p^{|F|}\bigr).
+  \label{eq:blocks-and-pairs}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work first at a nonempty level and induct on $|F|$, starting with $\rho(\emptyset)=1$. Let $xa\notin F$ and $b\notin V(F)\cup\{x,a\}$. Consider the sum of $\one\{F\subseteq\calL(\calP)\}$ over all $\calP$ and all $\gamma\in\mathcal W_{ab}^x$ with $\Supp\gamma\cap F=\emptyset$, minus the same sum over $\gamma\in\mathcal W_{ba}^x$. By the involution it is zero. Now let $\pi\in\Supp\gamma\cap F$. On a nonzero indicator term $\pi$ is uncovered. It is different from $xa$ and $xb$, so it is not one of the exceptional pairs in Lemma~\ref{lem:path-count}(ii), of which the last three lie in a block. So these paths are a share $O(\varepsilon)$. Divide by $|\Omega_l|p^{|F|+1}\Lambda$ and apply Lemma~\ref{lem:path-count}(i). The two leading indicators on the event $F\subseteq\calL$ have difference $A_{xa}(1-A_{xb})-A_{xb}(1-A_{xa})=A_{xa}-A_{xb}$. Thus
+\[
+  |\rho(F+xa)-\rho(F+xb)|\le C\varepsilon\bigl(\rho(F+xa)+\rho(F+xb)\bigr)+O(N^{-10}).
+\]
+By~(T1) the average of $\rho(F+xb)$ over $b$ is $(1+O(\varepsilon))\rho(F)+O(N^{-10})$. Hence $\rho(F+xa)=(1+O(\varepsilon))\rho(F)+O(N^{-10})$.
+
+In particular $\rho(K_3)>0$ at every such level. For smaller $q$ we saw above that the mean number of triangles that can be added is positive. So by~\eqref{eq:rho-K3} and induction on $l$ all levels with $h\ge\frac12N^{\kappa_0}$ are nonempty. For $l\ge1$, \eqref{eq:rho-K3} at level $l-1$ now gives $a_{l-1}/a_l=O(q/(Np^3))$. A bounded shift downwards changes $p$ by $O(N^{-2})=o(p)$, and if $q$ falls below the cutoff then $\rho(F)\le p^{-|F|}=O(1)$ suffices. For~\eqref{eq:blocks-and-pairs} we may assume that the triangles are edge-disjoint and share no pair with $F$, and that $r\le l$. Otherwise the probability is zero. Removing them shows that the probability is $\frac{a_{l-r}}{a_l}\Prob_{l-r}(F\cup\bigcup T_i\subseteq\calL)=O\bigl((Np^3)^{-r}\cdot p^{3r+|F|}\bigr)$.
+\end{proof}
+
+\subsection{Many paths at once}
+
+\begin{proposition}
+\label{prop:many-paths}
+Let $x_ia_i$ and $x_ib_i$ $(i\in\mathcal I)$ and the pairs in $F$ be distinct pairs, where the points $b_i$ are distinct from each other and from all other labels. Put $\Delta_i:=(A_{x_ia_i}-A_{x_ib_i})/p$ and $\widehat A_F:=\prod_{f\in F}(A_f/p)$. Then, uniformly for bounded $|\mathcal I|$ and $|F|$,
+\begin{equation}
+  \Bigl|\Exp\Bigl[\widehat A_F\prod_{i\in\mathcal I}\Delta_i\Bigr]\Bigr|\le C\varepsilon^{c_*|\mathcal I|},\qquad c_*=\frac1{8(j+1)} .
+  \label{eq:many-paths}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At the root $x_i$ put $N_i:=(|\mathcal W_{a_ib_i}|-|\mathcal W_{b_ia_i}|)/(p\Lambda)$ and $\xi_i:=N_i-\Delta_i$. As
+\[
+  \Delta_i=\frac{A_{x_ia_i}(1-A_{x_ib_i})-A_{x_ib_i}(1-A_{x_ia_i})}{p},
+\]
+Lemma~\ref{lem:path-count}(i) gives $|\xi_i|\le C\varepsilon(A_{x_ia_i}+A_{x_ib_i})/p$ on $\calT$. Expand $\prod\Delta_i=\prod(N_i-\xi_i)$ over the set $\mathcal R$ of indices that take $N_i$.
+
+If $|\mathcal R|\le|\mathcal I|/2$, use the bound for $\xi_i$ and $|N_i|\le C(A_{x_ia_i}+A_{x_ib_i})/p$. By Lemma~\ref{lem:rare-subgraphs} the term is $O(\varepsilon^{|\mathcal I|/2})$.
+
+If $|\mathcal R|>|\mathcal I|/2$, expand the remaining factors as $\xi_i=N_i-\Delta_i$. This gives terms
+\begin{equation}
+  \Exp\Bigl[\widehat A_F\prod_{i\in\mathcal R'}N_i\prod_{i\in\mathcal I\setminus\mathcal R'}\Delta_i\Bigr],\qquad \mathcal R'\supseteq\mathcal R .
+  \label{eq:signed-systems}
+\end{equation}
+Such a term is a signed sum over systems $(\calP;\gamma_i,i\in\mathcal R')$, divided by $(p\Lambda)^{|\mathcal R'|}|\Omega_l|$. The sign $\sigma_i=\pm1$ records whether $\gamma_i$ starts at $a_i$ or at $b_i$. Let $E_0$ consist of $F$ and all pairs $x_ka_k$, $x_kb_k$ with $k\notin\mathcal R'$. We say that $i\in\mathcal R'$ \emph{conflicts} if $\Supp\gamma_i$ meets $E_0$ or some $\Supp\gamma_k$ with $k\ne i$.
+
+\emph{Exact cancellation.} Suppose that some index does not conflict. Take the smallest one, $i$, and toggle $\gamma_i$. The other paths remain valid, because all their pairs and blocks avoid $\Supp\gamma_i$. No support changes, so the same index is found again. The factors $\Delta_k$ and $\widehat A_F$ do not change, and $\sigma_i$ changes sign. Thus cancellation holds on the entire space $\Omega_l$ before we discard any atypical packings.
+
+\emph{Systems in which every index conflicts.} Let $e_i$ be the last point of $\gamma_i$, let $c_i$ be its predecessor and let $T_i=\{x_i,e_i,c_i\}\in\calP$. The \emph{special pairs} of $i$ are the starting pair of $\gamma_i$, which is $x_ia_i$ or $x_ib_i$ and is uncovered, and the three pairs of $T_i$. They are determined by $\calP$ and $\sigma_i$. By Lemma~\ref{lem:path-count}(ii), on $\calT$ at most $C\varepsilon\Lambda$ paths $\gamma_i$ contain a given pair that is not special for $i$. If $i$ conflicts through a pair $\pi$, one of the following holds.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item The pair $\pi$ is not special for $i$, and it lies in $E_0$ or is special for some $k\ne i$. Then $i$ \emph{pays}: its path contains one of $O(1)$ given pairs that are not special for it.
+  \item The pair $\pi$ is special for $i$, lies in $\Supp\gamma_k$ and is not special for $k$. Then $k$ pays in the sense of~(A), and we say that $k$ \emph{serves} $i$.
+  \item The pair $\pi$ lies in $\Supp\gamma_i\cap\Supp\gamma_k$ and is special for neither.
+  \item The pair $\pi$ is special for $i$, and it lies in $E_0$ or is special for $k\ne i$. The starting pairs are distinct from each other and from the pairs in $E_0$, and as uncovered pairs they lie in no block. So $\pi\subset T_i$, and either $T_i=T_k$ or $T_i$ contains a pair of $E_0$ other than $x_ie_i$. In both cases $T_i$ contains two different given pairs, so it is a block with three prescribed labels.
+\end{enumerate}
+We count the indices. Those that conflict in the way~(D) are set aside, but they may still pay or serve. Let $r$ be the number of prescribed blocks in~(D). Each contains the distinct pairs $x_ie_i$ of its indices, so~(D) accounts for at most $3r$ indices. Among the other indices no pair is special for two of them, so an index serves at most $|\Supp\gamma|=4j+1$ others in~(B). For~(C) take a spanning forest of the graph of all conflicts of type~(C) on $\mathcal R'$, and choose the paths from the roots outwards. Each index that is not a root must hit one of $O(1)$ pairs of the path chosen before it, not special for it, so it pays. At least half of the non-isolated vertices of this graph are not roots. Let $n_{\rm p}$ be the number of indices that pay by~(A) or as non-roots. Then
+\begin{equation}
+  |\mathcal R'|\;\le\;n_{\rm p}+(4j+1)n_{\rm p}+2n_{\rm p}+3r\;=\;(4j+4)n_{\rm p}+3r .
+  \label{eq:payers}
+\end{equation}
+Before counting paths, fix the signs, the distinct prescribed blocks, the incidences in~(A) and a rooted forest for~(C). There are boundedly many choices. For $\calP\in\calT$ the number of systems with these data is at most $(C\Lambda)^{|\mathcal R'|}\varepsilon^{n_{\rm p}}$. After division by $(p\Lambda)^{|\mathcal R'|}$ their contribution is at most the expectation of
+\[
+  C\varepsilon^{n_{\rm p}}\,\one\{\text{the $r$ prescribed blocks are in }\calP\}\;\widehat A_F
+  \prod_{i\in\mathcal R'}\frac{A_{\mathrm{st}(i)}}p\prod_{k\in\mathcal I\setminus\mathcal R'}|\Delta_k| ,
+\]
+where $\mathrm{st}(i)$ is the starting pair of $\gamma_i$. Expand the last product by $|\Delta_k|\le(A_{x_ka_k}+A_{x_kb_k})/p$. In each resulting term the uncovered pairs are distinct and each carries exactly one factor $1/p$, so the expectation of the product without $C\varepsilon^{n_{\rm p}}$ is $O(N^{-r})$ by~\eqref{eq:blocks-and-pairs}. So the systems with these parameters contribute $O(\varepsilon^{n_{\rm p}}N^{-r})=O(\varepsilon^{n_{\rm p}+r})$ to~\eqref{eq:signed-systems}, and $n_{\rm p}+r\ge|\mathcal R'|/(4j+4)\ge|\mathcal I|/(8(j+1))$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:apriori}]
+It remains to treat $q\ge\frac12N^{-\eta_0}$. Let $G=\{x_ia_i:1\le i\le m\}$ and $\mathfrak B=[N]\setminus V(G)$. For $b\in\mathfrak B$ let $\Delta_i^{(b)}=(A_{x_ia_i}-A_{x_ib})/p$. Then
+\[
+  \theta_{x_ia_i}=\avg_{b\in\mathfrak B}\Delta_i^{(b)}+\zeta_i,\qquad
+  \zeta_i:=\avg_{b\in\mathfrak B}\theta_{x_ib},\qquad
+  |\zeta_i|\le C\varepsilon\ \text{ on }\calT
+\]
+by~(T1). Expand $\prod_i\theta_{x_ia_i}$ and let $\mathcal I$ be the set of indices that take the first term, so that we average over tuples $(b_i)$. If in a tuple the $b_i$ take $\chi$ fewer values than there are indices, we say that it has $\chi$ coincidences. Such tuples have relative frequency $O(N^{-\chi})$. They may contain $\chi$ repeated factors $A_f/p$, each of which costs a factor $1/p$. So they carry a factor $O((Np)^{-\chi})=O(\varepsilon^\chi)$.
+
+If $|\mathcal I|\le m/2$, the at least $m/2$ factors $\zeta_i$ give $O(\varepsilon^{m/2})$, with Lemma~\ref{lem:rare-subgraphs} for the other factors. If $|\mathcal I|>m/2$, write also $\zeta_i=\avg_b(A_{x_ib}/p)-1$. The new points $b$ are included in the tuple, and coincidences are counted among all its points. If all $b_i$ are distinct, Proposition~\ref{prop:many-paths} applies. For a tuple with $\chi$ coincidences, expand the at most $2\chi$ differences $\Delta_i$ that are involved into their two terms, and apply Proposition~\ref{prop:many-paths} to the others. Since $c_*\le\frac12$, the result is $O(\varepsilon^{\chi+c_*(|\mathcal I|-2\chi)})=O(\varepsilon^{c_*|\mathcal I|})$. In all cases $|\Phi(G)|\le C\varepsilon^{c_*m/2}$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:correlations}.
+
+\subsection{Proof of Theorem~\ref{thm:partial}}
+
+\emph{The coefficient of $\nu$.} By Theorem~\ref{thm:correlations}, graphs with more than three edges do not contribute to $\Phi(P_3)$ and $\Phi(K_3)$ at first order. In $\mathsf Y(G,e)$ the constant $\pm\nu$ occurs only when $G\subset T_w$ for some $w\in V(G)$. For $G=\{yv\}$ and $e=yz$ with $z\ne v$, the choice $w=v$ gives $-\nu$, so $(1+q)\Phi(P_3)=q\nu+O(\nu^2/p)$. For $G=P_3$ and $e$ the pair that closes the triangle we get $+\nu$, so $\Phi(K_3)=-q\nu+O(\nu^2/p)$. At this order $\Phi$ vanishes for the other graphs with at most three edges. This gives $c_1(q)=\frac{3q}{1+q}-q$.
+
+\emph{The coefficient of $\nu^2$.} For nonempty $G$ at a fixed density $p>0$ we have $\omega=6\nu^2/p+O(\nu^3)$, and Theorem~\ref{thm:correlations} gives $\Phi(G)=\nu\Phi_1(G)+\nu^2\Phi_2(G)+O(\nu^3)$. We just saw that $\Phi_1(P_3)=q/(1+q)$, $\Phi_1(K_3)=-q$, and $\Phi_1(G)=0$ for all other $G$. Set $\Phi_1(\emptyset)=\Phi_2(\emptyset)=0$. The function $\Phi_2$ vanishes on graphs with one edge or with more than six edges. Let $\sqcup$ denote a disjoint union, and for a triangle $T$ put
+\[
+  \beta(G)=3\Phi_2(G\sqcup P_3)+\Phi_2(G\sqcup K_3),\qquad
+  \delta(G,T)=(-1)^{|G\cap T|}\sum_{S\subseteq T}\Phi_1\bigl((G\setminus T)\cup S\bigr).
+\]
+Let $|G|\ge1$, $yz\notin G$, and let $w$ be a new point. The coefficient of $\nu^2$ in~\eqref{eq:loop} is
+\begin{equation}
+\begin{split}
+  &\Phi_2(G+yz)+q\,\Phi_2(G+yw)+q\,\Phi_2(G+zw)=q\bigl[\beta(G)-\gamma(G,yz)\bigr]-p\,\beta(G+yz),\\
+  &\gamma(G,yz)=\tfrac6p\one\{|G|=1\}+\!\!\sum_{u\in V(G)\setminus\{y,z\}}\!\!\bigl[\delta(G,T_u)-\delta(G,T_w)\bigr]
+     +\!\!\sum_{S\subseteq T_w,\,|S|\ge2}\!\!\Phi_2(G\cup S).
+\end{split}
+\label{eq:second-order}
+\end{equation}
+For the terms with $T$ disjoint from $G$ one uses the rules~\eqref{eq:sum-square-rules} as in Lemma~\ref{lem:leading-part}. In $\mathsf X(S)$ with $|S|=1$, the triangles that contain the edge of $S$, the repeated factors and the shift contribute the constants $-\varpi$, $-\omega q$ and $+\omega$, where $\varpi=6/(N(N-1))$. Their sum is $\omega p-\varpi=\varpi\omega=O(\nu^3)$, since $\omega=\varpi/p^+$. For $|S|\ge2$ each of these contributions is $O(\nu^3)$ at fixed $p$. As in Lemma~\ref{lem:inversion}, the equations~\eqref{eq:second-order} determine $\Phi_2$, starting with six edges and descending. There are $112$ isomorphism types with two to six edges, and $\Phi_2$ is nonzero on $17$ of them. Table~\ref{tab:second-order} gives the values. That they satisfy~\eqref{eq:second-order} for each of the $601$ choices of a type and an edge is a finite check in the field of rational functions of $q$, which we carried out by computer (Section~\ref{sec:scripts}). The two values that we need are
+\begin{equation}
+  \frac{2q(q^4-2q^3-7q^2-5q-3)}{(1-q)(1+q)^4}\ \text{ for }P_3,\qquad
+  \frac{q^3(q^2+5q-5)}{(1+q)^2}\ \text{ for }K_3,
+  \label{eq:phi-second}
+\end{equation}
+and $c_2=3\Phi_2(P_3)+\Phi_2(K_3)-\frac12c_1^2$ is the function in~\eqref{eq:c1c2}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lc@{\quad}lc@{}}
+\toprule
+Edges & $\Phi_2$ & Edges & $\Phi_2$ \\
+\midrule
+$ab\,ac\,ad\,ae\,bc\,de$;\; $ab\,ac\,bc\,de\,df\,ef$ & $q^2$ &
+$ab\,ac\,ad\,de$;\; $ab\,ac\,bd\,de$;\; $ab\,ac\,de\,df$ & $r^2$ \\
+$ab\,ac\,ad\,ae\,de$;\; $ab\,ac\,ad\,bc\,de$;\; $ab\,ac\,bc\,de\,df$ & $-qr$ &
+$ab\,ac\,bd\,cd$ & $-2q(q+2)r^2$ \\
+$ab\,ac\,ad\,bd\,cd$ & $2q^2r$ &
+$ab\,ac\,ad$ & $\frac{2(2q+3)r^2}{1+q}$ \\
+$ab\,ac\,ad\,ae$ & $3r^2$ &
+$ab\,ac\,bd$ & $(q+4)r^2$ \\
+$ab\,ac\,ad\,bc$ & $-2(2q+1)r^2$ &
+$ab\,cd$ & $-\frac{2q(3-q)}{(1-q)(1+q)}$ \\
+\bottomrule
+\end{tabular}
+\caption{The nonzero values of $\Phi_2$ other than those in~\eqref{eq:phi-second}. Each entry lists representatives by their edges, and $r=q/(1+q)$.}
+\label{tab:second-order}
+\end{table}
+
+\emph{The error.} By Theorem~\ref{thm:correlations} and~\eqref{eq:rho-K3}, $\log\rho(K_3)$ is, up to $O(N^{-K})$, a truncated polynomial in $\omega$ and $\nu$ with uniformly bounded coefficients. The coefficient identities at fixed densities hold as rational identities in $q$, since each rational $0<q<1$ occurs for infinitely many $N$ (take $N$ divisible by six times its denominator). As $\varpi/p=O(\nu^2/p)=o(\nu)$ uniformly, $\omega=\varpi/(p-\varpi)=6\nu^2/p+O(\nu^3/p)$. Thus the terms in $\nu$, $\nu^2$ and $\omega$ combine to $c_1\nu+c_2\nu^2+O(\nu^3/p)$. The omitted terms are $O(\omega\nu+\nu^3+\omega^2)=O(\nu^3/p)=O(1/(N^2h))$. This proves~(i).
+
+\emph{Part~(ii).} Since $(N-1)(1-Q)\ge\frac12N^{\kappa_0}$, part~(i) applies at all levels $l<I$, with a slightly smaller $\kappa_0$. Take logarithms in~\eqref{eq:partial-ratio} and add over $0\le l<I$. The product of the factors $\binom N3p_l^3/(l+1)$ is exactly the product of the factors before the exponential in~\eqref{eq:partial-count}. Put $\varpi=1/B_N=6/(N(N-1))$. Since $c_1$ is smooth,
+\[
+  \nu\sum_{l<I}c_1(l\varpi)=\frac\nu\varpi\int_0^Qc_1(q)\,\dd q+O(\nu)
+  =(N+1)f(Q)+O(1/N),
+\]
+because $\nu/\varpi=\frac{N+1}{6}+O(1/N)$ and $\frac16\int_0^Q\frac{q(2-q)}{1+q}\dd q=f(Q)$. Since $c_2$ has a simple pole at $q=1$ and $\nu^2/\varpi=\frac16+O(1/N)$,
+\[
+  \nu^2\sum_{l<I}c_2(l\varpi)=\gpk(Q)+O\Bigl(\frac{\log N}{N}\Bigr),
+\]
+where the error of the Riemann sum is $O(\nu^2/p_I)=O(1/(Nh_I))$. The errors in~\eqref{eq:partial-ratio} add up to $O\bigl(\nu^3\sum_{l<I}1/p_l\bigr)=O(\log N/N)$. \qed
+
+\begin{corollary}
+\label{cor:variance}
+Fix $\kappa_0\in(0,1)$. In a uniform packing with $h\ge N^{\kappa_0}$ the leave degrees satisfy $\Var(d_v)=\frac{2hq}{1+q}+O(1)$.
+\end{corollary}
+
+\begin{proof}
+Since $d_v$ is a sum of $N-1$ indicators with covariances $p^2\Phi(P_3)$, the variance is $(N-1)pq+(N-1)(N-2)p^2\Phi(P_3)=hq+hpq/(1+q)+O(1)$.
+\end{proof}
+
+As $p\to0$ the variance is asymptotic to $h$, as for a Poisson variable with the same mean. Theorem~\ref{thm:pin} shows that the joint law of the degrees nevertheless differs from the corresponding product model.

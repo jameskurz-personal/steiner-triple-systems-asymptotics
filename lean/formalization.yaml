@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "StsV4: The Asymptotic Number of Steiner Triple Systems"
+  description: >-
+    Unconditional Lean 4.37.0 formalization over Mathlib of the full paper "The Asymptotic Number
+    of Steiner Triple Systems" (version 5.0). Proved unconditionally: Theorem 1.1 (both ratio and
+    logarithmic forms of the full (1+o(1)) asymptotic formula for S_n through all admissible orders
+    n ≡ 1, 3 (mod 6)), Theorem 1.2 (partial Steiner triple systems up to 1 + O(log N / N)),
+    Theorem 1.3 (pinning leave degrees up to 1 + o(1) for H ≍ N^kappa, 0 < kappa < 1/3, with the
+    prescribed H/(H-2) degree list and parity/divisibility conditions), Theorem 1.4 (fixed
+    configurations with probability (1+o(1))n^{-b}, expected copy counts, and Poisson(1/168)
+    convergence for order-7 Fano subsystems), Lemma 2.1 (reserve-pattern factorization and H=3
+    finite ledger), Proposition 2.2 (asymptotic ledger for H ≍ n^a, 0 < a < 1/100, admissible n),
+    the 601-equation rational linear system (3.12), Theorem 4.1 (pinned local law), Propositions
+    5.1, 5.7, 5.8 and Corollary 5.9, Propositions 6.2, 6.3 and Corollary 6.4, Theorem 7.1
+    (fixed-host local law), and Proposition 7.13 (fourth-moment concentration). The package has 68
+    core Lean files (62,844 lines: 64 library modules with 62,144 lines, StsV4.lean, Audit.lean,
+    PalomarSolution.lean, and the standalone Mathlib-only specification PalomarChallenge.lean with
+    369 lines and 11 intentional theorem stubs) plus the 123-line kernel comparator script
+    scripts/KernelComparator.lean (69 Lean files, 62,967 lines in total). All 11 stubs are
+    discharged by one-term wrappers in PalomarSolution.lean.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: CC-BY-4.0
+
+classification:
+  arxiv:
+    - math.CO
+    - math.PR
+  msc2020:
+    - 05B07
+    - 05A16
+    - 05C70
+    - 05C80
+    - 60C05
+
+sources:
+  - title: "The Asymptotic Number of Steiner Triple Systems"
+    authors:
+      - James Kurz
+    id: "10.5281/zenodo.25651760"
+    type: paper
+    location: "Version 5.0, preprint (December 2026), Theorems 1.1--1.4, Lemma 2.1, Proposition 2.2, and Sections 2--8. The concept DOI resolves to the latest version."
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, independent researcher). Hosted publicly
+      at https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics (folder lean/)
+      and on Hexagon Math (https://hexagonmath.org/2612.08276).
+  - title: "Counting designs"
+    authors:
+      - Peter Keevash
+    id: "10.4171/JEMS/779"
+    type: paper
+    location: "Journal of the European Mathematical Society 20 (2018), no. 4, 903--927"
+    relationship: background
+    note: "Proved the Wilson-conjectured exponential leading term S_n = ((1+o(1))n/e^2)^{n(n-1)/6}."
+  - title: "Nonisomorphic Steiner triple systems"
+    authors:
+      - Richard M. Wilson
+    id: "10.1007/BF01215371"
+    type: paper
+    location: "Mathematische Zeitschrift 135 (1974), 303--313"
+    relationship: background
+    note: "Conjectured the leading exponential growth rate of S_n."
+
+status:
+  overall: proved
+  notes: >-
+    Every main theorem and intermediate proposition of the paper (Theorems 1.1--1.4, Lemma 2.1,
+    Proposition 2.2, Theorems 4.1 and 7.1, Propositions 5.1, 5.7, 5.8, 6.2, 6.3, 7.8, 7.13,
+    Corollaries 5.9 and 6.4, and the 601-equation rational system (3.12)) is proved unconditionally
+    with zero sorry and only Lean's three standard axioms [propext, Classical.choice, Quot.sound].
+
+fidelity:
+  assessment: faithful
+  notes: >-
+    PalomarChallenge.lean defines IsSTS, SteinerTripleSystem, stsCount, Admissible, mainStsFormula,
+    mainStsLog, PartialSTS, partialStsCount, degreeProb, ReservePattern, QH, and UH directly over
+    Mathlib's Finset, SimpleGraph, and Real without auxiliary axiomatizations or hidden hypotheses.
+    Theorem 1.4 (fixed configurations and Poisson(1/168) Fano subsystems) was added in v5.0 and is
+    proved unconditionally in StsV4.Main (and audited in Audit.lean); the 11-statement comparator
+    configuration covers Theorems 1.1--1.3, Lemma 2.1, and Proposition 2.2.
+
+alignment:
+  - informal_claim: "Theorem 1.1 (ratio form)"
+    declaration: "PalomarStsV4.main_thm_1_1"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Full (1+o(1)) asymptotic formula for S_n along admissible orders n ≡ 1, 3 (mod 6)."
+  - informal_claim: "Theorem 1.1 (logarithmic form)"
+    declaration: "PalomarStsV4.main_thm_1_1_log"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "log S_n = L_n + c n + C_0 + o(1)."
+  - informal_claim: "Theorem 1.2 (i) (step ratio for partial systems)"
+    declaration: "PalomarStsV4.main_thm_1_2_ratio"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Uniform ratio expansion with kernel-verified c_1(q) and c_2(q)."
+  - informal_claim: "Theorem 1.2 (ii) (count of partial systems)"
+    declaration: "PalomarStsV4.main_thm_1_2_count"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Uniform count a_I(N) up to exp(O(log N / N))."
+  - informal_claim: "Theorem 1.3 (degree pinning, ratio form)"
+    declaration: "PalomarStsV4.main_thm_1_3"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Uniform pinning probability for H ≍ N^kappa (0 < kappa < 1/3) and the prescribed H/(H-2) degree list under parity and divisibility conditions."
+  - informal_claim: "Theorem 1.3 (degree pinning, logarithmic form)"
+    declaration: "PalomarStsV4.main_thm_1_3_log"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Logarithmic form of Theorem 1.3."
+  - informal_claim: "Lemma 2.1 (pattern independence)"
+    declaration: "PalomarStsV4.lemma_2_1_independent"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Q_H(tau) depends only on H."
+  - informal_claim: "Lemma 2.1 (pattern bounds (2.1))"
+    declaration: "PalomarStsV4.lemma_2_1_bounds"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Two-sided pattern inequality with error varrho(n, H)."
+  - informal_claim: "Lemma 2.1 (colouring sum (2.2))"
+    declaration: "PalomarStsV4.lemma_2_1_sum"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Exact sum of colouring counts over pinned packings."
+  - informal_claim: "Lemma 2.1 (finite ledger (2.6) for H = 3)"
+    declaration: "PalomarStsV4.lemma_2_1_finite_ledger"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "Exact factorization ((n - 3) / (n - 2)) * S_n = U_3 * R(n, 3) (equivalently (n - 3) * S_n = (n - 2) * U_3 * R(n, 3))."
+  - informal_claim: "Proposition 2.2 (asymptotic ledger)"
+    declaration: "PalomarStsV4.prop_2_2"
+    module: PalomarSolution
+    specification: PalomarChallenge
+    status: proved
+    note: "log U_H = L_n + c n + C_0 + o(1) for H ≍ n^a (0 < a < 1/100) and admissible n."
+  - informal_claim: "Theorem 1.4 (i) (fixed configuration probability)"
+    declaration: "StsV4.Main.theorem_1_4_i"
+    module: StsV4.Main
+    specification: ""
+    status: proved
+    note: "Uniformly for fixed partial systems of b blocks, P(Q subseteq S) = (1 + o(1)) n^{-b}."
+  - informal_claim: "Theorem 1.4 (ii) (expected copies of a fixed configuration)"
+    declaration: "StsV4.Main.theorem_1_4_ii"
+    module: StsV4.Main
+    specification: ""
+    status: proved
+    note: "Expected number of isomorphic copies of Q equals (1 / |Aut(Q)| + o(1)) n^{v - b}."
+  - informal_claim: "Theorem 1.4 (iii) (Poisson(1/168) Fano subsystems)"
+    declaration: "StsV4.Main.theorem_1_4_iii_poisson_prob"
+    module: StsV4.Main
+    specification: ""
+    status: proved
+    note: "Accompanied by theorem_1_4_iii_factorial_moments and theorem_1_4_iii_poisson_positive (limit 1 - e^{-1/168} > 0), all audited in Audit.lean."
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Anthropic Claude Opus 5.6
+        - OpenAI Astra 6.3
+        - xAI Grok 4.7
+      tool_setup: >-
+        Human-directed proof architecture, Lean 4.37.0 formalization in parallel waves,
+        independent cross-family adversarial reviews, and full Lean kernel + leanchecker
+        verification orchestrated by James Kurz.
+      notes: >-
+        James Kurz chose the problem, directed the work, set the verification boundaries, and
+        takes full responsibility for the formalization and companion manuscript.
+
+review:
+  status: self-assessed
+  notes: >-
+    Mechanical verification on Lean 4.37.0 (macOS ARM64, 27 December 2026): clean from-scratch
+    `lake build --wfail StsV4 PalomarSolution Audit` exits 0 with 0 errors and 0 warnings (~4 min),
+    and `lake build PalomarChallenge` compiles the 11-stub specification separately;
+    `LEAN_NUM_THREADS=1 lake env leanchecker` exits 0 on PalomarSolution, StsV4 (replaying all 64
+    library modules), and Audit; `Audit.lean` prints axioms for 45 distinct flagship declarations,
+    all strictly within [propext, Classical.choice, Quot.sound] with zero sorryAx;
+    `scripts/KernelComparator.lean` verifies exact definitional equality on 11/11 PalomarChallenge
+    vs PalomarSolution statements (74 project constants, 33,942 library constants, negative control
+    rejects PalomarChallenge as its own solution). Not externally peer-reviewed.

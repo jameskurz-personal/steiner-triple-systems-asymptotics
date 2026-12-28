@@ -1,0 +1,144 @@
+% =============================================================================
+\section{Three Exchangeable Groups}
+\label{sec:three}
+% =============================================================================
+
+This section reduces Theorem~\ref{thm:main} to a concentration statement for the number of packings that avoid a random sparse graph.
+
+\subsection{Setting}
+
+Fix $0<\kappa\le\frac1{200}$. Let $n$ be admissible, let $k\asymp n^\kappa$ be an integer, and put
+\[
+  H=3k,\qquad N=n-H,\qquad L=N-H+1,\qquad m=\tbinom H2 .
+\]
+Then $H\le N^{1/100}$ for large $n$. Let $R=R_1\sqcup R_2\sqcup R_3$ be a reserve with $|R_i|=k$, let $V=[n]\setminus R$, and let $\tau$ be an injection from the pairs of $R$ to $V$. As in Section~\ref{sec:pattern} let $U_r=V\setminus\{\tau(rr'):r'\neq r\}$, so that $|U_r|=L$ is even.
+
+For $i=1,2,3$ let $\calT_i$ be the palette class on $V$ with the colours $R_i$ and the palettes $\{r\in R_i:v\in U_r\}$. A point $v=\tau(rr')$ misses two colours of $R_i$ if $r,r'\in R_i$, and one colour if exactly one of $r,r'$ is in $R_i$. So~(P1) and~(P2) hold, with $\binom k2+2k^2$ exceptional points. Let $d^{(i)}$ be the degree list of $\calT_i$. Then $d^{(1)}+d^{(2)}+d^{(3)}=d^*$. Let $\col_i(T)$ be the number of colourings of $T\in\calT_i$, let $c_\circ$ be its mean over $\calT_i$, and put $f_i(T)=\col_i(T)/c_\circ$. The number $c_\circ$ depends neither on $i$ nor on $\tau$, because any two of these classes are related by a relabelling of $V$. It is positive by Proposition~\ref{prop:palette}.
+
+For disjoint $T_1\in\calT_1$, $T_2\in\calT_2$ let
+\begin{equation}
+  W(T_1,T_2):=\#\bigl\{\calP:\ T_1+T_2\subseteq\calL(\calP),\ \calL(\calP)-T_1-T_2\text{ has degree list }d^{(3)}\bigr\},
+  \label{eq:W-def}
+\end{equation}
+where $\calP$ runs over the packings on $V$. Equivalently, $W(T_1,T_2)$ is the number of packings that use no pair of $T_1+T_2$ and leave exactly $d^{(3)}_v$ other pairs at $v$ uncovered. Let $\QQ$ be the uniform law on the set of all disjoint pairs $(T_1,T_2)$, let $N_\QQ$ be their number, and let $w:=\Exp_\QQ W$. The leaves counted by $W$ still have about $k$ edges at every point outside the fixed graph $T_1+T_2$. No condition is imposed on them except for their degrees.
+
+Let $\calD$ be the set of all $(\calP,T_1,T_2,T_3)$ with $T_i\in\calT_i$ such that the leave of $\calP$ is the disjoint union $T_1+T_2+T_3$, and let $\Prob_\calD$ be the uniform law on $\calD$. Indeed, Kirkman's theorem and Lemma~\ref{lem:pattern} give $Q_H>0$ for large $n$, since $H^4/n=o(1)$. Grouping the matchings of any such system gives an element of $\calD$, so the pair space is nonempty and $w>0$.
+
+\begin{lemma}
+\label{lem:exchangeable}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item $|\calD|=N_\QQ w$, and under $\Prob_\calD$ the pair $(T_1,T_2)$ has the density $W/w$ with respect to $\QQ$.
+  \item $Q_H=c_\circ^3\,|\calD|\,\Exp_\calD[f_1(T_1)f_2(T_2)f_3(T_3)]$.
+  \item Under $\Prob_\calD$ the triple $(f_1(T_1),f_2(T_2),f_3(T_3))$ is exchangeable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Given $\calP,T_1,T_2$, the graph $T_3$ is determined as the rest of the leave.
+
+(ii) By~\eqref{eq:QH}, $Q_H$ is the number of pairs consisting of a packing whose leave has the degrees $d^*$ and a colouring of the leave. Let $T_i$ be the union of the matchings with colours in $R_i$. This is a bijection onto the set of objects in $\calD$ with a colouring of each $T_i$. There is no additional factor, because the colours and the groups are named.
+
+(iii) Let $\pi$ be a permutation of $R$ that maps $R_i$ onto $R_{\sigma(i)}$ for a permutation $\sigma$ of $\{1,2,3\}$. Since $\tau$ is injective, there is a permutation $\varsigma$ of $V$ with $\varsigma(\tau(rr'))=\tau(\pi(r)\pi(r'))$ for all pairs $rr'$. Then $\varsigma(U_r)=U_{\pi(r)}$, and $\varsigma$ maps $\calT_i$ to $\calT_{\sigma(i)}$. It also transports colourings, so $f_{\sigma(i)}(\varsigma T)=f_i(T)$. Put $T'_{\sigma(i)}=\varsigma T_i$. The map that sends $(\calP,T_1,T_2,T_3)$ to $(\varsigma\calP,T'_1,T'_2,T'_3)$ is a bijection of $\calD$, and it permutes the three values. The points and the graphs must be permuted together, since for a fixed $\tau$ the three classes are different.
+\end{proof}
+
+\subsection{The reduction}
+
+\begin{proposition}
+\label{prop:three}
+Suppose that $w>0$ and
+\begin{equation}
+  \Exp_\QQ\bigl[(W/w)^4\bigr]=1+o(1).
+  \label{eq:host}
+\end{equation}
+Then
+\begin{equation}
+  Q_H=(1+o(1))\,c_\circ^3N_\QQ w=(1+o(1))\,c_\circ\sum_{(T_1,T_2)}\col_1(T_1)\col_2(T_2)\,W(T_1,T_2),
+  \label{eq:three}
+\end{equation}
+where the sum is over all disjoint pairs $T_1\in\calT_1$, $T_2\in\calT_2$.
+\end{proposition}
+
+\begin{proof}
+Write $g=W/w$. Then $\Exp_\QQ g=1$ and $1\le\Exp_\QQ g^2\le(\Exp_\QQ g^4)^{1/2}$, so $g\to1$ in $L^2(\QQ)$. By Proposition~\ref{prop:tuples}, $f_1$ and $f_2$ tend to $1$ in $\QQ$-probability and $\Exp_\QQ[(f_1f_2)^2]=1+o(1)$.
+
+\emph{Lower bound.} By Lemma~\ref{lem:exchangeable}(i) and $\Exp_\QQ|g-1|\to0$, the variables $f_1(T_1)$ and $f_2(T_2)$ tend to $1$ in $\Prob_\calD$-probability. By exchangeability the same is true for $f_3(T_3)$. As the variables are nonnegative, $\Exp_\calD[f_1f_2f_3]\ge(1-\varepsilon)^3(1-\sum_i\Prob_\calD(f_i<1-\varepsilon))$ for every fixed $\varepsilon>0$, and so $\Exp_\calD[f_1f_2f_3]\ge1-o(1)$.
+
+\emph{Upper bound.} Write $f_1f_2f_3=(f_1f_2)^{1/2}(f_1f_3)^{1/2}(f_2f_3)^{1/2}$. Hölder's inequality with three exponents $3$ and exchangeability give
+\begin{equation}
+  \Exp_\calD[f_1f_2f_3]\le\Exp_\calD\bigl[(f_1f_2)^{3/2}\bigr]=\Exp_\QQ\bigl[g\,(f_1f_2)^{3/2}\bigr]
+  \le\bigl(\Exp_\QQ g^4\bigr)^{1/4}\bigl(\Exp_\QQ(f_1f_2)^2\bigr)^{3/4}=1+o(1).
+  \label{eq:holder}
+\end{equation}
+This and Lemma~\ref{lem:exchangeable}(ii) prove the first equality in~\eqref{eq:three}. The last sum in~\eqref{eq:three} is $c_\circ^2N_\QQ w$ times $\Exp_\QQ[g\,f_1f_2]$. This expectation is at most $1+o(1)$ by the Cauchy--Schwarz inequality, and convergence in probability gives the lower bound.
+\end{proof}
+
+The colouring of $T_3$ is averaged, and $T_3$ itself is never prescribed. This is why no statement about packings with a given leave is needed.
+
+\subsection{From a reserve of size \texorpdfstring{$3k$}{3k} to a reserve of size \texorpdfstring{$k$}{k}}
+
+Recall $U_k$ from~\eqref{eq:reduction}, for the reserve size $k$ instead of $H$. Put $N'=n-k$, and let $I'$ be the level that belongs to the reserve size $k$ by~\eqref{eq:level}.
+
+\begin{proposition}
+\label{prop:two-reserves}
+We have
+\begin{equation}
+  \sum_\tau c_\circ\sum_{(T_1,T_2)}\col_1(T_1)\col_2(T_2)\,W(T_1,T_2)=(1+o(1))\,U_k,
+  \label{eq:two-reserves}
+\end{equation}
+where $\tau$ runs over all injections from the pairs of $R$ to $V$.
+\end{proposition}
+
+\begin{proof}
+Put $R_{12}=R_1\cup R_2$ and $V'=V\cup R_{12}$, so $|V'|=N'$. For an injection $\tau_3$ from the pairs of $R_3$ to $V'$ let $Z(\tau_3)$ be the number of packings on $V'$ whose leave has the degrees $k-2$ on $\im\tau_3$ and $k$ elsewhere. This is the number of pinned packings for the reserve $R_3$. It is independent of $\tau_3$ by relabelling and positive by Lemma~\ref{lem:pattern} applied to $R_3$.
+
+\emph{Packings.} For fixed $\tau$, the sum over $(T_1,T_2)$ in~\eqref{eq:two-reserves} is the number of pairs consisting of disjoint perfect matchings $M_r$ of $U_r$ $(r\in R_{12})$ and a packing $\calP$ counted by $W$. Given such a pair, form the packing
+\[
+  \calP'=\calP\cup\{\{r\}\cup e:r\in R_{12},\,e\in M_r\}\cup\{\{r,r',\tau(rr')\}:r,r'\in R_{12}\}
+\]
+on $V'$. Its blocks are edge-disjoint. For $r\in R_{12}$ the only uncovered pairs at $r$ are $r\,\tau(rs)$ with $s\in R_3$, so $r$ has degree $k$ in the leave. The degree of $v\in V$ in the leave is $d_v^{(3)}$ plus the number of such pairs at $v$. If $v=\tau(rs)$ with $r\in R_{12}$ and $s\in R_3$, this is $(k-1)+1=k$. If $v=\tau(ss')$ with $s,s'\in R_3$, it is $k-2$, and otherwise it is $k$. So $\calP'$ is counted by $Z(\tau_3)$, where $\tau_3$ is the restriction of $\tau$ to the pairs of $R_3$.
+
+Conversely, let $\tau_3$ and a packing $\calP'$ counted by $Z(\tau_3)$ be given, and suppose that the following pattern holds.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+  \item $\im\tau_3$ does not meet $R_{12}$. All pairs of $R_{12}$ are covered by blocks whose third points lie in $V\setminus\im\tau_3$, and these $\binom{2k}2$ third points are different.
+  \item The $2k$ sets of neighbours of the points of $R_{12}$ in the leave are pairwise disjoint subsets of $V$ that do not meet $\im\tau_3$ or the third points in~(a).
+\end{enumerate}
+Then there are exactly $(k!)^{2k}$ ways to choose, for every $r\in R_{12}$, a bijection between the neighbours of $r$ in the leave and $R_3$. Each choice determines the values $\tau(rs)$ and thus an injection $\tau$ that extends $\tau_3$, and the preceding construction is reversed. So the sum of the inner sums in~\eqref{eq:two-reserves} over all $\tau$ is $(k!)^{2k}$ times the number of pairs $(\tau_3,\calP')$ with this pattern.
+
+We show that the pattern has probability $1-O(k^4/n)$ if $\tau_3$ is uniform and $\calP'$ is uniform among the packings counted by $Z(\tau_3)$. The law of $(\tau_3,\calP')$ is invariant under permutations of $V'$. So we may fix $(\tau_3,\calP')$ and let the points of $R_{12}$ be a uniform sequence of $2k$ different points of $V'$. We use that the leave has maximum degree $k$, that $|\im\tau_3|<k^2$, and that the blocks at a point form a matching. The failure probabilities are at most as follows.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item A sampled point is in $\im\tau_3$, a pair of sampled points is uncovered, or three sampled points form a block: $O(k^3/n)$.
+  \item Two pairs have the same third point: this is impossible for pairs with a common point. For disjoint pairs, given the third point of the first pair, the second pair forms a block with it with probability $O(1/n)$. In total $O(k^4/n)$.
+  \item The third point of a sampled pair, or a neighbour in the leave of a sampled point, lies in $\im\tau_3$: a given point of $\im\tau_3$ is the third point of a random pair with probability $O(1/n)$ and a neighbour of a random point with probability $O(k/n)$. In total $O(k^4/n)$.
+  \item Two sampled points have a common neighbour in the leave: $O(k^2\cdot k^2/n)$.
+  \item The third point of the pair $rr'$ is a neighbour of a sampled point $r''$: this is impossible for $r''\in\{r,r'\}$, and otherwise it has probability $O(k/n)$. In total $O(k^4/n)$.
+\end{itemize}
+Therefore
+\begin{equation}
+  \sum_\tau\sum_{(T_1,T_2)}\col_1(T_1)\col_2(T_2)\,W(T_1,T_2)=(1+o(1))\,(k!)^{2k}\sum_{\tau_3}Z(\tau_3).
+  \label{eq:sumZ}
+\end{equation}
+
+\emph{Graphs.} Let $\GG'$ be the uniform law on the graphs on $V'$ with degrees $k-2$ on $\im\tau_3$ and $k$ elsewhere, and let $c'=\Exp_{\GG'}[\col_{\tau_3}]$. Again $c'$ is independent of $\tau_3$ and positive, since a system realizing $\tau_3$ supplies a coloured leave. We claim that
+\begin{equation}
+  c'=(1+o(1))\,(k!)^{2k}c_\circ .
+  \label{eq:cprime}
+\end{equation}
+Let $\tau_3$ be uniform, and let $E$ be the event that no edge of the graph lies inside $R_{12}$, that $\im\tau_3$ does not meet $R_{12}$, and that the sets of neighbours of the points in $R_{12}$ are disjoint from each other and from $\im\tau_3$. We consider two laws for the graph: the law $\GG'$, and the law with density $\col_{\tau_3}/c'$ with respect to it. In both cases the joint law with $\tau_3$ is invariant under permutations of $V'$, and the bounds above, without those about third points, show that $E$ has probability $1-O(k^4/n)$. Hence
+\[
+  \Exp\bigl[\col_{\tau_3}\bigm|E\bigr]\,\Prob(E)=\Exp\bigl[\col_{\tau_3}\one_E\bigr]=(1-o(1))\,c'
+\]
+under $\GG'$, and so $c'=(1+o(1))\Exp[\col_{\tau_3}\mid E]$. Now fix $\tau_3$ and the edges at $R_{12}$ such that $E$ holds. Under $\GG'$ the rest of the graph is uniform among the graphs on $V$ with degrees $k-2$ on $\im\tau_3$, $k-1$ on the neighbours of $R_{12}$, and $k$ elsewhere. A colouring by $R_3$ gives different colours to the $k$ edges at each $r\in R_{12}$. There are $(k!)^{2k}$ possibilities. Each of them leaves on $V$ a palette class of the type of $\calT_3$, for an injection $\tau$ that extends $\tau_3$. The $\binom{2k}2$ values for pairs inside $R_{12}$ do not enter these palettes and can be chosen distinctly among the $N-O(k^2)$ unused points. The mean number of colourings of this class is $c_\circ$. This proves~\eqref{eq:cprime}.
+
+By~\eqref{eq:sumZ} and~\eqref{eq:cprime} the left-hand side of~\eqref{eq:two-reserves} is $(1+o(1))\,c'\sum_{\tau_3}Z(\tau_3)$. There are $(N')_{\binom k2}$ injections $\tau_3$, and $Z(\tau_3)=a_{I'}(N')\,\Prob_{I'}(d=d^*)$ with the list $d^*$ for the reserve size $k$. So this is $(1+o(1))U_k$.
+\end{proof}
+
+It is essential to use both laws for the event $E$. A high probability of $E$ under $\GG'$ alone would not control the mean of $\col_{\tau_3}$.
+
+\begin{corollary}
+\label{cor:reduction}
+Suppose that $w>0$ and that~\eqref{eq:host} holds for some fixed $0<\kappa\le\frac1{200}$ and some $k\asymp n^\kappa$. Then $\log S_n=L_n+cn+C_0+o(1)$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:pattern}, and since $Q_H$ does not depend on $\tau$, $S_n=(1+O(H^4/n))\sum_\tau Q_H$, where the sum has $(N)_m$ terms. By Propositions~\ref{prop:three} and~\ref{prop:two-reserves}, $S_n=(1+o(1))U_k$. Now use Proposition~\ref{prop:ledger} for the reserve size $k$.
+\end{proof}
