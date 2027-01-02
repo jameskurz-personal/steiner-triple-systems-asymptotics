@@ -2,7 +2,9 @@
 
 **James Kurz** (`james.kurz@gmail.com` · [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675))
 
-[Paper (PDF)](paper/paper.pdf) · [Lean statements](lean/PalomarChallenge.lean) · [Lean guide](lean/README.md) · [Zenodo (latest version)](https://doi.org/10.5281/zenodo.25651760) · [Hexagon](https://hexagonmath.org/2612.08276)
+[![Palomar PALOMAR-2027-01-02-000092](https://data.palomar-registry.org/badges/PALOMAR-2027-01-02-000092.svg)](https://palomar-registry.org/entry?id=PALOMAR-2027-01-02-000092)
+
+[Paper (PDF)](paper/paper.pdf) · [Lean statements](lean/PalomarChallenge.lean) · [Lean guide](lean/README.md) · [Zenodo (latest version)](https://doi.org/10.5281/zenodo.25651760) · [Hexagon](https://hexagonmath.org/2612.08276) · [Palomar PALOMAR-2027-01-02-000092](https://palomar-registry.org/entry?id=PALOMAR-2027-01-02-000092)
 
 How many Steiner triple systems exist on $n$ labelled points? Wilson (1974) conjectured and Keevash (2018) proved the leading exponential term $(n/\mathrm{e}^2)^{n(n-1)/6}$ up to a factor of $\mathrm{e}^{o(n^2)}$. This paper establishes the complete $(1+o(1))$ asymptotic formula through all admissible orders $n \equiv 1, 3 \pmod 6$:
 
